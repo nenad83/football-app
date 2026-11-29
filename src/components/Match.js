@@ -72,6 +72,7 @@ import {
   ENGINE_MODE_ZONES_12
 } from '../utils/matchEngine';
 import { simulateZone12Possession, resolveZone12PenaltyKick } from '../utils/zone12MatchEngine';
+import { createCPUMatchMemory, observeZone12Step2, updateCPUTacticalAI } from '../utils/cpuTacticalAI';
 import Zone12MatchView from './Zone12MatchView';
 
 const MATCH_REFEREES = [
@@ -711,6 +712,7 @@ export default function Match() {
   const [cpuLineups, setCpuLineups] = useState({});
   const [cpuBenches, setCpuBenches] = useState({});
   const [cpuRoles, setCpuRoles] = useState({});
+  const [cpuInstructions, setCpuInstructions] = useState({});
   const [captainName, setCaptainName] = useState("");
   const [teamInstructions, setTeamInstructions] = useState({ ...DEFAULT_TEAM_TACTICS });
   const [showTeamInstructionsModal, setShowTeamInstructionsModal] = useState(false);
@@ -726,6 +728,9 @@ export default function Match() {
   const teamInstructionsRef = useRef(teamInstructions);
   const cpuLineupsRef = useRef(cpuLineups);
   const cpuRolesRef = useRef(cpuRoles);
+  const cpuInstructionsRef = useRef(cpuInstructions);
+  const cpuTeamTacticsRef = useRef({});
+  const cpuAiMemoryRef = useRef({});
   const homeTacticRef = useRef(homeTactic);
   const awayTacticRef = useRef(awayTactic);
   const zone12PendingRef = useRef(null);
@@ -747,6 +752,10 @@ export default function Match() {
   useEffect(() => {
     cpuRolesRef.current = cpuRoles;
   }, [cpuRoles]);
+
+  useEffect(() => {
+    cpuInstructionsRef.current = cpuInstructions;
+  }, [cpuInstructions]);
 
   useEffect(() => {
     homeTacticRef.current = homeTactic;
@@ -1872,11 +1881,19 @@ export default function Match() {
     return (cpuRoles && cpuRoles[teamKey]) ? cpuRoles[teamKey] : {};
   };
 
+  const getCpuAiMemory = (teamKey) => {
+    if (!teamKey) return null;
+    if (!cpuAiMemoryRef.current[teamKey]) {
+      cpuAiMemoryRef.current[teamKey] = createCPUMatchMemory();
+    }
+    return cpuAiMemoryRef.current[teamKey];
+  };
+
   const getActiveInstructionsForTeam = (teamKey) => {
     if (playerTeamId !== null && teamKey === playerTeamId) return playerInstructions || {};
     if (teamKey === teamonename && !isHomeDisabled && !cpuLineupsRef.current[teamonename]) return playerInstructions || {};
     if (teamKey === teamtwoname && !isAwayDisabled && !cpuLineupsRef.current[teamtwoname]) return playerInstructions || {};
-    return {};
+    return cpuInstructionsRef.current[teamKey] || cpuInstructions[teamKey] || {};
   };
 
   const extractMatchScorersAndAssists = () => {
@@ -1956,6 +1973,58 @@ export default function Match() {
       if (isMounted) {
         cpuLineupsRef.current = newLineups;
         cpuRolesRef.current = newRoles;
+        const initInstructions = {};
+        const initTeamTactics = {};
+
+        if (newLineups[teamonename] && teamid[teamonename]) {
+          const memH = createCPUMatchMemory();
+          cpuAiMemoryRef.current[teamonename] = memH;
+          const aiH = updateCPUTacticalAI({
+            memory: memH,
+            teamName: teamid[teamonename].name,
+            lineup: newLineups[teamonename],
+            formationKey: homeFormation,
+            roles: newRoles[teamonename] || {},
+            posture: homeTacticRef.current === 'defense' ? 'defensive' : (homeTacticRef.current === 'attack' ? 'attacking' : 'balanced'),
+            tier: 0,
+            isHomeSide: true,
+            oppMentality: awayTacticRef.current,
+            currentMatchTime: 0,
+            isStrictReferee,
+            matchCards: matchCardsRef.current,
+            teamKey: teamonename
+          });
+          initInstructions[teamonename] = aiH.instructions;
+          initTeamTactics[teamonename] = aiH.teamTactics;
+          setHomeCounter(Boolean(aiH.teamTactics.counterAttack));
+        }
+
+        if (newLineups[teamtwoname] && teamid[teamtwoname]) {
+          const memA = createCPUMatchMemory();
+          cpuAiMemoryRef.current[teamtwoname] = memA;
+          const aiA = updateCPUTacticalAI({
+            memory: memA,
+            teamName: teamid[teamtwoname].name,
+            lineup: newLineups[teamtwoname],
+            formationKey: awayFormation,
+            roles: newRoles[teamtwoname] || {},
+            posture: awayTacticRef.current === 'defense' ? 'defensive' : (awayTacticRef.current === 'attack' ? 'attacking' : 'balanced'),
+            tier: 0,
+            isHomeSide: false,
+            oppMentality: homeTacticRef.current,
+            currentMatchTime: 0,
+            isStrictReferee,
+            matchCards: matchCardsRef.current,
+            teamKey: teamtwoname
+          });
+          initInstructions[teamtwoname] = aiA.instructions;
+          initTeamTactics[teamtwoname] = aiA.teamTactics;
+          setAwayCounter(Boolean(aiA.teamTactics.counterAttack));
+        }
+
+        cpuInstructionsRef.current = { ...cpuInstructionsRef.current, ...initInstructions };
+        cpuTeamTacticsRef.current = { ...cpuTeamTacticsRef.current, ...initTeamTactics };
+        setCpuInstructions(prev => ({ ...prev, ...initInstructions }));
         setCpuStats(newStats);
         setCpuLineups(newLineups);
         setCpuBenches(newBenches);
@@ -1985,7 +2054,7 @@ export default function Match() {
     let proposedTactic = currentTactic;
     let proposedRoles = currentTeamRoles;
 
-    runCPUTacticAdjustment({
+    const plan = runCPUTacticAdjustment({
       team,
       opp,
       lineup: selfLineup,
@@ -2043,6 +2112,52 @@ export default function Match() {
       if (currentMatchTime > 3) {
         const label = proposedTactic === 'defense' ? 'DEFENSIVE' : (proposedTactic === 'attack' ? 'ATTACKING' : 'NORMAL');
         logEvent(`📋 ${teamName} changes mentality to ${label}!`, "normal", "neutral", { skipBanner: true });
+      }
+    }
+
+    // Dynamic CPU Playbook Instructions, Counter-Attack & Smart Tackling
+    if (selfLineup && Object.keys(selfLineup).filter(k => selfLineup[k]).length >= 7) {
+      const mem = getCpuAiMemory(teamKey);
+      const aiRes = updateCPUTacticalAI({
+        memory: mem,
+        teamName,
+        lineup: selfLineup,
+        formationKey: selfFormation,
+        roles: proposedRoles,
+        posture: plan?.posture || (proposedTactic === 'defense' ? 'defensive' : (proposedTactic === 'attack' ? 'attacking' : 'balanced')),
+        tier: plan?.tier ?? 0,
+        scoreSelf,
+        scoreOpp,
+        isLeg2,
+        leg1HomeScore,
+        leg1AwayScore,
+        isHomeSide,
+        oppMentality: oppActiveMentality,
+        currentMatchTime,
+        isStrictReferee,
+        matchCards: matchCardsRef.current,
+        teamKey
+      });
+
+      cpuInstructionsRef.current = {
+        ...cpuInstructionsRef.current,
+        [teamKey]: aiRes.instructions
+      };
+      setCpuInstructions(prev => ({
+        ...prev,
+        [teamKey]: aiRes.instructions
+      }));
+      cpuTeamTacticsRef.current = {
+        ...cpuTeamTacticsRef.current,
+        [teamKey]: aiRes.teamTactics
+      };
+      if (setCounterSetter) {
+        setCounterSetter(Boolean(aiRes.teamTactics.counterAttack));
+      }
+      if (currentMatchTime > 3 && Array.isArray(aiRes.logMessages)) {
+        aiRes.logMessages.forEach((msg) => {
+          logEvent(msg, "normal", "neutral", { skipBanner: true });
+        });
       }
     }
   };
@@ -2116,12 +2231,28 @@ export default function Match() {
       zone12KickoffPendingRef.current = null;
       zone12RecycleRef.current = null;
       const activeHumanTeamTactics = teamInstructionsRef.current;
+      const cpuHomeTactics = cpuTeamTacticsRef.current[teamonename] || {};
+      const cpuAwayTactics = cpuTeamTacticsRef.current[teamtwoname] || {};
       const homeTeamTactics = (!isHomeDisabled && teamonename === playerTeamId)
         ? activeHumanTeamTactics
-        : { mentality: homeTactic, counterAttack: homeCounter, pressing: homePressing, attackingFocus: 'mixed', passing: 'short', tackling: 'normal' };
+        : {
+          mentality: homeTactic,
+          counterAttack: cpuHomeTactics.counterAttack ?? homeCounter,
+          pressing: homePressing,
+          attackingFocus: cpuHomeTactics.attackingFocus || 'mixed',
+          passing: cpuHomeTactics.passing || 'short',
+          tackling: cpuHomeTactics.tackling || 'normal'
+        };
       const awayTeamTactics = (!isAwayDisabled && teamtwoname === playerTeamId)
         ? activeHumanTeamTactics
-        : { mentality: awayTactic, counterAttack: awayCounter, pressing: awayPressing, attackingFocus: 'mixed', passing: 'short', tackling: 'normal' };
+        : {
+          mentality: awayTactic,
+          counterAttack: cpuAwayTactics.counterAttack ?? awayCounter,
+          pressing: awayPressing,
+          attackingFocus: cpuAwayTactics.attackingFocus || 'mixed',
+          passing: cpuAwayTactics.passing || 'short',
+          tackling: cpuAwayTactics.tackling || 'normal'
+        };
 
       const peekStep2Clock = advanceMatchClock(nextClock, 1, { fixedAddedMinutes: nextClock.stoppageAddedTotal || 2 });
       const peekStep3Clock = advanceMatchClock(peekStep2Clock, 1, { fixedAddedMinutes: peekStep2Clock.stoppageAddedTotal || 2 });
@@ -2616,7 +2747,9 @@ export default function Match() {
       (playerTeamId !== null && teamKey === playerTeamId) ||
       (teamKey === teamonename && !isHomeDisabled && !cpuLineupsRef.current[teamonename]) ||
       (teamKey === teamtwoname && !isAwayDisabled && !cpuLineupsRef.current[teamtwoname]);
-    const activeTacklingMode = isHumanTeamForFoul ? (teamInstructionsRef.current?.tackling || 'normal') : 'normal';
+    const activeTacklingMode = isHumanTeamForFoul
+      ? (teamInstructionsRef.current?.tackling || 'normal')
+      : (cpuTeamTacticsRef.current[teamKey]?.tackling || 'normal');
 
     const check = resolveFoulCheck({
       rawRoll,
@@ -3194,6 +3327,29 @@ export default function Match() {
     const isCenterDuel = step2.zone === 'c2' || step2.zone === 'b2';
 
     updateZone12RollDisplay(step2, side);
+
+    // Feed visible Step 2 pitch action into CPU tactical memory (zero hidden-state peeking)
+    const obsMin = clockStateRef.current.time;
+    if (playerTeamId === null || teamonename !== playerTeamId) {
+      observeZone12Step2(getCpuAiMemory(teamonename), {
+        cpuSide: 'home',
+        attackingSide: side,
+        step2,
+        isShot: Boolean(zoneRes.isShot),
+        isGoal: Boolean(zoneRes.isGoal),
+        minute: obsMin
+      });
+    }
+    if (playerTeamId === null || teamtwoname !== playerTeamId) {
+      observeZone12Step2(getCpuAiMemory(teamtwoname), {
+        cpuSide: 'away',
+        attackingSide: side,
+        step2,
+        isShot: Boolean(zoneRes.isShot),
+        isGoal: Boolean(zoneRes.isGoal),
+        minute: obsMin
+      });
+    }
 
     const attFoul = evaluateDuelFoul({
       teamKey: attKey,
