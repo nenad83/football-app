@@ -1595,15 +1595,22 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
       !activeRoster.some(p => p.wage !== undefined)
     );
     const hasInvalidRatings = activeRoster && activeRoster.some(p => Number(p.rating) > 10);
+    const isStaleCupFallback = Boolean(
+      info.cupId &&
+      info.cupId !== "league" &&
+      activeRoster &&
+      activeRoster.length > 0 &&
+      !activeRoster.some(p => p.isHistorical && p.currentAbility)
+    );
 
-    // If the cache is empty, corrupted, lacks detailed positions, or has stale 1-5 ratings, load from database
-    if (!activeRoster || activeRoster.length < 11 || !hasRealAI || !hasDetailed || isStale1To5 || hasInvalidRatings) {
-      // 1. Try to load authentic prebuilt squad from local database
-      const prebuilt = await getPrebuiltRoster(info.name, info.season);
+    // If the cache is empty, corrupted, lacks detailed positions, has stale 1-5 ratings, or is a stale synthetic cup squad, load from database
+    if (!activeRoster || activeRoster.length < 11 || !hasRealAI || !hasDetailed || isStale1To5 || hasInvalidRatings || isStaleCupFallback) {
+      // 1. Try to load authentic prebuilt squad from local database (or international cup rosters)
+      const prebuilt = await getPrebuiltRoster(info.name, info.season, info.cupId);
       if (prebuilt && prebuilt.length >= 11) {
         activeRoster = prebuilt;
         localStorage.setItem(rosterKey, JSON.stringify(activeRoster));
-        if (isStale1To5) {
+        if (isStale1To5 || isStaleCupFallback) {
           localStorage.removeItem(lineupKey);
         }
       } else {

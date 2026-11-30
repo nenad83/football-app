@@ -814,7 +814,12 @@ export default function Match() {
         !loadedSquad.some(p => Number(p.rating) > 5) &&
         !loadedSquad.some(p => p.wage !== undefined)
       );
-      if (isStale1To5) {
+      const isStaleCupFallback = Boolean(
+        isTournament &&
+        loadedSquad.length > 0 &&
+        !loadedSquad.some(p => p.isHistorical && p.currentAbility)
+      );
+      if (isStale1To5 || isStaleCupFallback) {
         loadedSquad = [];
         loadedLineup = {};
       }

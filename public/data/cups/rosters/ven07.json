@@ -1,0 +1,6955 @@
+{
+  "Venezuela": [
+    {
+      "name": "Renny Vicente Vega",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 6
+      },
+      "age": 28,
+      "nationality": "Venezuela",
+      "club": "Deportivo ItalChacao",
+      "currentAbility": 124
+    },
+    {
+      "name": "Javier Toyo",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 6
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "Caracas",
+      "currentAbility": 113
+    },
+    {
+      "name": "Emilio Haberli",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 5,
+      "skills": {
+        "passing": 2,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 2,
+        "crossing": 2,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 2,
+        "handling": 5
+      },
+      "age": 32,
+      "nationality": "Venezuela",
+      "club": "Progreso",
+      "currentAbility": 106
+    },
+    {
+      "name": "Fernando Amorebieta",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 5,
+        "dribbling": 4,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Venezuela",
+      "foot": "Left",
+      "club": "Athletic Bilbao",
+      "currentAbility": 142
+    },
+    {
+      "name": "Edder Alfonso Pérez",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 8,
+        "heading": 4,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Venezuela",
+      "club": "Marítimo",
+      "currentAbility": 120
+    },
+    {
+      "name": "Leopoldo Jiménez",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Venezuela",
+      "club": "Deportivo ItalChacao",
+      "currentAbility": 146
+    },
+    {
+      "name": "Wilfredo José Alvarado",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Venezuela",
+      "club": "Deportivo Táchira",
+      "currentAbility": 131
+    },
+    {
+      "name": "Osvaldo Vizcarrondo",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Venezuela",
+      "club": "Central",
+      "currentAbility": 130
+    },
+    {
+      "name": "Jorge Alberto Rojas",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "América de Cali",
+      "currentAbility": 128
+    },
+    {
+      "name": "José Manuel Rey",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Venezuela",
+      "club": "Caracas",
+      "currentAbility": 130
+    },
+    {
+      "name": "Alejandro Cicerro",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "Litex",
+      "currentAbility": 122
+    },
+    {
+      "name": "Juan Arango",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Venezuela",
+      "foot": "Either",
+      "club": "Mallorca",
+      "currentAbility": 155
+    },
+    {
+      "name": "Héctor Augusto González",
+      "position": "MR",
+      "positions": [
+        "MR",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "AEK Larnaca",
+      "currentAbility": 134
+    },
+    {
+      "name": "Fernando de Ornelas",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 8,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Venezuela",
+      "foot": "Right",
+      "club": "Odd Grenland",
+      "currentAbility": 134
+    },
+    {
+      "name": "Ricardo David Páez",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Venezuela",
+      "club": "Mineros de Guayana",
+      "currentAbility": 133
+    },
+    {
+      "name": "Luis Enrique Vera",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Venezuela",
+      "club": "Monagas",
+      "currentAbility": 129
+    },
+    {
+      "name": "Miguel Ángel Mea Vitali",
+      "position": "DMC",
+      "positions": [
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Venezuela",
+      "club": "Levadiakos",
+      "currentAbility": 127
+    },
+    {
+      "name": "Alexander Rondón",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "Nacional Táchira",
+      "currentAbility": 123
+    },
+    {
+      "name": "Giovanny Pérez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 5,
+        "crossing": 4,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Venezuela",
+      "club": "Estudiantes de Mérida",
+      "currentAbility": 120
+    },
+    {
+      "name": "Christián Cáceres",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "club": "Deportivo ItalChacao",
+      "currentAbility": 127
+    },
+    {
+      "name": "Massimo Margiotta",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 2,
+        "tackling": 5,
+        "dribbling": 3,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Venezuela",
+      "foot": "Right",
+      "club": "Frosinone",
+      "currentAbility": 120
+    },
+    {
+      "name": "José Antonio Torrealba",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 5,
+      "skills": {
+        "passing": 4,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Venezuela",
+      "club": "Mamelodi Juventus",
+      "currentAbility": 109
+    },
+    {
+      "name": "Oswaldo Enrique Palencia",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 5,
+      "skills": {
+        "passing": 4,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Venezuela",
+      "club": "Estudiantes de Mérida",
+      "currentAbility": 108
+    }
+  ],
+  "Bolivia": [
+    {
+      "name": "Leonardo Fernández",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 33,
+      "nationality": "Bolivia",
+      "club": "Chacarita",
+      "currentAbility": 145
+    },
+    {
+      "name": "Sergio Daniel Galarza",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 32,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 130
+    },
+    {
+      "name": "Carlos Erwin Arias",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 6
+      },
+      "age": 27,
+      "nationality": "Bolivia",
+      "club": "Blooming",
+      "currentAbility": 118
+    },
+    {
+      "name": "Rubén Darío Tufiño",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "MC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 37,
+      "nationality": "Bolivia",
+      "club": "Bolívar",
+      "currentAbility": 138
+    },
+    {
+      "name": "Lorgio Álvarez",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Bolivia",
+      "club": "Cerro Porteño",
+      "currentAbility": 130
+    },
+    {
+      "name": "Limberg Percy Pizarro",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 128
+    },
+    {
+      "name": "Luis Gatti Ribeiro",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Bolivia",
+      "club": "Real Potosí",
+      "currentAbility": 121
+    },
+    {
+      "name": "Juan Manuel Peña",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Bolivia",
+      "foot": "Right",
+      "club": "Celta",
+      "currentAbility": 148
+    },
+    {
+      "name": "Óscar Carmelo Sánchez",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Bolivia",
+      "foot": "Right",
+      "club": "Bolívar",
+      "currentAbility": 140
+    },
+    {
+      "name": "Sergio Jáuregui",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Bolivia",
+      "club": "Blooming",
+      "currentAbility": 132
+    },
+    {
+      "name": "Ronald Arana",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 130
+    },
+    {
+      "name": "Raúl Gutiérrez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML",
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Bolivia",
+      "club": "Blooming",
+      "currentAbility": 138
+    },
+    {
+      "name": "Róger Suárez",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 135
+    },
+    {
+      "name": "Raúl Medeiros",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML",
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Bolivia",
+      "club": "Jorge Wilstermann",
+      "currentAbility": 133
+    },
+    {
+      "name": "Ariel Silva",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Bolivia",
+      "club": "Gimnasia (J)",
+      "currentAbility": 132
+    },
+    {
+      "name": "Limberg Gutiérrez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Bolivia",
+      "club": "Blooming",
+      "currentAbility": 130
+    },
+    {
+      "name": "Richard Rojas",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Bolivia",
+      "club": "The Strongest",
+      "currentAbility": 130
+    },
+    {
+      "name": "Líder Paz",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 130
+    },
+    {
+      "name": "Joselito Vaca",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 8,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Bolivia",
+      "foot": "Right",
+      "club": "Blooming",
+      "currentAbility": 129
+    },
+    {
+      "name": "Jaime Moreno",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Bolivia",
+      "foot": "Either",
+      "club": "DC United",
+      "currentAbility": 145
+    },
+    {
+      "name": "Milton Coimbra",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Bolivia",
+      "club": "Tecos",
+      "currentAbility": 141
+    },
+    {
+      "name": "Juan Arce",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Bolivia",
+      "club": "Oriente Petrolero",
+      "currentAbility": 140
+    },
+    {
+      "name": "Marcelo Moreno",
+      "fullName": "Marcelo Moreno Martins",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Bolivia",
+      "club": "Cruzeiro",
+      "currentAbility": 136
+    }
+  ],
+  "Uruguay": [
+    {
+      "name": "Sebastián Viera",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 7
+      },
+      "age": 24,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Villarreal",
+      "currentAbility": 144
+    },
+    {
+      "name": "Fernando Muslera",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 6
+      },
+      "age": 21,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 135
+    },
+    {
+      "name": "Mauricio Daniel Nanni",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 28,
+      "nationality": "Uruguay",
+      "club": "Wanderers",
+      "currentAbility": 135
+    },
+    {
+      "name": "Darío Rodríguez",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Schalke 04",
+      "currentAbility": 144
+    },
+    {
+      "name": "Federico Gastón Raríz",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Uruguay",
+      "club": "Juventud",
+      "currentAbility": 140
+    },
+    {
+      "name": "Carlos Andrés Diogo",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Zaragoza",
+      "currentAbility": 156
+    },
+    {
+      "name": "Daniel Alejandro Lembo",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 9,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Betis",
+      "currentAbility": 145
+    },
+    {
+      "name": "Sorondo",
+      "fullName": "Gonzalo Sorondo",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Internacional",
+      "currentAbility": 155
+    },
+    {
+      "name": "Diego Alfredo Lugano",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 8,
+        "tackling": 10,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 9,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Uruguay",
+      "club": "Fenerbahçe",
+      "currentAbility": 145
+    },
+    {
+      "name": "Pablo Martín Lima",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Uruguay",
+      "club": "Vélez",
+      "currentAbility": 138
+    },
+    {
+      "name": "Diego Lopez",
+      "fullName": "Diego López",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Uruguay",
+      "club": "Cagliari",
+      "currentAbility": 139
+    },
+    {
+      "name": "Walter Gargano",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 4,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Napoli",
+      "currentAbility": 150
+    },
+    {
+      "name": "Pablo García",
+      "fullName": "Pablo Gabriel García",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Real Madrid",
+      "currentAbility": 148
+    },
+    {
+      "name": "Juan Martín Parodi",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Uruguay",
+      "club": "Al Ahli (UAE)",
+      "currentAbility": 148
+    },
+    {
+      "name": "Guillermo Giacomazzi",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Uruguay",
+      "club": "Palermo",
+      "currentAbility": 148
+    },
+    {
+      "name": "Carlos Javier Grossmüller",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Schalke 04",
+      "currentAbility": 148
+    },
+    {
+      "name": "Vicente Sánchez",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 9,
+        "crossing": 9,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Toluca",
+      "currentAbility": 146
+    },
+    {
+      "name": "Gianni Guigou",
+      "fullName": "Gianni Bismark Guigou Martinez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Treviso",
+      "currentAbility": 146
+    },
+    {
+      "name": "Gustavo Antonio Varela",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Schalke 04",
+      "currentAbility": 145
+    },
+    {
+      "name": "Diego Forlán",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Atlético Madrid",
+      "currentAbility": 160
+    },
+    {
+      "name": "Chevantón",
+      "fullName": "Javier Ernesto Chevantón Espinosa",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Sevilla",
+      "currentAbility": 143
+    },
+    {
+      "name": "Antonio Pacheco",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Uruguay",
+      "foot": "Right",
+      "club": "Peñarol",
+      "currentAbility": 140
+    },
+    {
+      "name": "Sebastián Abreu",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 2,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 4,
+        "heading": 9,
+        "finishing": 9,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Uruguay",
+      "foot": "Left",
+      "club": "Tigres",
+      "currentAbility": 138
+    }
+  ],
+  "Peru": [
+    {
+      "name": "Leão Butrón",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 30,
+      "nationality": "Peru",
+      "club": "Atlético Alianza",
+      "currentAbility": 135
+    },
+    {
+      "name": "George Forsyth",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 25,
+      "nationality": "Peru",
+      "foot": "Right",
+      "club": "Atalanta",
+      "currentAbility": 132
+    },
+    {
+      "name": "Erick Delgado",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 25,
+      "nationality": "Peru",
+      "club": "Sporting Cristal",
+      "currentAbility": 130
+    },
+    {
+      "name": "Martín Hidalgo",
+      "fullName": "Emilio Martín Hidalgo",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 6,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Peru",
+      "foot": "Left",
+      "club": "Grêmio",
+      "currentAbility": 144
+    },
+    {
+      "name": "Walter Hugo Zevallos",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Peru",
+      "club": "Melgar",
+      "currentAbility": 135
+    },
+    {
+      "name": "Nolberto Solano",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 9,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Peru",
+      "foot": "Either",
+      "club": "West Ham",
+      "currentAbility": 149
+    },
+    {
+      "name": "Jorge Antonio Soto",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Peru",
+      "club": "Sporting Cristal",
+      "currentAbility": 138
+    },
+    {
+      "name": "José Alberto Soto",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 37,
+      "nationality": "Peru",
+      "club": "Alianza Lima",
+      "currentAbility": 132
+    },
+    {
+      "name": "Santiago Acasiete",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Peru",
+      "club": "Almería",
+      "currentAbility": 132
+    },
+    {
+      "name": "Wálter Vílchez",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Peru",
+      "club": "Puebla",
+      "currentAbility": 130
+    },
+    {
+      "name": "Javier Soria",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Peru",
+      "club": "Atlético Alianza",
+      "currentAbility": 132
+    },
+    {
+      "name": "Marko Ciurlizza",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Peru",
+      "club": "Alianza Lima",
+      "currentAbility": 149
+    },
+    {
+      "name": "Roberto Palacios",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 7,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Peru",
+      "foot": "Left",
+      "club": "LDU de Quito",
+      "currentAbility": 147
+    },
+    {
+      "name": "Jefferson Farfán",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Peru",
+      "foot": "Right",
+      "club": "PSV",
+      "currentAbility": 147
+    },
+    {
+      "name": "Andrés Mendoza",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Peru",
+      "foot": "Left",
+      "club": "Metalurg Donetsk",
+      "currentAbility": 140
+    },
+    {
+      "name": "Roberto Holsen",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Peru",
+      "club": "Alianza Lima",
+      "currentAbility": 138
+    },
+    {
+      "name": "Juan Manuel Risco Vargas",
+      "position": "DMC",
+      "positions": [
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 5,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Peru",
+      "club": "Catania",
+      "currentAbility": 136
+    },
+    {
+      "name": "Juan José Velásquez",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Peru",
+      "club": "Coronel Bolognesi",
+      "currentAbility": 135
+    },
+    {
+      "name": "Juan José Jayo",
+      "position": "DMC",
+      "positions": [
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Peru",
+      "foot": "Right",
+      "club": "Alianza Lima",
+      "currentAbility": 133
+    },
+    {
+      "name": "Claudio Pizarro",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Peru",
+      "foot": "Either",
+      "club": "Chelsea",
+      "currentAbility": 154
+    },
+    {
+      "name": "Abel Augusto Lobatón",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Peru",
+      "club": "Aucas",
+      "currentAbility": 134
+    },
+    {
+      "name": "Roberto Silva",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 3,
+        "crossing": 4,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Peru",
+      "foot": "Right",
+      "club": "Unión",
+      "currentAbility": 130
+    },
+    {
+      "name": "Flavio Maestri",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Peru",
+      "club": "San Luis",
+      "currentAbility": 128
+    }
+  ],
+  "Brazil": [
+    {
+      "name": "Dida",
+      "fullName": "Nélson de Jesús Silva",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 6,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 7
+      },
+      "age": 34,
+      "nationality": "Brazil",
+      "foot": "Left",
+      "club": "Milan",
+      "currentAbility": 172
+    },
+    {
+      "name": "Júlio César",
+      "fullName": "Júlio César Soares Espíndola",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 9
+      },
+      "age": 28,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Inter",
+      "currentAbility": 171
+    },
+    {
+      "name": "Rogério Ceni",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 9
+      },
+      "age": 34,
+      "nationality": "Brazil",
+      "club": "São Paulo",
+      "currentAbility": 167
+    },
+    {
+      "name": "Mancini",
+      "fullName": "Alessandro Faiolhe Amantino",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DR",
+        "DMC",
+        "ML",
+        "MR",
+        "AML",
+        "AMR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Roma",
+      "currentAbility": 168
+    },
+    {
+      "name": "Bordon",
+      "fullName": "Marcelo José da Silva Müller",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 3,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Brazil",
+      "foot": "Left",
+      "club": "Schalke 04",
+      "currentAbility": 165
+    },
+    {
+      "name": "Cicinho",
+      "fullName": "Cícero João de Cézare",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Roma",
+      "currentAbility": 170
+    },
+    {
+      "name": "Maicon",
+      "fullName": "Maicon Douglas Sizenando",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Inter",
+      "currentAbility": 169
+    },
+    {
+      "name": "Lúcio",
+      "fullName": "Lucimar da Silva Ferreira",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "FC Bayern",
+      "currentAbility": 170
+    },
+    {
+      "name": "Miranda",
+      "fullName": "João Miranda de Souza Filho",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Brazil",
+      "club": "São Paulo",
+      "currentAbility": 165
+    },
+    {
+      "name": "Alex Silva",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Brazil",
+      "club": "São Paulo",
+      "currentAbility": 165
+    },
+    {
+      "name": "Daniel Alves",
+      "fullName": "Daniel Alves da Silva",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Sevilla",
+      "currentAbility": 168
+    },
+    {
+      "name": "Kaká",
+      "fullName": "Ricardo Izecson dos Santos Leite",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR",
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 9,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Brazil",
+      "foot": "Either",
+      "club": "Milan",
+      "currentAbility": 189
+    },
+    {
+      "name": "Ronaldinho",
+      "fullName": "Ronaldo de Assis Moreira",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 10,
+        "crossing": 9,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Barcelona",
+      "currentAbility": 185
+    },
+    {
+      "name": "Juninho Pernambucano",
+      "fullName": "Antônio Augusto Ribeiro Reis Júnior",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 9,
+        "crossing": 9,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 10,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Lyon",
+      "currentAbility": 176
+    },
+    {
+      "name": "Robinho",
+      "fullName": "Róbson de Souza",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 10,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 9,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Brazil",
+      "foot": "Either",
+      "club": "Real Madrid",
+      "currentAbility": 173
+    },
+    {
+      "name": "Gilberto Silva",
+      "fullName": "Gilberto Aparecido da Silva",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML",
+        "MR"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 4,
+        "tackling": 9,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 171
+    },
+    {
+      "name": "Emerson",
+      "fullName": "Emerson Ferreira da Rosa",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 170
+    },
+    {
+      "name": "Fábio Simplício",
+      "fullName": "Fábio Henrique Simplício",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 9,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Palermo",
+      "currentAbility": 168
+    },
+    {
+      "name": "Renato",
+      "fullName": "Renato Dirnei Florêncio",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Sevilla",
+      "currentAbility": 165
+    },
+    {
+      "name": "Ronaldo",
+      "fullName": "Ronaldo Luiz Nazário de Lima",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 170
+    },
+    {
+      "name": "Amauri",
+      "fullName": "Amauri Carvalho de Oliveira",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Palermo",
+      "currentAbility": 168
+    },
+    {
+      "name": "Éwerthon",
+      "fullName": "Éwerthon Henrique de Souza",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "Zaragoza",
+      "currentAbility": 168
+    },
+    {
+      "name": "Cacau",
+      "fullName": "Jeronimo Barreto",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Brazil",
+      "foot": "Right",
+      "club": "VfB Stuttgart",
+      "currentAbility": 163
+    }
+  ],
+  "Mexico": [
+    {
+      "name": "Óscar Pérez",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 4,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 34,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Cruz Azul",
+      "currentAbility": 155
+    },
+    {
+      "name": "Oswaldo Sánchez",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 9
+      },
+      "age": 34,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Chivas",
+      "currentAbility": 155
+    },
+    {
+      "name": "Adolfo Ríos",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 41,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "América (MEX)",
+      "currentAbility": 147
+    },
+    {
+      "name": "Carlos Salcido",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Mexico",
+      "foot": "Either",
+      "club": "PSV",
+      "currentAbility": 151
+    },
+    {
+      "name": "Octavio Valdez",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 6,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Toluca",
+      "currentAbility": 148
+    },
+    {
+      "name": "Mario Méndez",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Vélez",
+      "currentAbility": 142
+    },
+    {
+      "name": "Osvaldo Lucas",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Jaguares Tabasco",
+      "currentAbility": 141
+    },
+    {
+      "name": "Rafael Márquez",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC",
+        "MC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Barcelona",
+      "currentAbility": 172
+    },
+    {
+      "name": "Ricardo Osorio",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "VfB Stuttgart",
+      "currentAbility": 156
+    },
+    {
+      "name": "Gonzalo Pineda",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Mexico",
+      "club": "Chivas",
+      "currentAbility": 143
+    },
+    {
+      "name": "Ramón Morales",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML",
+        "AML",
+        "LW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 9,
+        "heading": 3,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Chivas",
+      "currentAbility": 144
+    },
+    {
+      "name": "Pável Pardo",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 4,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "VfB Stuttgart",
+      "currentAbility": 157
+    },
+    {
+      "name": "Neri Castillo",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Shakhtar",
+      "currentAbility": 153
+    },
+    {
+      "name": "Zinha",
+      "fullName": "Antônio Naelson da Silva",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Toluca",
+      "currentAbility": 151
+    },
+    {
+      "name": "Gabriel Caballero",
+      "position": "MR",
+      "positions": [
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 8,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Atlas",
+      "currentAbility": 144
+    },
+    {
+      "name": "Luis Ernesto Pérez",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "ML",
+        "MR",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Necaxa",
+      "currentAbility": 141
+    },
+    {
+      "name": "Juan Pablo Rodríguez",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 10,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Atlas",
+      "currentAbility": 141
+    },
+    {
+      "name": "Omar Bravo",
+      "position": "AMR",
+      "positions": [
+        "AMR",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 4,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Chivas",
+      "currentAbility": 141
+    },
+    {
+      "name": "Braulio Luna",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Mexico",
+      "foot": "Left",
+      "club": "Necaxa",
+      "currentAbility": 140
+    },
+    {
+      "name": "Jared Borgetti",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 4,
+        "marking": 2,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 10,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Cruz Azul",
+      "currentAbility": 158
+    },
+    {
+      "name": "Juan Francisco Palencia",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 4,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Chivas",
+      "currentAbility": 141
+    },
+    {
+      "name": "Guille Franco",
+      "fullName": "Guillermo Franco",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Villarreal",
+      "currentAbility": 138
+    },
+    {
+      "name": "Antonio de Nigris",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 9,
+        "finishing": 9,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Mexico",
+      "foot": "Right",
+      "club": "Monterrey",
+      "currentAbility": 138
+    }
+  ],
+  "Ecuador": [
+    {
+      "name": "José Francisco Cevallos",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 36,
+      "nationality": "Ecuador",
+      "club": "Barcelona (ECU)",
+      "currentAbility": 138
+    },
+    {
+      "name": "Geovanny Ibarra",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 37,
+      "nationality": "Ecuador",
+      "club": "El Nacional",
+      "currentAbility": 135
+    },
+    {
+      "name": "Cristián Rafael Mora",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 28,
+      "nationality": "Ecuador",
+      "club": "LDU de Quito",
+      "currentAbility": 132
+    },
+    {
+      "name": "Alberto Montaño",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 37,
+      "nationality": "Ecuador",
+      "club": "Deportivo Cuenca",
+      "currentAbility": 130
+    },
+    {
+      "name": "John Patricio Cagua",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Ecuador",
+      "club": "El Nacional",
+      "currentAbility": 126
+    },
+    {
+      "name": "Neicer Reasco",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Ecuador",
+      "club": "São Paulo",
+      "currentAbility": 153
+    },
+    {
+      "name": "Luis Oswaldo Gómez",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Ecuador",
+      "club": "Barcelona (ECU)",
+      "currentAbility": 136
+    },
+    {
+      "name": "Francisco Gómez",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 6,
+        "dribbling": 2,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Ecuador",
+      "foot": "Right",
+      "club": "Oaxaca",
+      "currentAbility": 135
+    },
+    {
+      "name": "Giovanny Espinoza",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Ecuador",
+      "club": "Vitesse",
+      "currentAbility": 132
+    },
+    {
+      "name": "Marlon Ritter Ayoví",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Ecuador",
+      "club": "Deportivo Quito",
+      "currentAbility": 132
+    },
+    {
+      "name": "Ulises de la Cruz",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "DMC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Ecuador",
+      "foot": "Right",
+      "club": "Reading",
+      "currentAbility": 134
+    },
+    {
+      "name": "Edison Méndez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Ecuador",
+      "foot": "Right",
+      "club": "PSV",
+      "currentAbility": 148
+    },
+    {
+      "name": "Edwin Rolando Tenorio",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Ecuador",
+      "club": "LDU de Quito",
+      "currentAbility": 137
+    },
+    {
+      "name": "Alfonso Obregón",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Ecuador",
+      "club": "Deportivo Cuenca",
+      "currentAbility": 136
+    },
+    {
+      "name": "Luis Antonio Valencia",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Ecuador",
+      "club": "Villarreal",
+      "currentAbility": 136
+    },
+    {
+      "name": "Wellington Sánchez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Ecuador",
+      "club": "Emelec",
+      "currentAbility": 133
+    },
+    {
+      "name": "Ángel Oswaldo Fernández",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Ecuador",
+      "club": "El Nacional",
+      "currentAbility": 131
+    },
+    {
+      "name": "Héctor José Carabalí",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Ecuador",
+      "club": "Barcelona (ECU)",
+      "currentAbility": 129
+    },
+    {
+      "name": "Cristián Rolando Lara",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 10,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Ecuador",
+      "foot": "Either",
+      "club": "El Nacional",
+      "currentAbility": 127
+    },
+    {
+      "name": "Franklin Agustín Salas",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 9,
+        "crossing": 7,
+        "heading": 9,
+        "finishing": 9,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Ecuador",
+      "club": "LDU de Quito",
+      "currentAbility": 155
+    },
+    {
+      "name": "Carlos Vicente Tenorio",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Ecuador",
+      "club": "Al Sadd",
+      "currentAbility": 147
+    },
+    {
+      "name": "Agustín Delgado",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 2,
+        "tackling": 5,
+        "dribbling": 2,
+        "crossing": 2,
+        "heading": 9,
+        "finishing": 8,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Ecuador",
+      "foot": "Right",
+      "club": "LDU de Quito",
+      "currentAbility": 135
+    },
+    {
+      "name": "Iván Kaviedes",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Ecuador",
+      "foot": "Right",
+      "club": "AEK Larnaca",
+      "currentAbility": 132
+    }
+  ],
+  "Chile": [
+    {
+      "name": "Claudio Bravo",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 8
+      },
+      "age": 24,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Real Sociedad",
+      "currentAbility": 136
+    },
+    {
+      "name": "Johnny Herrera",
+      "fullName": "Johnny Cristian Herrera Munoz",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 6
+      },
+      "age": 26,
+      "nationality": "Chile",
+      "club": "Everton (CHI)",
+      "currentAbility": 120
+    },
+    {
+      "name": "Miguel Pinto",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 2,
+        "longShots": 3,
+        "handling": 5
+      },
+      "age": 24,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Universidad de Chile",
+      "currentAbility": 119
+    },
+    {
+      "name": "Rodrigo Tello",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "MC",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "Besiktas",
+      "currentAbility": 140
+    },
+    {
+      "name": "Rafael Olarra",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 2,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "Universidad de Chile",
+      "currentAbility": 134
+    },
+    {
+      "name": "Pablo Contreras",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 2,
+        "heading": 7,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Celta",
+      "currentAbility": 138
+    },
+    {
+      "name": "Gonzalo Jara",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Chile",
+      "club": "Colo Colo",
+      "currentAbility": 125
+    },
+    {
+      "name": "Jorge Vargas",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Red Bull Salzburg",
+      "currentAbility": 144
+    },
+    {
+      "name": "Ricardo Rojas",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 9,
+        "dribbling": 4,
+        "crossing": 5,
+        "heading": 10,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "América (MEX)",
+      "currentAbility": 139
+    },
+    {
+      "name": "Eros Pérez",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "Universidad Católica",
+      "currentAbility": 132
+    },
+    {
+      "name": "Rodrigo Antonio Pérez",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DMC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Chile",
+      "club": "Cobreloa",
+      "currentAbility": 132
+    },
+    {
+      "name": "David Marcelo Pizarro",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Roma",
+      "currentAbility": 165
+    },
+    {
+      "name": "Maldonado",
+      "fullName": "Claudio Andrés del Transito Maldonado",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Santos",
+      "currentAbility": 157
+    },
+    {
+      "name": "Jorge Valdivia",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 9,
+        "crossing": 7,
+        "heading": 3,
+        "finishing": 9,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Palmeiras",
+      "currentAbility": 147
+    },
+    {
+      "name": "Mark González",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 6,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "Betis",
+      "currentAbility": 145
+    },
+    {
+      "name": "Matías Fernández",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 9,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Villarreal",
+      "currentAbility": 144
+    },
+    {
+      "name": "Héctor Arturo Sanhueza",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Chile",
+      "club": "Colo Colo",
+      "currentAbility": 142
+    },
+    {
+      "name": "José Luis Sierra",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 39,
+      "nationality": "Chile",
+      "club": "Unión Española",
+      "currentAbility": 137
+    },
+    {
+      "name": "Carlos Villanueva",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Chile",
+      "club": "Audax Italiano",
+      "currentAbility": 137
+    },
+    {
+      "name": "Humberto Suazo",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 10,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Chile",
+      "club": "Monterrey",
+      "currentAbility": 154
+    },
+    {
+      "name": "Marcelo Josè Salas",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 2,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Chile",
+      "foot": "Left",
+      "club": "Universidad de Chile",
+      "currentAbility": 150
+    },
+    {
+      "name": "Rodrigo Valenzuela",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 8,
+        "crossing": 9,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Chile",
+      "foot": "Right",
+      "club": "Besiktas",
+      "currentAbility": 133
+    },
+    {
+      "name": "Luis Pedro Figueroa",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Chile",
+      "club": "Banfield",
+      "currentAbility": 132
+    }
+  ],
+  "Argentina": [
+    {
+      "name": "Roberto Abbondanzieri",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 2,
+        "tackling": 1,
+        "dribbling": 4,
+        "crossing": 2,
+        "heading": 2,
+        "finishing": 1,
+        "longShots": 9,
+        "handling": 8
+      },
+      "age": 35,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Getafe",
+      "currentAbility": 160
+    },
+    {
+      "name": "Leo Franco",
+      "fullName": "Leonardo Neoren Franco",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 8,
+        "handling": 8
+      },
+      "age": 30,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Atlético Madrid",
+      "currentAbility": 155
+    },
+    {
+      "name": "Sergio Germán Romero",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 20,
+      "nationality": "Argentina",
+      "club": "AZ",
+      "currentAbility": 153
+    },
+    {
+      "name": "Gabriel Heinze",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 9,
+        "tackling": 10,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Real Madrid",
+      "currentAbility": 164
+    },
+    {
+      "name": "Juan Pablo Sorín",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "HSV",
+      "currentAbility": 151
+    },
+    {
+      "name": "Javier Zanetti",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "DMC",
+        "MR"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 4,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Inter",
+      "currentAbility": 171
+    },
+    {
+      "name": "Lionel Sebastián Scaloni",
+      "position": "DR",
+      "positions": [
+        "DR",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 160
+    },
+    {
+      "name": "Gabriel Milito",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 10,
+        "tackling": 9,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Barcelona",
+      "currentAbility": 170
+    },
+    {
+      "name": "Walter Samuel",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 3,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Inter",
+      "currentAbility": 170
+    },
+    {
+      "name": "Roberto Ayala",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 2,
+        "heading": 7,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Zaragoza",
+      "currentAbility": 164
+    },
+    {
+      "name": "Nicolás Burdisso",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Inter",
+      "currentAbility": 164
+    },
+    {
+      "name": "Lionel Messi",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 10,
+        "crossing": 9,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Barcelona",
+      "currentAbility": 182
+    },
+    {
+      "name": "Juan Román Riquelme",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 10,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 10,
+        "heading": 3,
+        "finishing": 9,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Argentina",
+      "foot": "Either",
+      "club": "Villarreal",
+      "currentAbility": 175
+    },
+    {
+      "name": "Esteban Cambiasso",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Inter",
+      "currentAbility": 172
+    },
+    {
+      "name": "Pablo Aimar",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 2,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 8,
+        "heading": 3,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Zaragoza",
+      "currentAbility": 170
+    },
+    {
+      "name": "Maxi Rodríguez",
+      "fullName": "Maximiliano Rodríguez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 9,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Atlético Madrid",
+      "currentAbility": 168
+    },
+    {
+      "name": "Juan Sebastián Verón",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 9,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Argentina",
+      "foot": "Either",
+      "club": "Estudiantes (LP)",
+      "currentAbility": 161
+    },
+    {
+      "name": "Ariel Miguel Ibagaza",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 9,
+        "marking": 2,
+        "tackling": 5,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 2,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Mallorca",
+      "currentAbility": 160
+    },
+    {
+      "name": "Andrés D'Alessandro",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 9,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 9,
+        "crossing": 9,
+        "heading": 3,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Argentina",
+      "foot": "Left",
+      "club": "Zaragoza",
+      "currentAbility": 159
+    },
+    {
+      "name": "Rodrigo Palacio",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Boca",
+      "currentAbility": 168
+    },
+    {
+      "name": "Diego Milito",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 8,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 9,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Zaragoza",
+      "currentAbility": 166
+    },
+    {
+      "name": "Javier Saviola",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 2,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 9,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Argentina",
+      "foot": "Right",
+      "club": "Real Madrid",
+      "currentAbility": 164
+    },
+    {
+      "name": "Hernán Jorge Crespo",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 3,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 3
+      },
+      "age": 31,
+      "nationality": "Argentina",
+      "foot": "Either",
+      "club": "Inter",
+      "currentAbility": 164
+    }
+  ],
+  "USA": [
+    {
+      "name": "Tim Howard",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 8
+      },
+      "age": 28,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Everton",
+      "currentAbility": 157
+    },
+    {
+      "name": "Brad Friedel",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 2,
+        "longShots": 8,
+        "handling": 8
+      },
+      "age": 36,
+      "nationality": "United States",
+      "foot": "Either",
+      "club": "Blackburn",
+      "currentAbility": 149
+    },
+    {
+      "name": "Joe Cannon",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 32,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Los Angeles",
+      "currentAbility": 143
+    },
+    {
+      "name": "Carlos Bocanegra",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 4,
+        "marking": 8,
+        "tackling": 6,
+        "dribbling": 4,
+        "crossing": 3,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 2,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "United States",
+      "foot": "Left",
+      "club": "Fulham",
+      "currentAbility": 145
+    },
+    {
+      "name": "Frankie Hejduk",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DR",
+        "DMC",
+        "ML",
+        "MR",
+        "AML",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 5,
+        "crossing": 2,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Columbus",
+      "currentAbility": 136
+    },
+    {
+      "name": "Pablo Mastroeni",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 2,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Colorado",
+      "currentAbility": 146
+    },
+    {
+      "name": "Oguchi Onyewu",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "United States",
+      "foot": "Either",
+      "club": "Standard CL",
+      "currentAbility": 138
+    },
+    {
+      "name": "Greg Berhalter",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 4,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "United States",
+      "foot": "Left",
+      "club": "1860 München",
+      "currentAbility": 135
+    },
+    {
+      "name": "Steven Cherundolo",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Hannover 96",
+      "currentAbility": 135
+    },
+    {
+      "name": "Jay DeMerit",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 2,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Watford",
+      "currentAbility": 134
+    },
+    {
+      "name": "Eddie Pope",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Real Salt Lake",
+      "currentAbility": 131
+    },
+    {
+      "name": "Landon Donovan",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Los Angeles",
+      "currentAbility": 144
+    },
+    {
+      "name": "Clint Dempsey",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "MR",
+        "AMC",
+        "AMR",
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "United States",
+      "foot": "Either",
+      "club": "Fulham",
+      "currentAbility": 141
+    },
+    {
+      "name": "Steve Ralston",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "New England",
+      "currentAbility": 140
+    },
+    {
+      "name": "DaMarcus Beasley",
+      "position": "AML",
+      "positions": [
+        "AML",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 6,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "United States",
+      "foot": "Left",
+      "club": "Rangers",
+      "currentAbility": 138
+    },
+    {
+      "name": "Bobby Convey",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 5,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 4,
+        "finishing": 6,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "United States",
+      "foot": "Either",
+      "club": "Reading",
+      "currentAbility": 138
+    },
+    {
+      "name": "Claudio Reyna",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Red Bull New York",
+      "currentAbility": 132
+    },
+    {
+      "name": "Ben Olsen",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "DC United",
+      "currentAbility": 130
+    },
+    {
+      "name": "Pat Noonan",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "New England",
+      "currentAbility": 130
+    },
+    {
+      "name": "Brian McBride",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Fulham",
+      "currentAbility": 148
+    },
+    {
+      "name": "Eddie Johnson",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 9,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "Kansas City",
+      "currentAbility": 135
+    },
+    {
+      "name": "Josh Wolff",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "1860 München",
+      "currentAbility": 135
+    },
+    {
+      "name": "Taylor Twellman",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 2,
+        "tackling": 2,
+        "dribbling": 6,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "United States",
+      "foot": "Right",
+      "club": "New England",
+      "currentAbility": 131
+    }
+  ],
+  "Paraguay": [
+    {
+      "name": "Aldo Antonio Bobadilla",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 31,
+      "nationality": "Paraguay",
+      "club": "Independiente Medellín",
+      "currentAbility": 150
+    },
+    {
+      "name": "Justo Wilmar Villar",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 30,
+      "nationality": "Paraguay",
+      "club": "Newell's",
+      "currentAbility": 140
+    },
+    {
+      "name": "Diego Daniel Barreto",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 26,
+      "nationality": "Paraguay",
+      "club": "Newell's",
+      "currentAbility": 135
+    },
+    {
+      "name": "Claudio Morel Rodríguez",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Paraguay",
+      "foot": "Left",
+      "club": "Boca",
+      "currentAbility": 160
+    },
+    {
+      "name": "Luis Romero",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "MC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 8,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 6
+      },
+      "age": 34,
+      "nationality": "Paraguay",
+      "foot": "Left",
+      "club": "Santos Laguna",
+      "currentAbility": 138
+    },
+    {
+      "name": "Emilio Damián Martínez",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Paraguay",
+      "club": "Libertad",
+      "currentAbility": 131
+    },
+    {
+      "name": "Julio César Irrazábal",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Paraguay",
+      "club": "Hércules",
+      "currentAbility": 130
+    },
+    {
+      "name": "Carlos Gamarra",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 10,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Paraguay",
+      "foot": "Right",
+      "club": "Olimpia",
+      "currentAbility": 160
+    },
+    {
+      "name": "Juan Daniel Cáceres",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Paraguay",
+      "club": "Belgrano",
+      "currentAbility": 138
+    },
+    {
+      "name": "Marco António Cáceres",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Paraguay",
+      "club": "Racing",
+      "currentAbility": 138
+    },
+    {
+      "name": "Jorge Daniel Núñez",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Paraguay",
+      "club": "Vélez",
+      "currentAbility": 137
+    },
+    {
+      "name": "Diego Gavilán",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Paraguay",
+      "foot": "Right",
+      "club": "Grêmio",
+      "currentAbility": 150
+    },
+    {
+      "name": "Nelson Valdez",
+      "fullName": "Nelson Antonio Haedo Valdez",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Paraguay",
+      "foot": "Either",
+      "club": "Dortmund",
+      "currentAbility": 147
+    },
+    {
+      "name": "Francisco Javier Esteche",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Paraguay",
+      "club": "12 de Octubre",
+      "currentAbility": 146
+    },
+    {
+      "name": "Derlis Florentín",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Paraguay",
+      "club": "Nacional (URU)",
+      "currentAbility": 142
+    },
+    {
+      "name": "Derlis Soto",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 34,
+      "nationality": "Paraguay",
+      "club": "12 de Octubre",
+      "currentAbility": 141
+    },
+    {
+      "name": "Nelson Cuevas",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 6,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Paraguay",
+      "foot": "Right",
+      "club": "América (MEX)",
+      "currentAbility": 141
+    },
+    {
+      "name": "Toro Acuña",
+      "fullName": "Roberto Miguel Acuña",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 10,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Paraguay",
+      "foot": "Right",
+      "club": "Rosario",
+      "currentAbility": 140
+    },
+    {
+      "name": "Edgar Barreto",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 8,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 4,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Paraguay",
+      "foot": "Either",
+      "club": "Reggina",
+      "currentAbility": 138
+    },
+    {
+      "name": "Salvador Cabañas",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Paraguay",
+      "club": "América (MEX)",
+      "currentAbility": 147
+    },
+    {
+      "name": "Julio César Yegros",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 36,
+      "nationality": "Paraguay",
+      "foot": "Left",
+      "club": "Veracruz",
+      "currentAbility": 141
+    },
+    {
+      "name": "Roque Santa Cruz",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Paraguay",
+      "foot": "Either",
+      "club": "Blackburn",
+      "currentAbility": 140
+    },
+    {
+      "name": "Óscar Cardozo",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Paraguay",
+      "foot": "Left",
+      "club": "Benfica",
+      "currentAbility": 139
+    }
+  ],
+  "Colombia": [
+    {
+      "name": "Aly Fahrid Mondragón",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 9
+      },
+      "age": 36,
+      "nationality": "Colombia",
+      "club": "1.FC Köln",
+      "currentAbility": 160
+    },
+    {
+      "name": "Oscar Córdoba",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 6,
+        "dribbling": 2,
+        "crossing": 2,
+        "heading": 2,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 8
+      },
+      "age": 37,
+      "nationality": "Colombia",
+      "foot": "Left",
+      "club": "Antalyaspor",
+      "currentAbility": 153
+    },
+    {
+      "name": "Juan Carlos Henao",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 36,
+      "nationality": "Colombia",
+      "club": "Once Caldas",
+      "currentAbility": 150
+    },
+    {
+      "name": "Samuel Antonio Vanegas",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "club": "Once Caldas",
+      "currentAbility": 158
+    },
+    {
+      "name": "Edgar Cataño",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 37,
+      "nationality": "Colombia",
+      "club": "Once Caldas",
+      "currentAbility": 155
+    },
+    {
+      "name": "Bustos",
+      "fullName": "Rubén Darío Bustos",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Grêmio",
+      "currentAbility": 145
+    },
+    {
+      "name": "Gerardo Alberto Bedoya",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DR",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Colombia",
+      "club": "Millonarios",
+      "currentAbility": 139
+    },
+    {
+      "name": "Iván Ramiro Córdoba",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 6,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "foot": "Either",
+      "club": "Inter",
+      "currentAbility": 171
+    },
+    {
+      "name": "Luis Amaranto Perea",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 3,
+        "heading": 6,
+        "finishing": 2,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Atlético Madrid",
+      "currentAbility": 155
+    },
+    {
+      "name": "Aquivaldo Mosquera",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 1,
+        "crossing": 2,
+        "heading": 9,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Sevilla",
+      "currentAbility": 148
+    },
+    {
+      "name": "Wilmer Ortegón",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Colombia",
+      "club": "Once Caldas",
+      "currentAbility": 141
+    },
+    {
+      "name": "Fabián Andrés Vargas",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Colombia",
+      "club": "Boca",
+      "currentAbility": 150
+    },
+    {
+      "name": "Elkin Soto",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Colombia",
+      "club": "Mainz",
+      "currentAbility": 150
+    },
+    {
+      "name": "Herly Enrique Alcázar",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "AMR",
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "club": "Once Caldas",
+      "currentAbility": 145
+    },
+    {
+      "name": "Giovanni Hernández",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "club": "Colo Colo",
+      "currentAbility": 143
+    },
+    {
+      "name": "Freddy Indurley Grisales",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 9,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Colombia",
+      "club": "Colón",
+      "currentAbility": 143
+    },
+    {
+      "name": "Edwin Valencia",
+      "fullName": "Edwin Armando Valencia Rodriguez",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Colombia",
+      "club": "Atlético Paranaense",
+      "currentAbility": 143
+    },
+    {
+      "name": "Ricardo Manuel Siciliano",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Millonarios",
+      "currentAbility": 143
+    },
+    {
+      "name": "Jorge Horacio Serna",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 9,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Colombia",
+      "club": "Como",
+      "currentAbility": 143
+    },
+    {
+      "name": "Juan Pablo Angel",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 7,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Red Bull New York",
+      "currentAbility": 150
+    },
+    {
+      "name": "Martín Garcia",
+      "fullName": "Martín Edwin García",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Colombia",
+      "club": "Necaxa",
+      "currentAbility": 147
+    },
+    {
+      "name": "Edwin Congo",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 4,
+        "marking": 2,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Recreativo",
+      "currentAbility": 140
+    },
+    {
+      "name": "Wason Renteria",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 5,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Colombia",
+      "foot": "Right",
+      "club": "Porto",
+      "currentAbility": 140
+    }
+  ]
+}

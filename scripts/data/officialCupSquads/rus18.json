@@ -1,0 +1,4491 @@
+{
+  "Egypt": [
+    {
+      "name": "Essam El Hadary",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Al Taawoun"
+    },
+    {
+      "name": "Ali Gabr",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "West Bromwich Albion"
+    },
+    {
+      "name": "Ahmed Elmohamady",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Aston Villa"
+    },
+    {
+      "name": "Omar Gaber",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Los Angeles FC"
+    },
+    {
+      "name": "Sam Morsy",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Wigan Athletic"
+    },
+    {
+      "name": "Ahmed Hegazi",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "West Bromwich Albion"
+    },
+    {
+      "name": "Ahmed Fathy",
+      "pos": "DF",
+      "squadNumber": 7,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Tarek Hamed",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Zamalek"
+    },
+    {
+      "name": "Marwan Mohsen",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Kahraba",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Al-Ittihad"
+    },
+    {
+      "name": "Ayman Ashraf",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Mohamed Abdel Shafy",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Al Fateh"
+    },
+    {
+      "name": "Ramadan Sobhi",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Stoke City"
+    },
+    {
+      "name": "Mahmoud Hamdy",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Zamalek"
+    },
+    {
+      "name": "Sherif Ekramy",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Mohamed Elneny",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Shikabala",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Al Raed"
+    },
+    {
+      "name": "Abdallah El Said",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "KuPS"
+    },
+    {
+      "name": "Saad Samir",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Trézéguet",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Kasımpaşa"
+    },
+    {
+      "name": "Amr Warda",
+      "pos": "FW",
+      "squadNumber": 22,
+      "club": "Atromitos"
+    },
+    {
+      "name": "Mohamed El Shenawy",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Al Ahly"
+    }
+  ],
+  "Russia": [
+    {
+      "name": "Igor Akinfeev",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Mário Fernandes",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Ilya Kutepov",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Spartak Moscow"
+    },
+    {
+      "name": "Sergei Ignashevich",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Andrei Semyonov",
+      "altName": "Andrei Sergeyevich Semyonov",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Akhmat Grozny"
+    },
+    {
+      "name": "Denis Cheryshev",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Villarreal"
+    },
+    {
+      "name": "Daler Kuzyayev",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Zenit Saint Petersburg"
+    },
+    {
+      "name": "Yury Gazinsky",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Krasnodar"
+    },
+    {
+      "name": "Alan Dzagoev",
+      "pos": "MF",
+      "squadNumber": 9,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Fyodor Smolov",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Krasnodar"
+    },
+    {
+      "name": "Roman Zobnin",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Spartak Moscow"
+    },
+    {
+      "name": "Andrey Lunyov",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Zenit Saint Petersburg"
+    },
+    {
+      "name": "Fyodor Kudryashov",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Rubin Kazan"
+    },
+    {
+      "name": "Vladimir Granat",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Rubin Kazan"
+    },
+    {
+      "name": "Aleksei Miranchuk",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Anton Miranchuk",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Aleksandr Golovin",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Yuri Zhirkov",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Zenit Saint Petersburg"
+    },
+    {
+      "name": "Aleksandr Samedov",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Spartak Moscow"
+    },
+    {
+      "name": "Vladimir Gabulov",
+      "pos": "GK",
+      "squadNumber": 20,
+      "club": "Club Brugge"
+    },
+    {
+      "name": "Aleksandr Yerokhin",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Zenit Saint Petersburg"
+    },
+    {
+      "name": "Artem Dzyuba",
+      "pos": "FW",
+      "squadNumber": 22,
+      "club": "Arsenal Tula"
+    },
+    {
+      "name": "Igor Smolnikov",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Zenit Saint Petersburg"
+    }
+  ],
+  "Saudi Arabia": [
+    {
+      "name": "Abdullah Al-Mayouf",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Mansoor Al-Harbi",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Osama Hawsawi",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Ali Al-Bulaihi",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Omar Hawsawi",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Al Nassr"
+    },
+    {
+      "name": "Mohammed Al-Breik",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Salman Al-Faraj",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Yahya Al-Shehri",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Leganés"
+    },
+    {
+      "name": "Hattan Bahebri",
+      "pos": "MF",
+      "squadNumber": 9,
+      "club": "Al Shabab"
+    },
+    {
+      "name": "Mohammad Al-Sahlawi",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Al Nassr"
+    },
+    {
+      "name": "Abdulmalek Al-Khaibri",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Mohamed Kanno",
+      "pos": "MF",
+      "squadNumber": 12,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Yasser Al-Shahrani",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Abdullah Otayf",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Al Hilal"
+    },
+    {
+      "name": "Abdullah Al-Khaibari",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Al Shabab"
+    },
+    {
+      "name": "Housain Al-Mogahwi",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Taisir Al-Jassim",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Salem Al-Dawsari",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Villarreal"
+    },
+    {
+      "name": "Fahad Al-Muwallad",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Levante"
+    },
+    {
+      "name": "Muhannad Assiri",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Yasser Al-Mosailem",
+      "pos": "GK",
+      "squadNumber": 21,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Mohammed Al-Owais",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Motaz Hawsawi",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Al Ahli"
+    }
+  ],
+  "Uruguay": [
+    {
+      "name": "Fernando Muslera",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Galatasaray"
+    },
+    {
+      "name": "José Giménez",
+      "altName": "José María Giménez",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Diego Godín",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Guillermo Varela",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Peñarol"
+    },
+    {
+      "name": "Carlos Sánchez",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Monterrey"
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Juventus"
+    },
+    {
+      "name": "Cristian Rodríguez",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Peñarol"
+    },
+    {
+      "name": "Nahitan Nández",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Boca Juniors"
+    },
+    {
+      "name": "Luis Suárez",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Giorgian de Arrascaeta",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Cruzeiro"
+    },
+    {
+      "name": "Cristhian Stuani",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Girona"
+    },
+    {
+      "name": "Martín Campaña",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Independiente"
+    },
+    {
+      "name": "Gastón Silva",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Independiente"
+    },
+    {
+      "name": "Lucas Torreira",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Sampdoria"
+    },
+    {
+      "name": "Matías Vecino",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Inter Milan"
+    },
+    {
+      "name": "Maxi Pereira",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Porto"
+    },
+    {
+      "name": "Diego Laxalt",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Genoa"
+    },
+    {
+      "name": "Maxi Gómez",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Celta Vigo"
+    },
+    {
+      "name": "Sebastián Coates",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Jonathan Urretaviscaya",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Monterrey"
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Lazio"
+    },
+    {
+      "name": "Martín Silva",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Vasco da Gama"
+    }
+  ],
+  "Iran": [
+    {
+      "name": "Alireza Beiranvand",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Persepolis"
+    },
+    {
+      "name": "Mehdi Torabi",
+      "pos": "MF",
+      "squadNumber": 2,
+      "club": "Saipa"
+    },
+    {
+      "name": "Ehsan Hajsafi",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Olympiacos"
+    },
+    {
+      "name": "Rouzbeh Cheshmi",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Esteghlal"
+    },
+    {
+      "name": "Milad Mohammadi",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Akhmat Grozny"
+    },
+    {
+      "name": "Saeid Ezatolahi",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Amkar Perm"
+    },
+    {
+      "name": "Masoud Shojaei",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "AEK Athens"
+    },
+    {
+      "name": "Morteza Pouraliganji",
+      "pos": "DF",
+      "squadNumber": 8,
+      "club": "Al Sadd"
+    },
+    {
+      "name": "Omid Ebrahimi",
+      "pos": "MF",
+      "squadNumber": 9,
+      "club": "Esteghlal"
+    },
+    {
+      "name": "Karim Ansarifard",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Olympiacos"
+    },
+    {
+      "name": "Vahid Amiri",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Persepolis"
+    },
+    {
+      "name": "Mohammad Rashid Mazaheri",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Zob Ahan"
+    },
+    {
+      "name": "Mohammad Reza Khanzadeh",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Padideh"
+    },
+    {
+      "name": "Saman Ghoddos",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Östersund"
+    },
+    {
+      "name": "Pejman Montazeri",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Esteghlal"
+    },
+    {
+      "name": "Reza Ghoochannejhad",
+      "pos": "FW",
+      "squadNumber": 16,
+      "club": "Heerenveen"
+    },
+    {
+      "name": "Mehdi Taremi",
+      "pos": "FW",
+      "squadNumber": 17,
+      "club": "Al-Gharafa"
+    },
+    {
+      "name": "Alireza Jahanbakhsh",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "AZ"
+    },
+    {
+      "name": "Majid Hosseini",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Esteghlal"
+    },
+    {
+      "name": "Sardar Azmoun",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Rubin Kazan"
+    },
+    {
+      "name": "Ashkan Dejagah",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Nottingham Forest"
+    },
+    {
+      "name": "Amir Abedzadeh",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Marítimo"
+    },
+    {
+      "name": "Ramin Rezaeian",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Oostende"
+    }
+  ],
+  "Morocco": [
+    {
+      "name": "Yassine Bounou",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Girona"
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Hamza Mendyl",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Lille"
+    },
+    {
+      "name": "Manuel da Costa",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "İstanbul Başakşehir"
+    },
+    {
+      "name": "Medhi Benatia",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Juventus"
+    },
+    {
+      "name": "Romain Saïss",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Wolverhampton Wanderers"
+    },
+    {
+      "name": "Hakim Ziyech",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Ajax"
+    },
+    {
+      "name": "Karim El Ahmadi",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Feyenoord"
+    },
+    {
+      "name": "Ayoub El Kaabi",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "RS Berkane"
+    },
+    {
+      "name": "Younès Belhanda",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Galatasaray"
+    },
+    {
+      "name": "Fayçal Fajr",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Getafe"
+    },
+    {
+      "name": "Munir Mohamedi",
+      "altName": "Munir Mohand Mohamedi",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Numancia"
+    },
+    {
+      "name": "Khalid Boutaïb",
+      "pos": "FW",
+      "squadNumber": 13,
+      "club": "Yeni Malatyaspor"
+    },
+    {
+      "name": "Mbark Boussoufa",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Al Jazira"
+    },
+    {
+      "name": "Youssef Aït Bennasser",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Caen"
+    },
+    {
+      "name": "Nordin Amrabat",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Leganés"
+    },
+    {
+      "name": "Nabil Dirar",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Fenerbahçe"
+    },
+    {
+      "name": "Amine Harit",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Schalke 04"
+    },
+    {
+      "name": "Youssef En-Nesyri",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Málaga"
+    },
+    {
+      "name": "Aziz Bouhaddouz",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "FC St. Pauli"
+    },
+    {
+      "name": "Sofyan Amrabat",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Feyenoord"
+    },
+    {
+      "name": "Ahmed Reda Tagnaouti",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "IR Tanger"
+    },
+    {
+      "name": "Mehdi Carcela",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Standard Liège"
+    }
+  ],
+  "Portugal": [
+    {
+      "name": "Rui Patrício",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Bruno Alves",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Rangers"
+    },
+    {
+      "name": "Pepe",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Beşiktaş"
+    },
+    {
+      "name": "Manuel Fernandes",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Raphaël Guerreiro",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "José Fonte",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Dalian Yifang"
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "João Moutinho",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Monaco"
+    },
+    {
+      "name": "André Silva",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Milan"
+    },
+    {
+      "name": "João Mário",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "West Ham United"
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Anthony Lopes",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Lyon"
+    },
+    {
+      "name": "Rúben Dias",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Benfica"
+    },
+    {
+      "name": "William Carvalho",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Ricardo Pereira",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Porto"
+    },
+    {
+      "name": "Bruno Fernandes",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Gonçalo Guedes",
+      "pos": "FW",
+      "squadNumber": 17,
+      "club": "Valencia"
+    },
+    {
+      "name": "Gelson Martins",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Mário Rui",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Napoli"
+    },
+    {
+      "name": "Ricardo Quaresma",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Beşiktaş"
+    },
+    {
+      "name": "Cédric",
+      "altName": "Cédric Soares",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Southampton"
+    },
+    {
+      "name": "Beto",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Göztepe"
+    },
+    {
+      "name": "Adrien Silva",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Leicester City"
+    }
+  ],
+  "Spain": [
+    {
+      "name": "David de Gea",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Dani Carvajal",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Gerard Piqué",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Nacho",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Sergio Busquets",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Andrés Iniesta",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Saúl",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Koke",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Rodrigo",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Valencia"
+    },
+    {
+      "name": "Thiago",
+      "altName": "Thiago Alcântara",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Lucas Vázquez",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Álvaro Odriozola",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Real Sociedad"
+    },
+    {
+      "name": "Kepa Arrizabalaga",
+      "pos": "GK",
+      "squadNumber": 13,
+      "club": "Athletic Bilbao"
+    },
+    {
+      "name": "César Azpilicueta",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Sergio Ramos",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Nacho Monreal",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Iago Aspas",
+      "pos": "FW",
+      "squadNumber": 17,
+      "club": "Celta Vigo"
+    },
+    {
+      "name": "Jordi Alba",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Diego Costa",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Marco Asensio",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "David Silva",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Isco",
+      "pos": "MF",
+      "squadNumber": 22,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Napoli"
+    }
+  ],
+  "Australia": [
+    {
+      "name": "Mathew Ryan",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Brighton & Hove Albion"
+    },
+    {
+      "name": "Miloš Degenek",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Yokohama F. Marinos"
+    },
+    {
+      "name": "James Meredith",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Millwall"
+    },
+    {
+      "name": "Tim Cahill",
+      "pos": "FW",
+      "squadNumber": 4,
+      "club": "Millwall"
+    },
+    {
+      "name": "Mark Milligan",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Matthew Jurman",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Suwon Samsung Bluewings"
+    },
+    {
+      "name": "Mathew Leckie",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Hertha BSC"
+    },
+    {
+      "name": "Massimo Luongo",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Queens Park Rangers"
+    },
+    {
+      "name": "Tomi Juric",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Luzern"
+    },
+    {
+      "name": "Robbie Kruse",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "VfL Bochum"
+    },
+    {
+      "name": "Andrew Nabbout",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Urawa Red Diamonds"
+    },
+    {
+      "name": "Brad Jones",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Feyenoord"
+    },
+    {
+      "name": "Aaron Mooy",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Huddersfield Town"
+    },
+    {
+      "name": "Jamie Maclaren",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Hibernian"
+    },
+    {
+      "name": "Mile Jedinak",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Aston Villa"
+    },
+    {
+      "name": "Aziz Behich",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Bursaspor"
+    },
+    {
+      "name": "Daniel Arzani",
+      "pos": "FW",
+      "squadNumber": 17,
+      "club": "Melbourne City"
+    },
+    {
+      "name": "Danny Vukovic",
+      "pos": "GK",
+      "squadNumber": 18,
+      "club": "Genk"
+    },
+    {
+      "name": "Josh Risdon",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Western Sydney Wanderers"
+    },
+    {
+      "name": "Trent Sainsbury",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Grasshopper"
+    },
+    {
+      "name": "Dimitri Petratos",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Newcastle Jets"
+    },
+    {
+      "name": "Jackson Irvine",
+      "pos": "MF",
+      "squadNumber": 22,
+      "club": "Hull City"
+    },
+    {
+      "name": "Tom Rogic",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Celtic"
+    }
+  ],
+  "Denmark": [
+    {
+      "name": "Kasper Schmeichel",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Michael Krohn-Dehli",
+      "pos": "MF",
+      "squadNumber": 2,
+      "club": "Deportivo La Coruña"
+    },
+    {
+      "name": "Jannik Vestergaard",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Simon Kjær",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Jonas Knudsen",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Ipswich Town"
+    },
+    {
+      "name": "Andreas Christensen",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Chelsea"
+    },
+    {
+      "name": "William Kvist",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Copenhagen"
+    },
+    {
+      "name": "Thomas Delaney",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Werder Bremen"
+    },
+    {
+      "name": "Nicolai Jørgensen",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Feyenoord"
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Martin Braithwaite",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Bordeaux"
+    },
+    {
+      "name": "Kasper Dolberg",
+      "pos": "FW",
+      "squadNumber": 12,
+      "club": "Ajax"
+    },
+    {
+      "name": "Mathias Jørgensen",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Huddersfield Town"
+    },
+    {
+      "name": "Henrik Dalsgaard",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Brentford"
+    },
+    {
+      "name": "Viktor Fischer",
+      "pos": "FW",
+      "squadNumber": 15,
+      "club": "Copenhagen"
+    },
+    {
+      "name": "Jonas Lössl",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Huddersfield Town"
+    },
+    {
+      "name": "Jens Stryger Larsen",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Udinese"
+    },
+    {
+      "name": "Lukas Lerager",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Bordeaux"
+    },
+    {
+      "name": "Lasse Schöne",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Ajax"
+    },
+    {
+      "name": "Yussuf Poulsen",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "RB Leipzig"
+    },
+    {
+      "name": "Andreas Cornelius",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Atalanta"
+    },
+    {
+      "name": "Frederik Rønnow",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Brøndby"
+    },
+    {
+      "name": "Pione Sisto",
+      "pos": "FW",
+      "squadNumber": 23,
+      "club": "Celta Vigo"
+    }
+  ],
+  "France": [
+    {
+      "name": "Hugo Lloris",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Benjamin Pavard",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "VfB Stuttgart"
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Raphaël Varane",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Samuel Umtiti",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Paul Pogba",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Antoine Griezmann",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Thomas Lemar",
+      "pos": "FW",
+      "squadNumber": 8,
+      "club": "Monaco"
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Corentin Tolisso",
+      "pos": "MF",
+      "squadNumber": 12,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "N'Golo Kanté",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Juventus"
+    },
+    {
+      "name": "Steven Nzonzi",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Marseille"
+    },
+    {
+      "name": "Adil Rami",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Marseille"
+    },
+    {
+      "name": "Nabil Fekir",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Lyon"
+    },
+    {
+      "name": "Djibril Sidibé",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Monaco"
+    },
+    {
+      "name": "Florian Thauvin",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Marseille"
+    },
+    {
+      "name": "Lucas Hernandez",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Benjamin Mendy",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Paris Saint-Germain"
+    }
+  ],
+  "Peru": [
+    {
+      "name": "Pedro Gallese",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Veracruz"
+    },
+    {
+      "name": "Alberto Rodríguez",
+      "altName": "Alberto Junior Rodríguez",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Atlético Junior"
+    },
+    {
+      "name": "Aldo Corzo",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Universitario"
+    },
+    {
+      "name": "Anderson Santamaría",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Puebla"
+    },
+    {
+      "name": "Miguel Araujo",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Alianza Lima"
+    },
+    {
+      "name": "Miguel Trauco",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Flamengo"
+    },
+    {
+      "name": "Paolo Hurtado",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Vitória de Guimarães"
+    },
+    {
+      "name": "Christian Cueva",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "São Paulo"
+    },
+    {
+      "name": "Paolo Guerrero",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Flamengo"
+    },
+    {
+      "name": "Jefferson Farfán",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Raúl Ruidíaz",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Morelia"
+    },
+    {
+      "name": "Carlos Cáceda",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Deportivo Municipal"
+    },
+    {
+      "name": "Renato Tapia",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Feyenoord"
+    },
+    {
+      "name": "Andy Polo",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Portland Timbers"
+    },
+    {
+      "name": "Christian Ramos",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Veracruz"
+    },
+    {
+      "name": "Wilder Cartagena",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Veracruz"
+    },
+    {
+      "name": "Luis Advíncula",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Lobos BUAP"
+    },
+    {
+      "name": "André Carrillo",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Watford"
+    },
+    {
+      "name": "Yoshimar Yotún",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Orlando City SC"
+    },
+    {
+      "name": "Edison Flores",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "AaB"
+    },
+    {
+      "name": "José Carvallo",
+      "pos": "GK",
+      "squadNumber": 21,
+      "club": "UTC"
+    },
+    {
+      "name": "Nilson Loyola",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Melgar"
+    },
+    {
+      "name": "Pedro Aquino",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Lobos BUAP"
+    }
+  ],
+  "Argentina": [
+    {
+      "name": "Nahuel Guzmán",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Tigres UANL"
+    },
+    {
+      "name": "Gabriel Mercado",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Ajax"
+    },
+    {
+      "name": "Cristian Ansaldi",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Torino"
+    },
+    {
+      "name": "Lucas Biglia",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Milan"
+    },
+    {
+      "name": "Federico Fazio",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Roma"
+    },
+    {
+      "name": "Éver Banega",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Marcos Acuña",
+      "pos": "DF",
+      "squadNumber": 8,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Gonzalo Higuaín",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Juventus"
+    },
+    {
+      "name": "Lionel Messi",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Franco Armani",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "River Plate"
+    },
+    {
+      "name": "Maximiliano Meza",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Independiente"
+    },
+    {
+      "name": "Javier Mascherano",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Hebei China Fortune"
+    },
+    {
+      "name": "Enzo Pérez",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "River Plate"
+    },
+    {
+      "name": "Marcos Rojo",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Eduardo Salvio",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Benfica"
+    },
+    {
+      "name": "Sergio Agüero",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Paulo Dybala",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Juventus"
+    },
+    {
+      "name": "Cristian Pavón",
+      "pos": "MF",
+      "squadNumber": 22,
+      "club": "Boca Juniors"
+    },
+    {
+      "name": "Willy Caballero",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Chelsea"
+    }
+  ],
+  "Croatia": [
+    {
+      "name": "Dominik Livaković",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Dinamo Zagreb"
+    },
+    {
+      "name": "Šime Vrsaljko",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Ivan Strinić",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Sampdoria"
+    },
+    {
+      "name": "Ivan Perišić",
+      "pos": "FW",
+      "squadNumber": 4,
+      "club": "Inter Milan"
+    },
+    {
+      "name": "Vedran Ćorluka",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Ivan Rakitić",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Mateo Kovačić",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Andrej Kramarić",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "TSG Hoffenheim"
+    },
+    {
+      "name": "Luka Modrić",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Marcelo Brozović",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Inter Milan"
+    },
+    {
+      "name": "Lovre Kalinić",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Gent"
+    },
+    {
+      "name": "Tin Jedvaj",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Bayer Leverkusen"
+    },
+    {
+      "name": "Filip Bradarić",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Rijeka"
+    },
+    {
+      "name": "Duje Ćaleta-Car",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Red Bull Salzburg"
+    },
+    {
+      "name": "Nikola Kalinić",
+      "pos": "FW",
+      "squadNumber": 16,
+      "club": "Milan"
+    },
+    {
+      "name": "Mario Mandžukić",
+      "pos": "FW",
+      "squadNumber": 17,
+      "club": "Juventus"
+    },
+    {
+      "name": "Ante Rebić",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Milan Badelj",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Fiorentina"
+    },
+    {
+      "name": "Marko Pjaca",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Schalke 04"
+    },
+    {
+      "name": "Domagoj Vida",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Beşiktaş"
+    },
+    {
+      "name": "Josip Pivarić",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Dynamo Kyiv"
+    },
+    {
+      "name": "Danijel Subašić",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Monaco"
+    }
+  ],
+  "Iceland": [
+    {
+      "name": "Hannes Þór Halldórsson",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Randers"
+    },
+    {
+      "name": "Birkir Már Sævarsson",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Valur"
+    },
+    {
+      "name": "Samúel Friðjónsson",
+      "pos": "MF",
+      "squadNumber": 3,
+      "club": "Vålerenga"
+    },
+    {
+      "name": "Albert Guðmundsson",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "PSV Eindhoven"
+    },
+    {
+      "name": "Sverrir Ingi Ingason",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Rostov"
+    },
+    {
+      "name": "Ragnar Sigurðsson",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Rostov"
+    },
+    {
+      "name": "Jóhann Berg Guðmundsson",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Burnley"
+    },
+    {
+      "name": "Birkir Bjarnason",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Aston Villa"
+    },
+    {
+      "name": "Björn Bergmann Sigurðarson",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Rostov"
+    },
+    {
+      "name": "Gylfi Sigurðsson",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Everton"
+    },
+    {
+      "name": "Alfreð Finnbogason",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "FC Augsburg"
+    },
+    {
+      "name": "Frederik Schram",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Roskilde"
+    },
+    {
+      "name": "Rúnar Alex Rúnarsson",
+      "pos": "GK",
+      "squadNumber": 13,
+      "club": "Nordsjælland"
+    },
+    {
+      "name": "Kári Árnason",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Aberdeen"
+    },
+    {
+      "name": "Hólmar Örn Eyjólfsson",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Levski Sofia"
+    },
+    {
+      "name": "Ólafur Ingi Skúlason",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Kardemir Karabükspor"
+    },
+    {
+      "name": "Aron Gunnarsson",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Cardiff City"
+    },
+    {
+      "name": "Hörður Björgvin Magnússon",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Bristol City"
+    },
+    {
+      "name": "Rúrik Gíslason",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "SV Sandhausen"
+    },
+    {
+      "name": "Emil Hallfreðsson",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Udinese"
+    },
+    {
+      "name": "Arnór Ingvi Traustason",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Malmö FF"
+    },
+    {
+      "name": "Jón Daði Böðvarsson",
+      "pos": "FW",
+      "squadNumber": 22,
+      "club": "Reading"
+    },
+    {
+      "name": "Ari Freyr Skúlason",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Lokeren"
+    }
+  ],
+  "Nigeria": [
+    {
+      "name": "Ikechukwu Ezenwa",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Enyimba"
+    },
+    {
+      "name": "Brian Idowu",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Amkar Perm"
+    },
+    {
+      "name": "Elderson Echiéjilé",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Cercle Brugge"
+    },
+    {
+      "name": "Wilfred Ndidi",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Leicester City"
+    },
+    {
+      "name": "William Troost-Ekong",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Bursaspor"
+    },
+    {
+      "name": "Leon Balogun",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Mainz 05"
+    },
+    {
+      "name": "Ahmed Musa",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "CSKA Moscow"
+    },
+    {
+      "name": "Peter Etebo",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Las Palmas"
+    },
+    {
+      "name": "Odion Ighalo",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Changchun Yatai"
+    },
+    {
+      "name": "John Obi Mikel",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Tianjin TEDA"
+    },
+    {
+      "name": "Victor Moses",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Shehu Abdullahi",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Bursaspor"
+    },
+    {
+      "name": "Simy",
+      "pos": "FW",
+      "squadNumber": 13,
+      "club": "Crotone"
+    },
+    {
+      "name": "Kelechi Iheanacho",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Joel Obi",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Torino"
+    },
+    {
+      "name": "Daniel Akpeyi",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Chippa United"
+    },
+    {
+      "name": "Ogenyi Onazi",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Trabzonspor"
+    },
+    {
+      "name": "Alex Iwobi",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Arsenal"
+    },
+    {
+      "name": "John Ogu",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Hapoel Be'er Sheva"
+    },
+    {
+      "name": "Chidozie Awaziem",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Nantes"
+    },
+    {
+      "name": "Tyronne Ebuehi",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "ADO Den Haag"
+    },
+    {
+      "name": "Kenneth Omeruo",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Kasımpaşa"
+    },
+    {
+      "name": "Francis Uzoho",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Deportivo La Coruña"
+    }
+  ],
+  "Brazil": [
+    {
+      "name": "Alisson Becker",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Roma"
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Miranda",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Inter Milan"
+    },
+    {
+      "name": "Pedro Geromel",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Grêmio"
+    },
+    {
+      "name": "Casemiro",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Filipe Luís",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Atlético Madrid"
+    },
+    {
+      "name": "Douglas Costa",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Juventus"
+    },
+    {
+      "name": "Renato Augusto",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Beijing Sinobo Guoan"
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Neymar",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Philippe Coutinho",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Marcelo",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Marquinhos",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Danilo",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Paulinho",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Cássio",
+      "altName": "Cássio Ramos",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Corinthians"
+    },
+    {
+      "name": "Fernandinho",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Fred",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Shakhtar Donetsk"
+    },
+    {
+      "name": "Willian",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Roberto Firmino",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Taison",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Shakhtar Donetsk"
+    },
+    {
+      "name": "Fagner",
+      "altName": "Fagner Conserva Lemos",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Corinthians"
+    },
+    {
+      "name": "Ederson",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Manchester City"
+    }
+  ],
+  "Costa Rica": [
+    {
+      "name": "Keylor Navas",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Jhonny Acosta",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Águilas Doradas"
+    },
+    {
+      "name": "Giancarlo González",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Bologna"
+    },
+    {
+      "name": "Ian Smith",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Norrköping"
+    },
+    {
+      "name": "Celso Borges",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Deportivo La Coruña"
+    },
+    {
+      "name": "Óscar Duarte",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Espanyol"
+    },
+    {
+      "name": "Christian Bolaños",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Saprissa"
+    },
+    {
+      "name": "Bryan Oviedo",
+      "pos": "DF",
+      "squadNumber": 8,
+      "club": "Sunderland"
+    },
+    {
+      "name": "Daniel Colindres",
+      "pos": "MF",
+      "squadNumber": 9,
+      "club": "Saprissa"
+    },
+    {
+      "name": "Bryan Ruiz",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Sporting CP"
+    },
+    {
+      "name": "Johan Venegas",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Saprissa"
+    },
+    {
+      "name": "Joel Campbell",
+      "pos": "FW",
+      "squadNumber": 12,
+      "club": "Real Betis"
+    },
+    {
+      "name": "Rodney Wallace",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "New York City FC"
+    },
+    {
+      "name": "Randall Azofeifa",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Herediano"
+    },
+    {
+      "name": "Francisco Calvo",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Minnesota United FC"
+    },
+    {
+      "name": "Cristian Gamboa",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Celtic"
+    },
+    {
+      "name": "Yeltsin Tejeda",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Lausanne"
+    },
+    {
+      "name": "Patrick Pemberton",
+      "pos": "GK",
+      "squadNumber": 18,
+      "club": "Alajuelense"
+    },
+    {
+      "name": "Kendall Waston",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Vancouver Whitecaps FC"
+    },
+    {
+      "name": "David Guzmán",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Portland Timbers"
+    },
+    {
+      "name": "Marco Ureña",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Los Angeles FC"
+    },
+    {
+      "name": "Kenner Gutiérrez",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Alajuelense"
+    },
+    {
+      "name": "Leonel Moreira",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Herediano"
+    }
+  ],
+  "Serbia": [
+    {
+      "name": "Vladimir Stojković",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Partizan"
+    },
+    {
+      "name": "Antonio Rukavina",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Villarreal"
+    },
+    {
+      "name": "Duško Tošić",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Beşiktaş"
+    },
+    {
+      "name": "Luka Milivojević",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Crystal Palace"
+    },
+    {
+      "name": "Uroš Spajić",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Anderlecht"
+    },
+    {
+      "name": "Branislav Ivanović",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Zenit Saint Petersburg"
+    },
+    {
+      "name": "Andrija Živković",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Benfica"
+    },
+    {
+      "name": "Aleksandar Prijović",
+      "pos": "FW",
+      "squadNumber": 8,
+      "club": "PAOK"
+    },
+    {
+      "name": "Aleksandar Mitrović",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Fulham"
+    },
+    {
+      "name": "Dušan Tadić",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Southampton"
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": "DF",
+      "squadNumber": 11,
+      "club": "Roma"
+    },
+    {
+      "name": "Predrag Rajković",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Maccabi Tel Aviv"
+    },
+    {
+      "name": "Miloš Veljković",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Werder Bremen"
+    },
+    {
+      "name": "Milan Rodić",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Red Star Belgrade"
+    },
+    {
+      "name": "Nikola Milenković",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Fiorentina"
+    },
+    {
+      "name": "Marko Grujić",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Cardiff City"
+    },
+    {
+      "name": "Filip Kostić",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Hamburger SV"
+    },
+    {
+      "name": "Nemanja Radonjić",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Red Star Belgrade"
+    },
+    {
+      "name": "Luka Jović",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Sergej Milinković-Savić",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Lazio"
+    },
+    {
+      "name": "Nemanja Matić",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Adem Ljajić",
+      "pos": "MF",
+      "squadNumber": 22,
+      "club": "Torino"
+    },
+    {
+      "name": "Marko Dmitrović",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Eibar"
+    }
+  ],
+  "Switzerland": [
+    {
+      "name": "Yann Sommer",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Stephan Lichtsteiner",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Juventus"
+    },
+    {
+      "name": "François Moubandje",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Toulouse"
+    },
+    {
+      "name": "Nico Elvedi",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Michael Lang",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Basel"
+    },
+    {
+      "name": "Breel Embolo",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Schalke 04"
+    },
+    {
+      "name": "Remo Freuler",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Atalanta"
+    },
+    {
+      "name": "Haris Seferovic",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Benfica"
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Valon Behrami",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Udinese"
+    },
+    {
+      "name": "Yvon Mvogo",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "RB Leipzig"
+    },
+    {
+      "name": "Ricardo Rodriguez",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Milan"
+    },
+    {
+      "name": "Steven Zuber",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "TSG Hoffenheim"
+    },
+    {
+      "name": "Blerim Džemaili",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Bologna"
+    },
+    {
+      "name": "Gelson Fernandes",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Denis Zakaria",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Mario Gavranović",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Dinamo Zagreb"
+    },
+    {
+      "name": "Josip Drmić",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Johan Djourou",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Antalyaspor"
+    },
+    {
+      "name": "Roman Bürki",
+      "pos": "GK",
+      "squadNumber": 21,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Fabian Schär",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Deportivo La Coruña"
+    },
+    {
+      "name": "Xherdan Shaqiri",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Stoke City"
+    }
+  ],
+  "Germany": [
+    {
+      "name": "Manuel Neuer",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Marvin Plattenhardt",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Hertha BSC"
+    },
+    {
+      "name": "Jonas Hector",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "1. FC Köln"
+    },
+    {
+      "name": "Matthias Ginter",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Sami Khedira",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Juventus"
+    },
+    {
+      "name": "Julian Draxler",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Toni Kroos",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Real Madrid"
+    },
+    {
+      "name": "Timo Werner",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "RB Leipzig"
+    },
+    {
+      "name": "Mesut Özil",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Marco Reus",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Kevin Trapp",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Leon Goretzka",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Schalke 04"
+    },
+    {
+      "name": "Niklas Süle",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Antonio Rüdiger",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Jérôme Boateng",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Joshua Kimmich",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Sebastian Rudy",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Julian Brandt",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Bayer Leverkusen"
+    },
+    {
+      "name": "İlkay Gündoğan",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Marc-André ter Stegen",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Mario Gómez",
+      "pos": "FW",
+      "squadNumber": 23,
+      "club": "VfB Stuttgart"
+    }
+  ],
+  "Mexico": [
+    {
+      "name": "José de Jesús Corona",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Cruz Azul"
+    },
+    {
+      "name": "Hugo Ayala",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Tigres UANL"
+    },
+    {
+      "name": "Carlos Salcedo",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Rafael Márquez",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Atlas"
+    },
+    {
+      "name": "Érick Gutiérrez",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Pachuca"
+    },
+    {
+      "name": "Jonathan dos Santos",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "LA Galaxy"
+    },
+    {
+      "name": "Miguel Layún",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Marco Fabián",
+      "pos": "FW",
+      "squadNumber": 8,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Raúl Jiménez",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Benfica"
+    },
+    {
+      "name": "Giovani dos Santos",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "LA Galaxy"
+    },
+    {
+      "name": "Carlos Vela",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Los Angeles FC"
+    },
+    {
+      "name": "Alfredo Talavera",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Toluca"
+    },
+    {
+      "name": "Guillermo Ochoa",
+      "pos": "GK",
+      "squadNumber": 13,
+      "club": "Standard Liège"
+    },
+    {
+      "name": "Javier Hernández",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "West Ham United"
+    },
+    {
+      "name": "Héctor Moreno",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Real Sociedad"
+    },
+    {
+      "name": "Héctor Herrera",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Porto"
+    },
+    {
+      "name": "Jesús Manuel Corona",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Porto"
+    },
+    {
+      "name": "Andrés Guardado",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Real Betis"
+    },
+    {
+      "name": "Oribe Peralta",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "América"
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Tigres UANL"
+    },
+    {
+      "name": "Edson Álvarez",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "América"
+    },
+    {
+      "name": "Hirving Lozano",
+      "pos": "FW",
+      "squadNumber": 22,
+      "club": "PSV Eindhoven"
+    },
+    {
+      "name": "Jesús Gallardo",
+      "pos": "MF",
+      "squadNumber": 23,
+      "club": "Pumas UNAM"
+    }
+  ],
+  "South Korea": [
+    {
+      "name": "Kim Seung-gyu",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Vissel Kobe"
+    },
+    {
+      "name": "Lee Yong",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Jeonbuk Hyundai Motors"
+    },
+    {
+      "name": "Jung Seung-hyun",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Sagan Tosu"
+    },
+    {
+      "name": "Oh Ban-suk",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Jeju United"
+    },
+    {
+      "name": "Yun Young-sun",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Seongnam FC"
+    },
+    {
+      "name": "Park Joo-ho",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Ulsan Hyundai"
+    },
+    {
+      "name": "Son Heung-min",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Ju Se-jong",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Asan Mugunghwa"
+    },
+    {
+      "name": "Kim Shin-wook",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Jeonbuk Hyundai Motors"
+    },
+    {
+      "name": "Lee Seung-woo",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Hellas Verona"
+    },
+    {
+      "name": "Hwang Hee-chan",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Red Bull Salzburg"
+    },
+    {
+      "name": "Kim Min-woo",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Sangju Sangmu"
+    },
+    {
+      "name": "Koo Ja-cheol",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "FC Augsburg"
+    },
+    {
+      "name": "Hong Chul",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Sangju Sangmu"
+    },
+    {
+      "name": "Jung Woo-young",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Vissel Kobe"
+    },
+    {
+      "name": "Ki Sung-yueng",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Swansea City"
+    },
+    {
+      "name": "Lee Jae-sung",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Jeonbuk Hyundai Motors"
+    },
+    {
+      "name": "Moon Seon-min",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Incheon United"
+    },
+    {
+      "name": "Kim Young-gwon",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Guangzhou Evergrande"
+    },
+    {
+      "name": "Jang Hyun-soo",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "FC Tokyo"
+    },
+    {
+      "name": "Kim Jin-hyeon",
+      "pos": "GK",
+      "squadNumber": 21,
+      "club": "Cerezo Osaka"
+    },
+    {
+      "name": "Go Yo-han",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "FC Seoul"
+    },
+    {
+      "name": "Jo Hyeon-woo",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Daegu FC"
+    }
+  ],
+  "Sweden": [
+    {
+      "name": "Robin Olsen",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Copenhagen"
+    },
+    {
+      "name": "Mikael Lustig",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Celtic"
+    },
+    {
+      "name": "Victor Lindelöf",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Andreas Granqvist",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Krasnodar"
+    },
+    {
+      "name": "Martin Olsson",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Swansea City"
+    },
+    {
+      "name": "Ludwig Augustinsson",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Werder Bremen"
+    },
+    {
+      "name": "Sebastian Larsson",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Hull City"
+    },
+    {
+      "name": "Albin Ekdal",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Hamburger SV"
+    },
+    {
+      "name": "Marcus Berg",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Al Ain"
+    },
+    {
+      "name": "Emil Forsberg",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "RB Leipzig"
+    },
+    {
+      "name": "John Guidetti",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Alavés"
+    },
+    {
+      "name": "Karl-Johan Johnsson",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Guingamp"
+    },
+    {
+      "name": "Gustav Svensson",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Seattle Sounders FC"
+    },
+    {
+      "name": "Filip Helander",
+      "pos": "DF",
+      "squadNumber": 14,
+      "club": "Bologna"
+    },
+    {
+      "name": "Oscar Hiljemark",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "Genoa"
+    },
+    {
+      "name": "Emil Krafth",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Bologna"
+    },
+    {
+      "name": "Viktor Claesson",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Krasnodar"
+    },
+    {
+      "name": "Pontus Jansson",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Leeds United"
+    },
+    {
+      "name": "Marcus Rohdén",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Crotone"
+    },
+    {
+      "name": "Ola Toivonen",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Toulouse"
+    },
+    {
+      "name": "Jimmy Durmaz",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Toulouse"
+    },
+    {
+      "name": "Isaac Kiese Thelin",
+      "pos": "FW",
+      "squadNumber": 22,
+      "club": "Waasland-Beveren"
+    },
+    {
+      "name": "Kristoffer Nordfeldt",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Swansea City"
+    }
+  ],
+  "Belgium": [
+    {
+      "name": "Thibaut Courtois",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Toby Alderweireld",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Thomas Vermaelen",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Jan Vertonghen",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Tianjin Quanjian"
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Marouane Fellaini",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Yannick Carrasco",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Dalian Yifang"
+    },
+    {
+      "name": "Simon Mignolet",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Koen Casteels",
+      "pos": "GK",
+      "squadNumber": 13,
+      "club": "VfL Wolfsburg"
+    },
+    {
+      "name": "Dries Mertens",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Napoli"
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Paris Saint-Germain"
+    },
+    {
+      "name": "Thorgan Hazard",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Borussia Mönchengladbach"
+    },
+    {
+      "name": "Youri Tielemans",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Monaco"
+    },
+    {
+      "name": "Adnan Januzaj",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Real Sociedad"
+    },
+    {
+      "name": "Mousa Dembélé",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Dedryck Boyata",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Celtic"
+    },
+    {
+      "name": "Michy Batshuayi",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Nacer Chadli",
+      "pos": "MF",
+      "squadNumber": 22,
+      "club": "West Bromwich Albion"
+    },
+    {
+      "name": "Leander Dendoncker",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Anderlecht"
+    }
+  ],
+  "England": [
+    {
+      "name": "Jordan Pickford",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Everton"
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Danny Rose",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Eric Dier",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "John Stones",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Harry Maguire",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Jesse Lingard",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Harry Kane",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Jamie Vardy",
+      "pos": "FW",
+      "squadNumber": 11,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Kieran Trippier",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Jack Butland",
+      "pos": "GK",
+      "squadNumber": 13,
+      "club": "Stoke City"
+    },
+    {
+      "name": "Danny Welbeck",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Chelsea"
+    },
+    {
+      "name": "Phil Jones",
+      "pos": "DF",
+      "squadNumber": 16,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Fabian Delph",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Manchester City"
+    },
+    {
+      "name": "Ashley Young",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Manchester United"
+    },
+    {
+      "name": "Dele Alli",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "Tottenham Hotspur"
+    },
+    {
+      "name": "Ruben Loftus-Cheek",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Crystal Palace"
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Nick Pope",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Burnley"
+    }
+  ],
+  "Panama": [
+    {
+      "name": "Jaime Penedo",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Dinamo București"
+    },
+    {
+      "name": "Michael Amir Murillo",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "New York Red Bulls"
+    },
+    {
+      "name": "Harold Cummings",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "San Jose Earthquakes"
+    },
+    {
+      "name": "Fidel Escobar",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "New York Red Bulls"
+    },
+    {
+      "name": "Román Torres",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Seattle Sounders FC"
+    },
+    {
+      "name": "Gabriel Gómez",
+      "altName": "Gabriel Enrique Gómez",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Atlético Bucaramanga"
+    },
+    {
+      "name": "Blas Pérez",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Municipal"
+    },
+    {
+      "name": "Yoel Bárcenas",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Tapachula"
+    },
+    {
+      "name": "Gabriel Torres",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Huachipato"
+    },
+    {
+      "name": "Ismael Díaz",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Deportivo Fabril"
+    },
+    {
+      "name": "Armando Cooper",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Universidad de Chile"
+    },
+    {
+      "name": "José Calderón",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Chorrillo"
+    },
+    {
+      "name": "Adolfo Machado",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Houston Dynamo"
+    },
+    {
+      "name": "Valentín Pimentel",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Plaza Amador"
+    },
+    {
+      "name": "Eric Davis",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Dunajská Streda"
+    },
+    {
+      "name": "Abdiel Arroyo",
+      "pos": "FW",
+      "squadNumber": 16,
+      "club": "Alajuelense"
+    },
+    {
+      "name": "Luis Ovalle",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "CD Olimpia"
+    },
+    {
+      "name": "Luis Tejada",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Sport Boys"
+    },
+    {
+      "name": "Ricardo Ávila",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Gent"
+    },
+    {
+      "name": "Aníbal Godoy",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "San Jose Earthquakes"
+    },
+    {
+      "name": "José Luis Rodríguez",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Gent"
+    },
+    {
+      "name": "Álex Rodríguez",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "San Francisco"
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Municipal"
+    }
+  ],
+  "Tunisia": [
+    {
+      "name": "Farouk Ben Mustapha",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Al Shabab"
+    },
+    {
+      "name": "Syam Ben Youssef",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Kasımpaşa"
+    },
+    {
+      "name": "Yohan Benalouane",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Yassine Meriah",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "CS Sfaxien"
+    },
+    {
+      "name": "Oussama Haddadi",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Dijon"
+    },
+    {
+      "name": "Rami Bedoui",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Étoile du Sahel"
+    },
+    {
+      "name": "Saîf-Eddine Khaoui",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Troyes"
+    },
+    {
+      "name": "Fakhreddine Ben Youssef",
+      "pos": "FW",
+      "squadNumber": 8,
+      "club": "Al-Ettifaq"
+    },
+    {
+      "name": "Anice Badri",
+      "pos": "MF",
+      "squadNumber": 9,
+      "club": "Espérance de Tunis"
+    },
+    {
+      "name": "Wahbi Khazri",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Rennes"
+    },
+    {
+      "name": "Dylan Bronn",
+      "pos": "DF",
+      "squadNumber": 11,
+      "club": "Gent"
+    },
+    {
+      "name": "Ali Maâloul",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Al Ahly"
+    },
+    {
+      "name": "Ferjani Sassi",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Al Nassr"
+    },
+    {
+      "name": "Mohamed Amine Ben Amor",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Al Ahli"
+    },
+    {
+      "name": "Ahmed Khalil",
+      "pos": "FW",
+      "squadNumber": 15,
+      "club": "Club Africain"
+    },
+    {
+      "name": "Aymen Mathlouthi",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Al Batin"
+    },
+    {
+      "name": "Ellyes Skhiri",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Montpellier"
+    },
+    {
+      "name": "Bassem Srarfi",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Nice"
+    },
+    {
+      "name": "Saber Khalifa",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Club Africain"
+    },
+    {
+      "name": "Ghailene Chaalali",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Espérance de Tunis"
+    },
+    {
+      "name": "Hamdi Nagguez",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Zamalek"
+    },
+    {
+      "name": "Mouez Hassen",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Châteauroux"
+    },
+    {
+      "name": "Naïm Sliti",
+      "pos": "FW",
+      "squadNumber": 23,
+      "club": "Dijon"
+    }
+  ],
+  "Colombia": [
+    {
+      "name": "David Ospina",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Arsenal"
+    },
+    {
+      "name": "Cristián Zapata",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Milan"
+    },
+    {
+      "name": "Óscar Murillo",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Pachuca"
+    },
+    {
+      "name": "Santiago Arias",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "PSV Eindhoven"
+    },
+    {
+      "name": "Wilmar Barrios",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Boca Juniors"
+    },
+    {
+      "name": "Carlos Sánchez",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Espanyol"
+    },
+    {
+      "name": "Carlos Bacca",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Villarreal"
+    },
+    {
+      "name": "Abel Aguilar",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Deportivo Cali"
+    },
+    {
+      "name": "Radamel Falcao",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Monaco"
+    },
+    {
+      "name": "James Rodríguez",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Juventus"
+    },
+    {
+      "name": "Camilo Vargas",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Deportivo Cali"
+    },
+    {
+      "name": "Yerry Mina",
+      "pos": "DF",
+      "squadNumber": 13,
+      "club": "Barcelona"
+    },
+    {
+      "name": "Luis Muriel",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Sevilla"
+    },
+    {
+      "name": "Mateus Uribe",
+      "pos": "MF",
+      "squadNumber": 15,
+      "club": "América"
+    },
+    {
+      "name": "Jefferson Lerma",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Levante"
+    },
+    {
+      "name": "Johan Mojica",
+      "pos": "DF",
+      "squadNumber": 17,
+      "club": "Girona"
+    },
+    {
+      "name": "Farid Díaz",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Olimpia"
+    },
+    {
+      "name": "Miguel Borja",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Palmeiras"
+    },
+    {
+      "name": "Juan Fernando Quintero",
+      "pos": "MF",
+      "squadNumber": 20,
+      "club": "River Plate"
+    },
+    {
+      "name": "José Izquierdo",
+      "pos": "FW",
+      "squadNumber": 21,
+      "club": "Brighton & Hove Albion"
+    },
+    {
+      "name": "José Fernando Cuadrado",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Once Caldas"
+    },
+    {
+      "name": "Davinson Sánchez",
+      "pos": "DF",
+      "squadNumber": 23,
+      "club": "Tottenham Hotspur"
+    }
+  ],
+  "Japan": [
+    {
+      "name": "Eiji Kawashima",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Metz"
+    },
+    {
+      "name": "Naomichi Ueda",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Kashima Antlers"
+    },
+    {
+      "name": "Gen Shoji",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Kashima Antlers"
+    },
+    {
+      "name": "Keisuke Honda",
+      "pos": "MF",
+      "squadNumber": 4,
+      "club": "Pachuca"
+    },
+    {
+      "name": "Yūto Nagatomo",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Galatasaray"
+    },
+    {
+      "name": "Wataru Endo",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Urawa Red Diamonds"
+    },
+    {
+      "name": "Gaku Shibasaki",
+      "pos": "MF",
+      "squadNumber": 7,
+      "club": "Getafe"
+    },
+    {
+      "name": "Genki Haraguchi",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Fortuna Düsseldorf"
+    },
+    {
+      "name": "Shinji Okazaki",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Leicester City"
+    },
+    {
+      "name": "Shinji Kagawa",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Takashi Usami",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Fortuna Düsseldorf"
+    },
+    {
+      "name": "Masaaki Higashiguchi",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Gamba Osaka"
+    },
+    {
+      "name": "Yoshinori Muto",
+      "pos": "FW",
+      "squadNumber": 13,
+      "club": "Mainz 05"
+    },
+    {
+      "name": "Takashi Inui",
+      "pos": "MF",
+      "squadNumber": 14,
+      "club": "Eibar"
+    },
+    {
+      "name": "Yuya Osako",
+      "pos": "FW",
+      "squadNumber": 15,
+      "club": "1. FC Köln"
+    },
+    {
+      "name": "Hotaru Yamaguchi",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "Cerezo Osaka"
+    },
+    {
+      "name": "Makoto Hasebe",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Eintracht Frankfurt"
+    },
+    {
+      "name": "Ryota Oshima",
+      "pos": "MF",
+      "squadNumber": 18,
+      "club": "Kawasaki Frontale"
+    },
+    {
+      "name": "Hiroki Sakai",
+      "pos": "DF",
+      "squadNumber": 19,
+      "club": "Marseille"
+    },
+    {
+      "name": "Tomoaki Makino",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Urawa Red Diamonds"
+    },
+    {
+      "name": "Gōtoku Sakai",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Hamburger SV"
+    },
+    {
+      "name": "Maya Yoshida",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Southampton"
+    },
+    {
+      "name": "Kosuke Nakamura",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "Kashiwa Reysol"
+    }
+  ],
+  "Poland": [
+    {
+      "name": "Wojciech Szczęsny",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Juventus"
+    },
+    {
+      "name": "Michał Pazdan",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Legia Warsaw"
+    },
+    {
+      "name": "Artur Jędrzejczyk",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Legia Warsaw"
+    },
+    {
+      "name": "Thiago Cionek",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "SPAL"
+    },
+    {
+      "name": "Jan Bednarek",
+      "pos": "DF",
+      "squadNumber": 5,
+      "club": "Southampton"
+    },
+    {
+      "name": "Jacek Góralski",
+      "pos": "MF",
+      "squadNumber": 6,
+      "club": "Ludogorets Razgrad"
+    },
+    {
+      "name": "Arkadiusz Milik",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Napoli"
+    },
+    {
+      "name": "Karol Linetty",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "Sampdoria"
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Bayern Munich"
+    },
+    {
+      "name": "Grzegorz Krychowiak",
+      "pos": "MF",
+      "squadNumber": 10,
+      "club": "West Bromwich Albion"
+    },
+    {
+      "name": "Kamil Grosicki",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Hull City"
+    },
+    {
+      "name": "Bartosz Białkowski",
+      "pos": "GK",
+      "squadNumber": 12,
+      "club": "Ipswich Town"
+    },
+    {
+      "name": "Maciej Rybus",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Lokomotiv Moscow"
+    },
+    {
+      "name": "Łukasz Teodorczyk",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Anderlecht"
+    },
+    {
+      "name": "Kamil Glik",
+      "pos": "DF",
+      "squadNumber": 15,
+      "club": "Monaco"
+    },
+    {
+      "name": "Jakub Błaszczykowski",
+      "pos": "MF",
+      "squadNumber": 16,
+      "club": "VfL Wolfsburg"
+    },
+    {
+      "name": "Sławomir Peszko",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Lechia Gdańsk"
+    },
+    {
+      "name": "Bartosz Bereszyński",
+      "pos": "DF",
+      "squadNumber": 18,
+      "club": "Sampdoria"
+    },
+    {
+      "name": "Piotr Zieliński",
+      "pos": "MF",
+      "squadNumber": 19,
+      "club": "Napoli"
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": "DF",
+      "squadNumber": 20,
+      "club": "Borussia Dortmund"
+    },
+    {
+      "name": "Rafał Kurzawa",
+      "pos": "MF",
+      "squadNumber": 21,
+      "club": "Górnik Zabrze"
+    },
+    {
+      "name": "Łukasz Fabiański",
+      "pos": "GK",
+      "squadNumber": 22,
+      "club": "Swansea City"
+    },
+    {
+      "name": "Dawid Kownacki",
+      "pos": "FW",
+      "squadNumber": 23,
+      "club": "Sampdoria"
+    }
+  ],
+  "Senegal": [
+    {
+      "name": "Abdoulaye Diallo",
+      "pos": "GK",
+      "squadNumber": 1,
+      "club": "Rennes"
+    },
+    {
+      "name": "Adama Mbengue",
+      "pos": "DF",
+      "squadNumber": 2,
+      "club": "Caen"
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "pos": "DF",
+      "squadNumber": 3,
+      "club": "Napoli"
+    },
+    {
+      "name": "Kara Mbodji",
+      "pos": "DF",
+      "squadNumber": 4,
+      "club": "Anderlecht"
+    },
+    {
+      "name": "Idrissa Gueye",
+      "pos": "MF",
+      "squadNumber": 5,
+      "club": "Everton"
+    },
+    {
+      "name": "Salif Sané",
+      "pos": "DF",
+      "squadNumber": 6,
+      "club": "Hannover 96"
+    },
+    {
+      "name": "Moussa Sow",
+      "pos": "FW",
+      "squadNumber": 7,
+      "club": "Bursaspor"
+    },
+    {
+      "name": "Cheikhou Kouyaté",
+      "pos": "MF",
+      "squadNumber": 8,
+      "club": "West Ham United"
+    },
+    {
+      "name": "Mame Biram Diouf",
+      "pos": "FW",
+      "squadNumber": 9,
+      "club": "Stoke City"
+    },
+    {
+      "name": "Sadio Mané",
+      "pos": "FW",
+      "squadNumber": 10,
+      "club": "Liverpool"
+    },
+    {
+      "name": "Cheikh N'Doye",
+      "pos": "MF",
+      "squadNumber": 11,
+      "club": "Birmingham City"
+    },
+    {
+      "name": "Youssouf Sabaly",
+      "pos": "DF",
+      "squadNumber": 12,
+      "club": "Bordeaux"
+    },
+    {
+      "name": "Alfred N'Diaye",
+      "pos": "MF",
+      "squadNumber": 13,
+      "club": "Wolverhampton Wanderers"
+    },
+    {
+      "name": "Moussa Konaté",
+      "pos": "FW",
+      "squadNumber": 14,
+      "club": "Amiens"
+    },
+    {
+      "name": "Diafra Sakho",
+      "pos": "FW",
+      "squadNumber": 15,
+      "club": "Rennes"
+    },
+    {
+      "name": "Khadim N'Diaye",
+      "pos": "GK",
+      "squadNumber": 16,
+      "club": "Horoya"
+    },
+    {
+      "name": "Badou Ndiaye",
+      "pos": "MF",
+      "squadNumber": 17,
+      "club": "Stoke City"
+    },
+    {
+      "name": "Ismaïla Sarr",
+      "pos": "FW",
+      "squadNumber": 18,
+      "club": "Rennes"
+    },
+    {
+      "name": "M'Baye Niang",
+      "pos": "FW",
+      "squadNumber": 19,
+      "club": "Torino"
+    },
+    {
+      "name": "Keita Baldé",
+      "pos": "FW",
+      "squadNumber": 20,
+      "club": "Monaco"
+    },
+    {
+      "name": "Lamine Gassama",
+      "pos": "DF",
+      "squadNumber": 21,
+      "club": "Alanyaspor"
+    },
+    {
+      "name": "Moussa Wagué",
+      "pos": "DF",
+      "squadNumber": 22,
+      "club": "Eupen"
+    },
+    {
+      "name": "Alfred Gomis",
+      "pos": "GK",
+      "squadNumber": 23,
+      "club": "SPAL"
+    }
+  ]
+}

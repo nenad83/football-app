@@ -5,6 +5,7 @@
  */
 
 const seasonRosterCache = new Map();
+const cupRosterCache = new Map();
 const seasonDetailsCache = new Map();
 const seasonTransferCache = new Map();
 const seasonCatalogCache = new Map();
@@ -145,6 +146,93 @@ async function fetchRosterData(filename) {
   const fallbackBase = await tryFetchLocalJson(`/data/rosters/${filename}`);
   if (fallbackBase) return fallbackBase;
 
+  return null;
+}
+
+async function fetchCupRosterData(cupId) {
+  const safeId = String(cupId || "").trim().toLowerCase();
+  if (!safeId) return null;
+
+  const isLocalDev = typeof window !== "undefined" &&
+    window.location &&
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+
+  // On localhost, prefer freshly extracted local /data/cups/rosters/<cupId>.json first
+  if (isLocalDev) {
+    const localCup = await tryFetchLocalJson(`/data/cups/rosters/${safeId}.json`);
+    if (localCup) return localCup;
+  }
+
+  // 1. Try remote Cloudflare R2
+  try {
+    const res = await fetch(`${ROSTER_BASE_URL}/cups/rosters/${safeId}.json`);
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (err) {
+    // Silent fallback to local public folder
+  }
+
+  // 2. Fallback to local /data/cups/rosters/
+  const fallbackCup = await tryFetchLocalJson(`/data/cups/rosters/${safeId}.json`);
+  if (fallbackCup) return fallbackCup;
+
+  return null;
+}
+
+function resolveActiveCupIdForTeam(teamName, season, explicitCupId = null) {
+  if (explicitCupId && explicitCupId !== "league") {
+    return String(explicitCupId).trim().toLowerCase();
+  }
+  const s = String(season || "").trim().toLowerCase();
+  if (/^[a-z]+\d{2,4}$/.test(s)) {
+    return s;
+  }
+  if (typeof window !== "undefined" && window.localStorage) {
+    try {
+      const raw = localStorage.getItem("retro_tournament_state");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.cupId && Array.isArray(parsed.teams)) {
+          const cupYear = normalizeSeasonYear(parsed.cupId);
+          const reqYear = normalizeSeasonYear(season);
+          const targetNorm = String(teamName || "").toLowerCase().trim();
+          const hasTeam = parsed.teams.some(
+            (t) => t && String(t.name || "").toLowerCase().trim() === targetNorm
+          );
+          if (hasTeam && (!season || cupYear === reqYear)) {
+            return String(parsed.cupId).trim().toLowerCase();
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+export async function loadCupRosters(cupId) {
+  const safeId = String(cupId || "").trim().toLowerCase();
+  if (!safeId) return null;
+  if (cupRosterCache.has(safeId)) {
+    return cupRosterCache.get(safeId);
+  }
+  const data = await fetchCupRosterData(safeId);
+  if (data && typeof data === "object") {
+    const cupYear = normalizeSeasonYear(safeId);
+    for (const team in data) {
+      if (Array.isArray(data[team])) {
+        data[team].forEach((p) => {
+          calibratePlayerRating(p, cupYear);
+          p.isHistorical = true;
+          if (p.condition === undefined) p.condition = 100;
+          if (p.injuryMatchesLeft === undefined) p.injuryMatchesLeft = 0;
+          if (p.morale === undefined) p.morale = 85;
+        });
+      }
+    }
+    cupRosterCache.set(safeId, data);
+    return data;
+  }
   return null;
 }
 
@@ -651,21 +739,42 @@ export async function loadSeasonRosters(season) {
  * @param {string|number} season - Season year (e.g. 2001, "2001/02")
  * @returns {Promise<Array|null>} Array of 22 player objects or null
  */
-export async function getPrebuiltRoster(teamName, season) {
+export async function getPrebuiltRoster(teamName, season, explicitCupId = null) {
   if (!teamName || !season) return null;
   const year = normalizeSeasonYear(season);
+  const activeCupId = resolveActiveCupIdForTeam(teamName, season, explicitCupId);
 
-  // Check if club has a modified transfer roster saved in localStorage
+  // Check if team has a modified roster saved in localStorage
   if (typeof window !== 'undefined' && window.localStorage) {
     const savedRaw = localStorage.getItem(`retro_roster_${teamName}_${season}`) ||
                      localStorage.getItem(`retro_roster_${teamName}_${year}`);
     if (savedRaw) {
       try {
         const savedParsed = JSON.parse(savedRaw);
-        if (Array.isArray(savedParsed) && savedParsed.length > 0) {
-          return applyCareerLedgerToSquad(teamName, savedParsed, season);
+        const isValidCupCache = !activeCupId || savedParsed.some((p) => p && p.isHistorical && p.currentAbility);
+        if (Array.isArray(savedParsed) && savedParsed.length > 0 && isValidCupCache) {
+          return activeCupId
+            ? savedParsed.map((p) => ({ ...p }))
+            : ensureSquadContracts(applyCareerLedgerToSquad(teamName, savedParsed, season));
         }
       } catch (e) {}
+    }
+  }
+
+  // International Cup Roster lookup (World Cup / Euro / Copa America)
+  if (activeCupId) {
+    const cupData = await loadCupRosters(activeCupId);
+    if (cupData) {
+      const matchedCup = findSquadForTeam(cupData, teamName);
+      if (matchedCup && matchedCup.length >= 11) {
+        return matchedCup.map((p) => ({
+          ...p,
+          isHistorical: true,
+          condition: p.condition ?? 100,
+          injuryMatchesLeft: p.injuryMatchesLeft ?? 0,
+          morale: p.morale ?? 85
+        }));
+      }
     }
   }
 
@@ -676,7 +785,7 @@ export async function getPrebuiltRoster(teamName, season) {
   if (!seasonData) return null;
 
   const matched = findSquadForTeam(seasonData, teamName);
-  return matched ? applyCareerLedgerToSquad(teamName, matched, season) : null;
+  return matched ? ensureSquadContracts(applyCareerLedgerToSquad(teamName, matched, season)) : null;
 }
 
 /**
@@ -685,9 +794,10 @@ export async function getPrebuiltRoster(teamName, season) {
  * @param {string|number} season - Season year
  * @returns {Array|null} Array of 22 player objects or null
  */
-export function getPrebuiltRosterSync(teamName, season) {
+export function getPrebuiltRosterSync(teamName, season, explicitCupId = null) {
   if (!teamName || !season) return null;
   const year = normalizeSeasonYear(season);
+  const activeCupId = resolveActiveCupIdForTeam(teamName, season, explicitCupId);
 
   if (typeof window !== 'undefined' && window.localStorage) {
     const savedRaw = localStorage.getItem(`retro_roster_${teamName}_${season}`) ||
@@ -695,10 +805,20 @@ export function getPrebuiltRosterSync(teamName, season) {
     if (savedRaw) {
       try {
         const savedParsed = JSON.parse(savedRaw);
-        if (Array.isArray(savedParsed) && savedParsed.length > 0) {
-          return applyCareerLedgerToSquad(teamName, savedParsed, season);
+        const isValidCupCache = !activeCupId || savedParsed.some((p) => p && p.isHistorical && p.currentAbility);
+        if (Array.isArray(savedParsed) && savedParsed.length > 0 && isValidCupCache) {
+          return activeCupId
+            ? savedParsed.map((p) => ({ ...p }))
+            : ensureSquadContracts(applyCareerLedgerToSquad(teamName, savedParsed, season));
         }
       } catch (e) {}
+    }
+  }
+
+  if (activeCupId && cupRosterCache.has(activeCupId)) {
+    const matchedCup = findSquadForTeam(cupRosterCache.get(activeCupId), teamName);
+    if (matchedCup && matchedCup.length >= 11) {
+      return matchedCup.map((p) => ({ ...p }));
     }
   }
 
@@ -706,12 +826,48 @@ export function getPrebuiltRosterSync(teamName, season) {
   if (!seasonData) return null;
 
   const matched = findSquadForTeam(seasonData, teamName);
-  return matched ? applyCareerLedgerToSquad(teamName, matched, season) : null;
+  return matched ? ensureSquadContracts(applyCareerLedgerToSquad(teamName, matched, season)) : null;
 }
 
 /**
  * Computes annual retirement probability for players aged 36+.
  */
+/**
+ * Assigns a deterministic, realistic initial contract length (1-4 years) for a club player.
+ * Veterans (33+) receive 1-2 years; younger/prime players receive 1-4 years (~20% expiring).
+ */
+export function assignInitialContractYears(player) {
+  if (!player) return 2;
+  const existing = Number(player.contractYears);
+  if (Number.isFinite(existing) && existing >= 1) return Math.round(existing);
+
+  const name = String(player.name || "");
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = ((hash << 5) - hash) + name.charCodeAt(i);
+    hash |= 0;
+  }
+  const bucket = Math.abs(hash) % 10;
+  const age = Number(player.age) || 25;
+
+  if (age >= 34) return bucket < 6 ? 1 : 2;
+  if (age >= 31) return bucket < 4 ? 1 : (bucket < 8 ? 2 : 3);
+  if (bucket < 2) return 1; // ~20% naturally entering final year
+  if (bucket < 5) return 2;
+  if (bucket < 8) return 3;
+  return 4;
+}
+
+export function ensureSquadContracts(squad) {
+  if (!Array.isArray(squad)) return squad;
+  return squad.map((p) => {
+    if (!p) return p;
+    const existing = Number(p.contractYears);
+    if (Number.isFinite(existing) && existing >= 1) return p;
+    return { ...p, contractYears: assignInitialContractYears(p) };
+  });
+}
+
 export function getRetirementChance(age, position, isAbsentFromNextDb = false) {
   const a = Number(age) || 25;
   if (a < 36) return 0;
@@ -786,20 +942,35 @@ export function advancePlayerSquadForNextSeason({ teamName, prevTeamName = teamN
   let survivingGKs = totalGKs;
 
   const retiredPlayers = [];
+  const expiredPlayers = [];
   const keptSquad = [];
 
   for (const item of updatedCandidates) {
     const p = item.player;
     const chance = getRetirementChance(p.age, p.position, item.absentFromNextDb);
-    const canRetireGK = p.position !== "GK" || survivingGKs > 1;
+    const canLeaveGK = p.position !== "GK" || survivingGKs > 1;
 
-    if (chance > 0 && canRetireGK && Math.random() < chance) {
+    if (chance > 0 && canLeaveGK && Math.random() < chance) {
       if (p.position === "GK") survivingGKs--;
       retiredPlayers.push(p);
       recordCareerTransfer({ player: p, fromClub: teamName, toClub: "__RETIRED__", retired: true });
-    } else {
-      keptSquad.push(p);
+      continue;
     }
+
+    // Decrement contract length by 1 season
+    const prevYears = assignInitialContractYears(p);
+    const nextYears = prevYears - 1;
+    if (nextYears <= 0 && canLeaveGK) {
+      if (p.position === "GK") survivingGKs--;
+      expiredPlayers.push({ ...p, contractYears: 0 });
+      recordCareerTransfer({ player: { ...p, contractYears: 0 }, fromClub: teamName, toClub: "Free Agent", retired: false });
+      continue;
+    }
+
+    keptSquad.push({
+      ...p,
+      contractYears: Math.max(1, nextYears)
+    });
   }
 
   // 3. Safeguard minimum GK (2) and squad size (16) from club's next-season DB newcomers
@@ -822,7 +993,7 @@ export function advancePlayerSquadForNextSeason({ teamName, prevTeamName = teamN
       if (!gk) break;
       const key = normalizePlayerNameKey(gk.name);
       existingKeys.add(key);
-      keptSquad.push({ ...gk, condition: 100, injured: false, injuryWeeks: 0, goals: 0, assists: 0 });
+      keptSquad.push({ ...gk, contractYears: assignInitialContractYears(gk), condition: 100, injured: false, injuryWeeks: 0, goals: 0, assists: 0 });
     }
 
     // Prefer younger prospects / squad players if total size dipped below 16
@@ -832,7 +1003,7 @@ export function advancePlayerSquadForNextSeason({ teamName, prevTeamName = teamN
       const key = normalizePlayerNameKey(cand.name);
       if (existingKeys.has(key)) continue;
       existingKeys.add(key);
-      keptSquad.push({ ...cand, condition: 100, injured: false, injuryWeeks: 0, goals: 0, assists: 0 });
+      keptSquad.push({ ...cand, contractYears: assignInitialContractYears(cand), condition: 100, injured: false, injuryWeeks: 0, goals: 0, assists: 0 });
     }
   }
 
@@ -893,7 +1064,7 @@ export function advancePlayerSquadForNextSeason({ teamName, prevTeamName = teamN
     }
   }
 
-  return { squad: keptSquad, retiredPlayers };
+  return { squad: keptSquad, retiredPlayers, expiredPlayers };
 }
 
 /**

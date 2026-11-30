@@ -2603,6 +2603,21 @@ export default function LeagueDashboard() {
           round: 1
         });
       }
+      if (continuity && Array.isArray(continuity.expiredPlayers) && continuity.expiredPlayers.length > 0) {
+        const expNames = continuity.expiredPlayers.map(p => `${p.name} (${p.position})`).join(', ');
+        retirementNews = [
+          ...retirementNews,
+          {
+            id: `contract_expiry_${Date.now()}`,
+            headline: `⏳ Free Agent Departures at ${selectedTeamName}`,
+            body: `${continuity.expiredPlayers.length} player${continuity.expiredPlayers.length > 1 ? 's' : ''} left ${selectedTeamName} on a Free Transfer after their contract expired: ${expNames}. Their wages have been freed from the payroll.`,
+            category: 'TRANSFERS',
+            season: nextSeasonStr,
+            round: 1,
+            isRead: false
+          }
+        ];
+      }
     } else {
       // Player switched clubs: load the new club's roster filtered by global transfer ledger
       const newClubRoster = await getPrebuiltRoster(selectedTeamName, nextSeasonStr);

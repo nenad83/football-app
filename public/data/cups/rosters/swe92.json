@@ -1,0 +1,4601 @@
+{
+  "Sweden": [
+    {
+      "name": "Thomas Ravelli",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 33,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "IFK Göteborg",
+      "currentAbility": 145
+    },
+    {
+      "name": "Bengt Andersson",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 9,
+        "finishing": 1,
+        "longShots": 4,
+        "handling": 8
+      },
+      "age": 26,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "IFK Göteborg",
+      "currentAbility": 130
+    },
+    {
+      "name": "Sven Andersson",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 2,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 5
+      },
+      "age": 29,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Helsingborg",
+      "currentAbility": 127
+    },
+    {
+      "name": "Morgan Nilsson",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DR",
+        "DMC",
+        "MC",
+        "ML",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 4,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "ÖIS",
+      "currentAbility": 131
+    },
+    {
+      "name": "Roger Ljung",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DMC",
+        "MC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Sweden",
+      "foot": "Left",
+      "club": "Galatasaray",
+      "currentAbility": 130
+    },
+    {
+      "name": "Patrik Andersson",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 9,
+        "dribbling": 2,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Blackburn",
+      "currentAbility": 149
+    },
+    {
+      "name": "Roland Nilsson",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 10,
+        "dribbling": 5,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Sheff Wed",
+      "currentAbility": 131
+    },
+    {
+      "name": "Andreas Jacobsson",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Helsingborg",
+      "currentAbility": 139
+    },
+    {
+      "name": "Mikael Gustavsson",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 18,
+      "nationality": "Sweden",
+      "foot": "Left",
+      "club": "Halmstad",
+      "currentAbility": 130
+    },
+    {
+      "name": "Patrick Englund",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 2,
+        "crossing": 3,
+        "heading": 9,
+        "finishing": 4,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Lugano",
+      "currentAbility": 130
+    },
+    {
+      "name": "Magnus Erlingmark",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "MC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "IFK Göteborg",
+      "currentAbility": 126
+    },
+    {
+      "name": "Tomas Brolin",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR",
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 8,
+        "marking": 2,
+        "tackling": 5,
+        "dribbling": 4,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Sweden",
+      "foot": "Left",
+      "club": "Parma",
+      "currentAbility": 170
+    },
+    {
+      "name": "Klas Ingesson",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 10,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Sweden",
+      "foot": "Either",
+      "club": "PSV",
+      "currentAbility": 150
+    },
+    {
+      "name": "Pär Zetterberg",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 8,
+        "crossing": 5,
+        "heading": 4,
+        "finishing": 7,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Sweden",
+      "foot": "Either",
+      "club": "Anderlecht",
+      "currentAbility": 150
+    },
+    {
+      "name": "Jonas Thern",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 9,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Napoli",
+      "currentAbility": 145
+    },
+    {
+      "name": "Stefan Schwarz",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Sweden",
+      "foot": "Left",
+      "club": "Benfica",
+      "currentAbility": 142
+    },
+    {
+      "name": "Håkan Mild",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 6,
+        "heading": 5,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Servette",
+      "currentAbility": 138
+    },
+    {
+      "name": "Stefan Pettersson",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 9,
+        "marking": 5,
+        "tackling": 9,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 135
+    },
+    {
+      "name": "Henrik Larsson",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 5,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 9,
+        "finishing": 9,
+        "longShots": 7,
+        "handling": 6
+      },
+      "age": 21,
+      "nationality": "Sweden",
+      "foot": "Either",
+      "club": "Feyenoord",
+      "currentAbility": 135
+    },
+    {
+      "name": "Kennet Andersson",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 10,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Lille",
+      "currentAbility": 153
+    },
+    {
+      "name": "Martin Dahlin",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Mönchengladbach",
+      "currentAbility": 134
+    },
+    {
+      "name": "Johnny Ekström",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 8,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "Reggiana",
+      "currentAbility": 130
+    },
+    {
+      "name": "Mats Lilienberg",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 4,
+        "heading": 1,
+        "finishing": 9,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Sweden",
+      "foot": "Right",
+      "club": "1860 München",
+      "currentAbility": 128
+    }
+  ],
+  "France": [
+    {
+      "name": "Bruno Martini",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 30,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Auxerre",
+      "currentAbility": 144
+    },
+    {
+      "name": "Bernard Lama",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 29,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "PSG",
+      "currentAbility": 136
+    },
+    {
+      "name": "Fabien Barthez",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 21,
+      "nationality": "France",
+      "foot": "Left",
+      "club": "Marseille",
+      "currentAbility": 124
+    },
+    {
+      "name": "Bixente Lizarazu",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "France",
+      "foot": "Left",
+      "club": "Bordeaux",
+      "currentAbility": 130
+    },
+    {
+      "name": "Jocelyn Angloma",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 142
+    },
+    {
+      "name": "Manuel Amoros",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 140
+    },
+    {
+      "name": "Basile Boli",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 7,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 154
+    },
+    {
+      "name": "Laurent Blanc",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Nîmes",
+      "currentAbility": 152
+    },
+    {
+      "name": "Marcel Desailly",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 148
+    },
+    {
+      "name": "Alain Roche",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "PSG",
+      "currentAbility": 142
+    },
+    {
+      "name": "Bernard Casoni",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 134
+    },
+    {
+      "name": "Didier Deschamps",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 168
+    },
+    {
+      "name": "Franck Sauzée",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 156
+    },
+    {
+      "name": "David Ginola",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 9,
+        "crossing": 7,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "PSG",
+      "currentAbility": 146
+    },
+    {
+      "name": "Youri Djorkaeff",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Monaco",
+      "currentAbility": 142
+    },
+    {
+      "name": "Vincent Guérin",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "PSG",
+      "currentAbility": 140
+    },
+    {
+      "name": "Christian Pérez",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Monaco",
+      "currentAbility": 136
+    },
+    {
+      "name": "Corentin Martins",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Auxerre",
+      "currentAbility": 134
+    },
+    {
+      "name": "Christophe Cocard",
+      "position": "MR",
+      "positions": [
+        "MR",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Auxerre",
+      "currentAbility": 132
+    },
+    {
+      "name": "Eric Cantona",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Man United",
+      "currentAbility": 178
+    },
+    {
+      "name": "Jean-Pierre Papin",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 9,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 178
+    },
+    {
+      "name": "Nicolas Ouédec",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Nantes",
+      "currentAbility": 126
+    },
+    {
+      "name": "Patrice Loko",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "France",
+      "foot": "Right",
+      "club": "Nantes",
+      "currentAbility": 124
+    }
+  ],
+  "Denmark": [
+    {
+      "name": "Peter Schmeichel",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 29,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Man United",
+      "currentAbility": 172
+    },
+    {
+      "name": "Erik Boye",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 28,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Vejle",
+      "currentAbility": 138
+    },
+    {
+      "name": "Mogens Krogh",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 29,
+      "nationality": "Denmark",
+      "foot": "Left",
+      "club": "Brøndby",
+      "currentAbility": 136
+    },
+    {
+      "name": "Jan Heintze",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 6,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Denmark",
+      "foot": "Left",
+      "club": "PSV",
+      "currentAbility": 140
+    },
+    {
+      "name": "John Sivebæk",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Denmark",
+      "club": "Pescara",
+      "currentAbility": 130
+    },
+    {
+      "name": "Anders Bjerre",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC",
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Næstved",
+      "currentAbility": 136
+    },
+    {
+      "name": "Lars Olsen",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 6,
+        "tackling": 8,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 4,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Seraing",
+      "currentAbility": 145
+    },
+    {
+      "name": "Marc Rieper",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Denmark",
+      "foot": "Left",
+      "club": "Brøndby",
+      "currentAbility": 133
+    },
+    {
+      "name": "Jes Hogh",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Denmark",
+      "club": "Brøndby",
+      "currentAbility": 129
+    },
+    {
+      "name": "Jan Bjur",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR",
+        "DMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 8,
+        "heading": 9,
+        "finishing": 9,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Brønshøj",
+      "currentAbility": 129
+    },
+    {
+      "name": "Michael Mio Nielsen",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "FC København",
+      "currentAbility": 128
+    },
+    {
+      "name": "Michael Laudrup",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 9,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 9,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Barcelona",
+      "currentAbility": 186
+    },
+    {
+      "name": "Brian Laudrup",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR",
+        "AMC",
+        "AMR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 9,
+        "crossing": 5,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Fiorentina",
+      "currentAbility": 166
+    },
+    {
+      "name": "Kim Vilfort",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 7,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Brøndby",
+      "currentAbility": 165
+    },
+    {
+      "name": "Jan Mølby",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 10,
+        "marking": 3,
+        "tackling": 6,
+        "dribbling": 4,
+        "crossing": 9,
+        "heading": 6,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Denmark",
+      "foot": "Either",
+      "club": "Liverpool",
+      "currentAbility": 155
+    },
+    {
+      "name": "Peter Nielsen",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 1,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Denmark",
+      "foot": "Either",
+      "club": "M'gladbach",
+      "currentAbility": 145
+    },
+    {
+      "name": "John Jensen",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 5,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 132
+    },
+    {
+      "name": "Kenneth Christiansen",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 8,
+        "crossing": 5,
+        "heading": 4,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Denmark",
+      "club": "B 93",
+      "currentAbility": 130
+    },
+    {
+      "name": "Per Frandsen",
+      "position": "AMC",
+      "positions": [
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 9,
+        "marking": 5,
+        "tackling": 6,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 10,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Lille",
+      "currentAbility": 130
+    },
+    {
+      "name": "Flemming Povlsen",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 10,
+        "marking": 5,
+        "tackling": 4,
+        "dribbling": 6,
+        "crossing": 7,
+        "heading": 7,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Dortmund",
+      "currentAbility": 162
+    },
+    {
+      "name": "Peter Möller",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 4,
+        "dribbling": 9,
+        "crossing": 3,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Denmark",
+      "foot": "Left",
+      "club": "FC København",
+      "currentAbility": 130
+    },
+    {
+      "name": "Torben Frank",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 3,
+        "finishing": 9,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Denmark",
+      "foot": "Either",
+      "club": "Lyon",
+      "currentAbility": 130
+    },
+    {
+      "name": "Frank Pingel",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 4,
+        "tackling": 6,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 6,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Denmark",
+      "foot": "Right",
+      "club": "Bursaspor",
+      "currentAbility": 130
+    }
+  ],
+  "England": [
+    {
+      "name": "David Seaman",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 29,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 148
+    },
+    {
+      "name": "Chris Woods",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 33,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Sheffield Wednesday",
+      "currentAbility": 128
+    },
+    {
+      "name": "Nigel Martyn",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 26,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Crystal Palace",
+      "currentAbility": 124
+    },
+    {
+      "name": "Stuart Pearce",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "England",
+      "foot": "Left",
+      "club": "Nott'm Forest",
+      "currentAbility": 146
+    },
+    {
+      "name": "Nigel Winterburn",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "England",
+      "foot": "Left",
+      "club": "Arsenal",
+      "currentAbility": 124
+    },
+    {
+      "name": "Lee Dixon",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 134
+    },
+    {
+      "name": "Rob Jones",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 5,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Liverpool",
+      "currentAbility": 132
+    },
+    {
+      "name": "Tony Adams",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 1,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 158
+    },
+    {
+      "name": "Gary Pallister",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Man United",
+      "currentAbility": 150
+    },
+    {
+      "name": "Mark Wright",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Liverpool",
+      "currentAbility": 142
+    },
+    {
+      "name": "Des Walker",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Sampdoria",
+      "currentAbility": 140
+    },
+    {
+      "name": "Paul Gascoigne",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 9,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 170
+    },
+    {
+      "name": "David Platt",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 7,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Juventus",
+      "currentAbility": 164
+    },
+    {
+      "name": "Paul Ince",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 9,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Man United",
+      "currentAbility": 160
+    },
+    {
+      "name": "John Barnes",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 9,
+        "crossing": 7,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "England",
+      "foot": "Left",
+      "club": "Liverpool",
+      "currentAbility": 156
+    },
+    {
+      "name": "Paul Merson",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 144
+    },
+    {
+      "name": "Chris Waddle",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "MR",
+        "AML",
+        "AMR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "England",
+      "foot": "Left",
+      "club": "Sheffield Wednesday",
+      "currentAbility": 140
+    },
+    {
+      "name": "David Batty",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Leeds",
+      "currentAbility": 138
+    },
+    {
+      "name": "Matt Le Tissier",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Southampton",
+      "currentAbility": 138
+    },
+    {
+      "name": "Alan Shearer",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 5,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Blackburn",
+      "currentAbility": 166
+    },
+    {
+      "name": "Ian Wright",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 9,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Arsenal",
+      "currentAbility": 162
+    },
+    {
+      "name": "Teddy Sheringham",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "Tottenham",
+      "currentAbility": 154
+    },
+    {
+      "name": "Les Ferdinand",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "England",
+      "foot": "Right",
+      "club": "QPR",
+      "currentAbility": 152
+    }
+  ],
+  "Netherlands": [
+    {
+      "name": "Ed de Goey",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 26,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Feyenoord",
+      "currentAbility": 140
+    },
+    {
+      "name": "Hans van Breukelen",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 36,
+      "nationality": "Holland",
+      "foot": "Left",
+      "club": "PSV",
+      "currentAbility": 132
+    },
+    {
+      "name": "Edwin van der Sar",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 22,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 124
+    },
+    {
+      "name": "Frank de Boer",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Holland",
+      "foot": "Left",
+      "club": "Ajax",
+      "currentAbility": 154
+    },
+    {
+      "name": "Artur Numan",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Holland",
+      "foot": "Left",
+      "club": "PSV",
+      "currentAbility": 120
+    },
+    {
+      "name": "Ronald Koeman",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Barcelona",
+      "currentAbility": 188
+    },
+    {
+      "name": "Danny Blind",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 160
+    },
+    {
+      "name": "Stan Valckx",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Sporting",
+      "currentAbility": 132
+    },
+    {
+      "name": "Ken Monkou",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Southampton",
+      "currentAbility": 110
+    },
+    {
+      "name": "Michel Vonk",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 5,
+      "skills": {
+        "passing": 1,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Man City",
+      "currentAbility": 104
+    },
+    {
+      "name": "Ruud Gullit",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 7,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 190
+    },
+    {
+      "name": "Frank Rijkaard",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 186
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 7,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 182
+    },
+    {
+      "name": "Jan Wouters",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Bayern",
+      "currentAbility": 162
+    },
+    {
+      "name": "Aron Winter",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 150
+    },
+    {
+      "name": "Wim Jonk",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 146
+    },
+    {
+      "name": "Bryan Roy",
+      "position": "AML",
+      "positions": [
+        "AML",
+        "AMR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Holland",
+      "foot": "Left",
+      "club": "Foggia",
+      "currentAbility": 138
+    },
+    {
+      "name": "John van't Schip",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Genoa",
+      "currentAbility": 136
+    },
+    {
+      "name": "Marco van Basten",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Milan",
+      "currentAbility": 194
+    },
+    {
+      "name": "John Bosman",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Anderlecht",
+      "currentAbility": 136
+    },
+    {
+      "name": "Wim Kieft",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "PSV",
+      "currentAbility": 134
+    },
+    {
+      "name": "Erik Meijer",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Holland",
+      "foot": "Left",
+      "club": "MVV",
+      "currentAbility": 124
+    },
+    {
+      "name": "Marc Overmars",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "AML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 19,
+      "nationality": "Holland",
+      "foot": "Right",
+      "club": "Ajax",
+      "currentAbility": 134
+    }
+  ],
+  "Scotland": [
+    {
+      "name": "Andy Goram",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 28,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 134
+    },
+    {
+      "name": "Jim Leighton",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 34,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Dundee",
+      "currentAbility": 118
+    },
+    {
+      "name": "Bryan Gunn",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 29,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Norwich",
+      "currentAbility": 112
+    },
+    {
+      "name": "Steve Nicol",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DR"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Liverpool",
+      "currentAbility": 122
+    },
+    {
+      "name": "Tom Boyd",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "DR"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Celtic",
+      "currentAbility": 122
+    },
+    {
+      "name": "Richard Gough",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 136
+    },
+    {
+      "name": "Colin Hendry",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Blackburn",
+      "currentAbility": 132
+    },
+    {
+      "name": "Dave McPherson",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 114
+    },
+    {
+      "name": "Maurice Malpas",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Dundee United",
+      "currentAbility": 112
+    },
+    {
+      "name": "Colin Calderwood",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Swindon",
+      "currentAbility": 110
+    },
+    {
+      "name": "David Robertson",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Scotland",
+      "foot": "Left",
+      "club": "Rangers",
+      "currentAbility": 110
+    },
+    {
+      "name": "Gary McAllister",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Leeds",
+      "currentAbility": 142
+    },
+    {
+      "name": "Brian McClair",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 29,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Man United",
+      "currentAbility": 134
+    },
+    {
+      "name": "John Collins",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Scotland",
+      "foot": "Left",
+      "club": "Celtic",
+      "currentAbility": 132
+    },
+    {
+      "name": "Paul McStay",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Celtic",
+      "currentAbility": 128
+    },
+    {
+      "name": "Stuart McCall",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 124
+    },
+    {
+      "name": "Gordon Strachan",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "MR"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 35,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Leeds",
+      "currentAbility": 116
+    },
+    {
+      "name": "Eoin Jess",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Aberdeen",
+      "currentAbility": 116
+    },
+    {
+      "name": "Ian Durrant",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 116
+    },
+    {
+      "name": "Ally McCoist",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 9,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 30,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Rangers",
+      "currentAbility": 140
+    },
+    {
+      "name": "Duncan Ferguson",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Scotland",
+      "foot": "Left",
+      "club": "Dundee United",
+      "currentAbility": 120
+    },
+    {
+      "name": "Kevin Gallacher",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Coventry",
+      "currentAbility": 116
+    },
+    {
+      "name": "Gordon Durie",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 6,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Scotland",
+      "foot": "Right",
+      "club": "Tottenham",
+      "currentAbility": 116
+    }
+  ],
+  "Germany": [
+    {
+      "name": "Bodo Illgner",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 7
+      },
+      "age": 25,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Köln",
+      "currentAbility": 154
+    },
+    {
+      "name": "Andreas Köpke",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 30,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Nürnberg",
+      "currentAbility": 144
+    },
+    {
+      "name": "Oliver Kahn",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 9
+      },
+      "age": 23,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Karlsruhe",
+      "currentAbility": 130
+    },
+    {
+      "name": "Andreas Brehme",
+      "position": "DL",
+      "positions": [
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 3,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Germany",
+      "foot": "Left",
+      "club": "Zaragoza",
+      "currentAbility": 142
+    },
+    {
+      "name": "Christian Ziege",
+      "position": "DL",
+      "positions": [
+        "DL",
+        "ML"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 5,
+        "dribbling": 5,
+        "crossing": 7,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Germany",
+      "foot": "Left",
+      "club": "Bayern",
+      "currentAbility": 130
+    },
+    {
+      "name": "Stefan Reuter",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 3,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Dortmund",
+      "currentAbility": 146
+    },
+    {
+      "name": "Thomas Berthold",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 3,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Bayern",
+      "currentAbility": 144
+    },
+    {
+      "name": "Jürgen Kohler",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Juventus",
+      "currentAbility": 172
+    },
+    {
+      "name": "Thomas Helmer",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 3,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 1,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Germany",
+      "foot": "Left",
+      "club": "Bayern",
+      "currentAbility": 150
+    },
+    {
+      "name": "Guido Buchwald",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Stuttgart",
+      "currentAbility": 150
+    },
+    {
+      "name": "Christian Wörns",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 1,
+        "marking": 9,
+        "tackling": 7,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 1,
+        "longShots": 1,
+        "handling": 1
+      },
+      "age": 20,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Leverkusen",
+      "currentAbility": 134
+    },
+    {
+      "name": "Lothar Matthäus",
+      "position": "MC",
+      "positions": [
+        "MC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 3,
+        "finishing": 5,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Bayern",
+      "currentAbility": 192
+    },
+    {
+      "name": "Matthias Sammer",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Inter",
+      "currentAbility": 180
+    },
+    {
+      "name": "Thomas Häßler",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 5,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Roma",
+      "currentAbility": 178
+    },
+    {
+      "name": "Andreas Möller",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 5,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Juventus",
+      "currentAbility": 170
+    },
+    {
+      "name": "Stefan Effenberg",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 9,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Fiorentina",
+      "currentAbility": 158
+    },
+    {
+      "name": "Olaf Thon",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 5,
+        "crossing": 3,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Bayern",
+      "currentAbility": 148
+    },
+    {
+      "name": "Thomas Doll",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 3,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 146
+    },
+    {
+      "name": "Bernd Schuster",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 7,
+        "crossing": 3,
+        "heading": 1,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 33,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Atlético",
+      "currentAbility": 140
+    },
+    {
+      "name": "Jürgen Klinsmann",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 3,
+        "crossing": 3,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 28,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Monaco",
+      "currentAbility": 190
+    },
+    {
+      "name": "Karl-Heinz Riedle",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 9,
+        "finishing": 7,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Lazio",
+      "currentAbility": 166
+    },
+    {
+      "name": "Rudi Völler",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 3,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 5,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 32,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Marseille",
+      "currentAbility": 156
+    },
+    {
+      "name": "Ulf Kirsten",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 1,
+        "marking": 1,
+        "tackling": 1,
+        "dribbling": 1,
+        "crossing": 1,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Germany",
+      "foot": "Right",
+      "club": "Leverkusen",
+      "currentAbility": 146
+    }
+  ],
+  "CIS": [
+    {
+      "name": "Alexandre Shovkovskij",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 5,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 8
+      },
+      "age": 17,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 148
+    },
+    {
+      "name": "Valeri Vorobev",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 22,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 139
+    },
+    {
+      "name": "Dmitrij Tjapushkin",
+      "position": "GK",
+      "positions": [
+        "GK"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 4,
+        "marking": 3,
+        "tackling": 3,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 5,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 7
+      },
+      "age": 28,
+      "nationality": "Russia",
+      "club": "CSKA",
+      "currentAbility": 135
+    },
+    {
+      "name": "Dmitry Parfenov",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL",
+        "DMC",
+        "MC",
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 10,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 5,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 18,
+      "nationality": "Ukraine",
+      "club": "Spartak Moscow",
+      "currentAbility": 150
+    },
+    {
+      "name": "Vasily Kulkov",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DL"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 9,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 26,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Benfica",
+      "currentAbility": 145
+    },
+    {
+      "name": "Dmitri Hlestov",
+      "position": "DR",
+      "positions": [
+        "DR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 9,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 4,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Russia",
+      "club": "Spartak Moscow",
+      "currentAbility": 140
+    },
+    {
+      "name": "Oleg Luzhny",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DR"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 7,
+        "marking": 7,
+        "tackling": 8,
+        "dribbling": 6,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 7,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 135
+    },
+    {
+      "name": "Yuri Nikiforov",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 4,
+        "heading": 8,
+        "finishing": 3,
+        "longShots": 3,
+        "handling": 1
+      },
+      "age": 22,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Spartak Moscow",
+      "currentAbility": 143
+    },
+    {
+      "name": "Viktor Onopko",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 9,
+        "dribbling": 4,
+        "crossing": 8,
+        "heading": 10,
+        "finishing": 4,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Spartak Moscow",
+      "currentAbility": 140
+    },
+    {
+      "name": "Miroslav Romaschenko",
+      "position": "DC",
+      "positions": [
+        "DC",
+        "DMC",
+        "MC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 5,
+        "crossing": 5,
+        "heading": 8,
+        "finishing": 9,
+        "longShots": 10,
+        "handling": 1
+      },
+      "age": 19,
+      "nationality": "Russia",
+      "club": "Spartak Moscow",
+      "currentAbility": 140
+    },
+    {
+      "name": "Andrei Khomin",
+      "position": "DC",
+      "positions": [
+        "DC"
+      ],
+      "rating": 7,
+      "skills": {
+        "passing": 6,
+        "marking": 7,
+        "tackling": 7,
+        "dribbling": 4,
+        "crossing": 4,
+        "heading": 7,
+        "finishing": 3,
+        "longShots": 4,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 139
+    },
+    {
+      "name": "Andrei Kanchelskis",
+      "position": "MR",
+      "positions": [
+        "MR",
+        "AMR",
+        "RW"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 9,
+        "crossing": 5,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Man Utd",
+      "currentAbility": 167
+    },
+    {
+      "name": "Aleksandr Zavarov",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "MR",
+        "AMC",
+        "AML",
+        "AMR"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 10,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 4,
+        "finishing": 9,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 31,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Nancy",
+      "currentAbility": 165
+    },
+    {
+      "name": "Alexander Mostovoi",
+      "position": "MC",
+      "positions": [
+        "MC",
+        "ML",
+        "AMC",
+        "AML"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 5,
+        "dribbling": 10,
+        "crossing": 7,
+        "heading": 4,
+        "finishing": 10,
+        "longShots": 6,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Benfica",
+      "currentAbility": 161
+    },
+    {
+      "name": "Evgeniy Varlamov",
+      "position": "DMC",
+      "positions": [
+        "DMC"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 9,
+        "marking": 8,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 17,
+      "nationality": "Russia",
+      "club": "CSKA",
+      "currentAbility": 154
+    },
+    {
+      "name": "Vladimir Tartarchuk",
+      "position": "DMC",
+      "positions": [
+        "DMC",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 8,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Russia",
+      "club": "Asmaral",
+      "currentAbility": 153
+    },
+    {
+      "name": "Vladimir Sharan",
+      "position": "ML",
+      "positions": [
+        "ML",
+        "MR"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 8,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 6,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 153
+    },
+    {
+      "name": "Sergei Kovalets",
+      "position": "ML",
+      "positions": [
+        "ML"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 6,
+        "tackling": 8,
+        "dribbling": 7,
+        "crossing": 8,
+        "heading": 6,
+        "finishing": 8,
+        "longShots": 5,
+        "handling": 1
+      },
+      "age": 25,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 152
+    },
+    {
+      "name": "Anatoliy Kanishev",
+      "position": "AMC",
+      "positions": [
+        "AMC",
+        "ST",
+        "CF"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 10,
+        "marking": 6,
+        "tackling": 7,
+        "dribbling": 7,
+        "crossing": 6,
+        "heading": 6,
+        "finishing": 9,
+        "longShots": 9,
+        "handling": 1
+      },
+      "age": 21,
+      "nationality": "Russia",
+      "club": "Spartak Moscow",
+      "currentAbility": 150
+    },
+    {
+      "name": "Igor Kolyvanov",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "LW",
+        "RW"
+      ],
+      "rating": 10,
+      "skills": {
+        "passing": 6,
+        "marking": 3,
+        "tackling": 7,
+        "dribbling": 10,
+        "crossing": 6,
+        "heading": 7,
+        "finishing": 9,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 24,
+      "nationality": "Russia",
+      "foot": "Either",
+      "club": "Foggia",
+      "currentAbility": 175
+    },
+    {
+      "name": "Viktor Leonenko",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF"
+      ],
+      "rating": 9,
+      "skills": {
+        "passing": 8,
+        "marking": 5,
+        "tackling": 7,
+        "dribbling": 8,
+        "crossing": 7,
+        "heading": 9,
+        "finishing": 8,
+        "longShots": 8,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Ukraine",
+      "club": "Dinamo Kiev",
+      "currentAbility": 155
+    },
+    {
+      "name": "Sergey Gerasimetc",
+      "position": "ST",
+      "positions": [
+        "ST"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 7,
+        "marking": 4,
+        "tackling": 4,
+        "dribbling": 8,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 27,
+      "nationality": "Russia",
+      "club": "Zenith Peterburg",
+      "currentAbility": 149
+    },
+    {
+      "name": "Oleg Salenko",
+      "position": "ST",
+      "positions": [
+        "ST",
+        "CF",
+        "RW"
+      ],
+      "rating": 8,
+      "skills": {
+        "passing": 6,
+        "marking": 4,
+        "tackling": 7,
+        "dribbling": 5,
+        "crossing": 6,
+        "heading": 8,
+        "finishing": 8,
+        "longShots": 7,
+        "handling": 1
+      },
+      "age": 23,
+      "nationality": "Russia",
+      "foot": "Right",
+      "club": "Logroñés",
+      "currentAbility": 147
+    }
+  ]
+}

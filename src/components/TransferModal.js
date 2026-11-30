@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { updateTeamStatsInStorage } from './FormationTactics';
 import PlayerInfoModal, { PlayerInfoButton } from './PlayerInfoModal';
 import {
+  assignInitialContractYears,
   calculatePlayerWage,
   findSquadForTeam,
   getPrebuiltRoster,
@@ -518,6 +519,84 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
     }
   };
 
+  // Direct slider allocation between Transfer Budget ($M) and Weekly Payroll Budget ($/wk)
+  const handleSetBudgetAllocation = (targetTransferM) => {
+    const maxTransferM = parseFloat((budget + Math.max(0, availableWeeklyWage) / WAGE_PER_MILLION_TRANSFER).toFixed(2));
+    const clampedM = Math.max(0, Math.min(maxTransferM, parseFloat(Number(targetTransferM).toFixed(2)) || 0));
+    const deltaM = clampedM - budget;
+    if (Math.abs(deltaM) < 0.01) return;
+
+    const wageDelta = Math.round(deltaM * WAGE_PER_MILLION_TRANSFER);
+    const newPayrollBudget = Math.max(currentWeeklyPayroll, effectivePayrollBudget - wageDelta);
+    const updatedState = {
+      ...leagueState,
+      budget: clampedM,
+      payrollBudget: newPayrollBudget
+    };
+    localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+    setLeagueState(updatedState);
+  };
+
+  // One-click button to clear any negative payroll deficit from Transfer Budget
+  const handleCoverPayrollDeficit = () => {
+    if (availableWeeklyWage >= 0) return;
+    const deficit = Math.abs(availableWeeklyWage);
+    const neededM = Math.ceil((deficit / WAGE_PER_MILLION_TRANSFER) * 100) / 100;
+    const shiftM = Math.min(budget, neededM);
+    if (shiftM <= 0) {
+      setMessage("❌ No Transfer Budget available to cover the Payroll deficit. Sell players to free wages!");
+      return;
+    }
+    const wageAdded = Math.round(shiftM * WAGE_PER_MILLION_TRANSFER);
+    const updatedState = {
+      ...leagueState,
+      budget: parseFloat((budget - shiftM).toFixed(2)),
+      payrollBudget: effectivePayrollBudget + wageAdded
+    };
+    localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+    setLeagueState(updatedState);
+    setMessage(`⚖️ Shifted $${shiftM.toFixed(2)}M Transfer Budget into +$${wageAdded.toLocaleString()}/wk Payroll!`);
+  };
+
+  // Open Contract Renewal negotiation for an existing squad player
+  const handleOpenRenewal = (player) => {
+    if (!player) return;
+    const currentWage = calculatePlayerWage(player, season, teamFinances?.weeklyWageCap);
+    const age = Number(player.age) || 25;
+    const rating = Number(player.rating) || 6;
+    const preferredYears = age >= 34 ? 1 : (age >= 31 ? 2 : (rating >= 8 ? 4 : 3));
+    const demandedWage = Math.max(
+      500,
+      Math.round((currentWage * (age >= 33 ? 0.95 : (rating >= 8 ? 1.12 : 1.05))) / 100) * 100
+    );
+    const yearsLeft = Number(player.contractYears) || assignInitialContractYears(player);
+    const isFrozen = availableWeeklyWage < 0;
+    const initialOffer = isFrozen
+      ? Math.max(500, Math.round((currentWage * 0.90) / 100) * 100)
+      : demandedWage;
+
+    setContractNegotiation({
+      isRenewal: true,
+      player,
+      bidAmount: 0,
+      fromClub: playerTeamName,
+      isRival: false,
+      rivalryName: null,
+      isFirst11: true,
+      currentWage,
+      demandedWage,
+      preferredYears,
+      offeredWage: initialOffer,
+      offeredYears: preferredYears,
+      attempt: 1,
+      agentMessage: isFrozen
+        ? `🚫 BOARD WAGE FREEZE: Payroll is over budget by $${Math.abs(availableWeeklyWage).toLocaleString()}/wk. The Board will only approve a WAGE CUT (below $${currentWage.toLocaleString()}/wk) unless you cover the deficit first. ${player.name}'s agent targets ~$${demandedWage.toLocaleString()}/wk.`
+        : (yearsLeft <= 1
+          ? `⏳ "${player.name}'s contract expires at the end of this season! He'd love to stay at ${playerTeamName} for around $${demandedWage.toLocaleString()}/wk on a ${preferredYears}-year extension."`
+          : `📝 "${player.name} currently has ${yearsLeft} years left at ${playerTeamName} and is open to an extension around $${demandedWage.toLocaleString()}/wk for ${preferredYears} years."`)
+    });
+  };
+
   const handleToggleShortlist = (player) => {
     if (!player || !player.name) return;
     const currentShortlist = leagueState?.shortlist || [];
@@ -1002,6 +1081,11 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
       return;
     }
 
+    if (availableWeeklyWage < 0) {
+      setMessage(`🚫 BOARD WAGE FREEZE: Squad payroll exceeds budget by $${Math.abs(availableWeeklyWage).toLocaleString()}/wk. Use "Cover Deficit" or sell players before signing new players.`);
+      return;
+    }
+
     const sellerClub = player.currentClub || player.club || "Free Agent";
     const isFreeAgent = sellerClub === "Free Agent";
     const bidStr = customBidAmount !== undefined ? customBidAmount : getBidValue(player);
@@ -1184,6 +1268,8 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
   const handleSubmitContractOffer = () => {
     if (!contractNegotiation) return;
     const {
+      isRenewal,
+      currentWage,
       player,
       bidAmount,
       fromClub,
@@ -1204,7 +1290,19 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
       return;
     }
 
-    if (numWage > availableWeeklyWage) {
+    const curWageNum = Number(currentWage) || 0;
+    const netWageIncrease = isRenewal ? (numWage - curWageNum) : numWage;
+    const isWageCutUnderFreeze = Boolean(isRenewal && availableWeeklyWage < 0 && numWage < curWageNum);
+
+    if (isRenewal && availableWeeklyWage < 0 && numWage >= curWageNum) {
+      setContractNegotiation(prev => ({
+        ...prev,
+        agentMessage: `🚫 BOARD WAGE FREEZE: Payroll is over budget by $${Math.abs(availableWeeklyWage).toLocaleString()}/wk! The Board only allows a WAGE CUT (below $${curWageNum.toLocaleString()}/wk) until you cover the payroll deficit.`
+      }));
+      return;
+    }
+
+    if (!isWageCutUnderFreeze && netWageIncrease > availableWeeklyWage) {
       setContractNegotiation(prev => ({
         ...prev,
         agentMessage: `⚠️ Wage offer ($${numWage.toLocaleString()}/wk) exceeds your available weekly payroll room ($${Math.max(0, availableWeeklyWage).toLocaleString()}/wk)! Use the button below to shift Transfer Budget into Payroll.`
@@ -1216,6 +1314,68 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
     const chance = getContractAcceptanceChance(contractNegotiation);
     const roll = Math.floor(Math.random() * 100);
     const accepted = chance >= 88 || (chance > 0 && roll < chance);
+
+    if (isRenewal) {
+      if (accepted) {
+        const currentRoster = getRoster();
+        const updatedRoster = currentRoster.map((p) =>
+          p.name.toLowerCase() === player.name.toLowerCase()
+            ? { ...p, wage: numWage, contractYears: offeredYears }
+            : p
+        );
+        localStorage.setItem(rosterKey, JSON.stringify(updatedRoster));
+        setSquadRoster(updatedRoster);
+
+        // Sync updated contract into saved lineup as well
+        const lineupKey = `retro_lineup_${playerTeamName}_${season}`;
+        try {
+          const rawLineup = localStorage.getItem(lineupKey);
+          if (rawLineup) {
+            const parsedLineup = JSON.parse(rawLineup);
+            let changed = false;
+            for (const slotId of Object.keys(parsedLineup)) {
+              if (parsedLineup[slotId]?.name?.toLowerCase() === player.name.toLowerCase()) {
+                parsedLineup[slotId] = { ...parsedLineup[slotId], wage: numWage, contractYears: offeredYears };
+                changed = true;
+              }
+            }
+            if (changed) localStorage.setItem(lineupKey, JSON.stringify(parsedLineup));
+          }
+        } catch (e) {}
+
+        const renewNews = {
+          id: `renew_${Date.now()}_${player.name}`,
+          headline: `✍️ ${player.name} Signs New ${offeredYears}-Year Deal at ${playerTeamName}`,
+          body: `${player.name} (${formatPlayerPositions(player)}) has committed his future to ${playerTeamName}, signing a new ${offeredYears}-year contract worth $${numWage.toLocaleString()}/wk.`,
+          category: 'TRANSFERS',
+          season,
+          round: currentRound,
+          isRead: false
+        };
+        const updatedState = {
+          ...leagueState,
+          payrollBudget: leagueState.payrollBudget || effectivePayrollBudget,
+          newsFeed: appendAndPruneNews(leagueState.newsFeed, renewNews, currentRound)
+        };
+        localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+        setLeagueState(updatedState);
+        setContractNegotiation(null);
+        setMessage(`✍️ CONTRACT RENEWED! ${player.name} signed a new ${offeredYears}-year deal at $${numWage.toLocaleString()}/wk!`);
+      } else if (attempt === 1 && numWage >= reqWage * 0.70) {
+        const compromiseWage = Math.max(numWage + 500, Math.round((reqWage * 0.96) / 100) * 100);
+        setContractNegotiation(prev => ({
+          ...prev,
+          attempt: 2,
+          demandedWage: compromiseWage,
+          offeredWage: compromiseWage,
+          agentMessage: `💬 AGENT COUNTER-OFFER: "${player.name} wants at least $${compromiseWage.toLocaleString()}/wk on a ${offeredYears}-year extension to sign today."`
+        }));
+      } else {
+        setContractNegotiation(null);
+        setMessage(`🚧 RENEWAL STALLED: ${player.name} rejected the $${numWage.toLocaleString()}/wk extension offer and remains on his current deal.`);
+      }
+      return;
+    }
 
     const targetsCopy = [...(leagueState.transferTargets || [])];
     const targetIdx = targetsCopy.findIndex(t => t.name.toLowerCase() === player.name.toLowerCase());
@@ -1359,7 +1519,11 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
   // Quick shift inside Contract Popup to cover exact wage deficit
   const handleCoverWageDeficitInModal = () => {
     if (!contractNegotiation) return;
-    const deficit = (Number(contractNegotiation.offeredWage) || 0) - availableWeeklyWage;
+    const offeredNum = Number(contractNegotiation.offeredWage) || 0;
+    const netCost = contractNegotiation.isRenewal
+      ? (offeredNum - (Number(contractNegotiation.currentWage) || 0))
+      : offeredNum;
+    const deficit = netCost - availableWeeklyWage;
     if (deficit <= 0) return;
 
     // Round up to nearest $0.25M chunk
@@ -1844,22 +2008,34 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                 )}
               </div>
 
-              <button
-                onClick={() => handleMakeBid(player)}
-                disabled={!isWindowOpen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget))}
-                className="play-match-btn glowing-btn"
-                style={{
-                  fontSize: '9.5px', padding: '5px 10px', width: '100%',
-                  borderColor: (!isWindowOpen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget))) ? 'rgba(255,255,255,0.1)' : '#ff4500',
-                  color: (!isWindowOpen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget))) ? '#666' : '#fff',
-                  background: (!isWindowOpen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget))) ? 'transparent' : 'rgba(255, 69, 0, 0.15)',
-                  cursor: (!isWindowOpen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget))) ? 'not-allowed' : 'pointer',
-                  marginTop: '1px'
-                }}
-                title={!isWindowOpen ? "Transfer window closed (Opens R1-5 & Mid-Season)" : "Submit bid & negotiate contract"}
-              >
-                {!isWindowOpen ? "🔒 Window Closed" : (isFreeAgent ? "Offer Contract 📝" : "Submit Bid ➔")}
-              </button>
+              {(() => {
+                const isPayrollFrozen = availableWeeklyWage < 0;
+                const isBtnDisabled = !isWindowOpen || isPayrollFrozen || prob <= 0 || (!isFreeAgent && (numericBid <= 0 || numericBid > budget));
+                return (
+                  <button
+                    onClick={() => handleMakeBid(player)}
+                    disabled={isBtnDisabled}
+                    className="play-match-btn glowing-btn"
+                    style={{
+                      fontSize: '9.5px', padding: '5px 10px', width: '100%',
+                      borderColor: isBtnDisabled ? 'rgba(255,255,255,0.1)' : '#ff4500',
+                      color: isBtnDisabled ? '#666' : '#fff',
+                      background: isBtnDisabled ? 'transparent' : 'rgba(255, 69, 0, 0.15)',
+                      cursor: isBtnDisabled ? 'not-allowed' : 'pointer',
+                      marginTop: '1px'
+                    }}
+                    title={
+                      !isWindowOpen
+                        ? "Transfer window closed (Opens R1-5 & Mid-Season)"
+                        : (isPayrollFrozen
+                          ? "Board Wage Freeze: Payroll exceeds budget — cover deficit or sell players first"
+                          : "Submit bid & negotiate contract")
+                    }
+                  >
+                    {!isWindowOpen ? "🔒 Window Closed" : (isPayrollFrozen ? "🚫 Payroll Frozen" : (isFreeAgent ? "Offer Contract 📝" : "Submit Bid ➔"))}
+                  </button>
+                );
+              })()}
             </>
           )}
         </div>
@@ -1963,51 +2139,149 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
             </span>
           </div>
 
-          {/* Interactive Budget Shifter Controls */}
-          <div style={{
-            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
-            background: 'rgba(0,0,0,0.3)', padding: '6px 12px', borderRadius: '8px',
-            border: '1px solid rgba(255,255,255,0.07)'
-          }}>
-            <span style={{ fontSize: '9px', color: '#bbb', fontFamily: 'Orbitron', letterSpacing: '0.5px' }}>
-              🔄 SHIFT BUDGET ($0.5M ⇄ $10,000/wk)
-            </span>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <button
-                onClick={() => handleShiftBudget("to_transfer", 0.5)}
-                disabled={availableWeeklyWage < 10000}
-                style={{
-                  background: availableWeeklyWage >= 10000 ? 'rgba(255, 234, 0, 0.12)' : 'transparent',
-                  border: '1px solid',
-                  borderColor: availableWeeklyWage >= 10000 ? '#ffea00' : 'rgba(255,255,255,0.1)',
-                  color: availableWeeklyWage >= 10000 ? '#ffea00' : '#555',
-                  borderRadius: '4px', padding: '3px 8px', fontSize: '10px',
-                  fontFamily: 'Orbitron', fontWeight: 'bold',
-                  cursor: availableWeeklyWage >= 10000 ? 'pointer' : 'not-allowed'
-                }}
-                title="Convert $10,000/wk unused payroll budget into +$0.50M transfer budget"
-              >
-                ⬅️ +$0.5M Transfer
-              </button>
+          {/* Interactive Budget Allocator Slider & Quick-Step Controls */}
+          {(() => {
+            const maxSliderTransferM = parseFloat((budget + Math.max(0, availableWeeklyWage) / WAGE_PER_MILLION_TRANSFER).toFixed(2));
+            const sliderStep = maxSliderTransferM >= 20 ? 0.5 : 0.1;
+            return (
+              <div style={{
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px',
+                background: 'rgba(0,0,0,0.3)', padding: '7px 12px', borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.08)', minWidth: '250px', flex: '1 1 260px'
+              }}>
+                <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ fontSize: '9px', color: '#ffea00', fontFamily: 'Orbitron', letterSpacing: '0.4px' }}>
+                    ⬅️ TRANSFER
+                  </span>
+                  <span style={{ fontSize: '8.5px', color: '#999', fontFamily: 'Orbitron' }}>
+                    BUDGET ALLOCATION ($1M = $20K/wk)
+                  </span>
+                  <span style={{ fontSize: '9px', color: '#00e5ff', fontFamily: 'Orbitron', letterSpacing: '0.4px' }}>
+                    PAYROLL ➡️
+                  </span>
+                </div>
 
-              <button
-                onClick={() => handleShiftBudget("to_payroll", 0.5)}
-                disabled={budget < 0.5}
-                style={{
-                  background: budget >= 0.5 ? 'rgba(0, 229, 255, 0.12)' : 'transparent',
-                  border: '1px solid',
-                  borderColor: budget >= 0.5 ? '#00e5ff' : 'rgba(255,255,255,0.1)',
-                  color: budget >= 0.5 ? '#00e5ff' : '#555',
-                  borderRadius: '4px', padding: '3px 8px', fontSize: '10px',
-                  fontFamily: 'Orbitron', fontWeight: 'bold',
-                  cursor: budget >= 0.5 ? 'pointer' : 'not-allowed'
-                }}
-                title="Convert $0.50M transfer budget into +$10,000/wk payroll budget"
-              >
-                +$10K/wk Payroll ➡️
-              </button>
-            </div>
-          </div>
+                {maxSliderTransferM > 0 && (
+                  <input
+                    type="range"
+                    min={0}
+                    max={maxSliderTransferM}
+                    step={sliderStep}
+                    value={Math.min(maxSliderTransferM, Math.max(0, parseFloat((maxSliderTransferM - budget).toFixed(2))))}
+                    onChange={(e) => {
+                      const payrollShiftM = parseFloat(e.target.value) || 0;
+                      handleSetBudgetAllocation(maxSliderTransferM - payrollShiftM);
+                    }}
+                    style={{ width: '100%', accentColor: '#00e5ff', cursor: 'pointer', margin: '1px 0' }}
+                    title="Drag left for more Transfer Budget, drag right for more Weekly Payroll"
+                  />
+                )}
+
+                <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <button
+                    onClick={() => handleShiftBudget("to_transfer", 5)}
+                    disabled={availableWeeklyWage < 100000}
+                    style={{
+                      background: availableWeeklyWage >= 100000 ? 'rgba(255, 234, 0, 0.14)' : 'transparent',
+                      border: '1px solid',
+                      borderColor: availableWeeklyWage >= 100000 ? '#ffea00' : 'rgba(255,255,255,0.1)',
+                      color: availableWeeklyWage >= 100000 ? '#ffea00' : '#555',
+                      borderRadius: '4px', padding: '2px 6px', fontSize: '9.5px',
+                      fontFamily: 'Orbitron', fontWeight: 'bold',
+                      cursor: availableWeeklyWage >= 100000 ? 'pointer' : 'not-allowed'
+                    }}
+                    title="Convert $100,000/wk unused payroll into +$5.0M transfer budget"
+                  >
+                    ⬅️ +$5M
+                  </button>
+                  <button
+                    onClick={() => handleShiftBudget("to_transfer", 0.5)}
+                    disabled={availableWeeklyWage < 10000}
+                    style={{
+                      background: availableWeeklyWage >= 10000 ? 'rgba(255, 234, 0, 0.12)' : 'transparent',
+                      border: '1px solid',
+                      borderColor: availableWeeklyWage >= 10000 ? '#ffea00' : 'rgba(255,255,255,0.1)',
+                      color: availableWeeklyWage >= 10000 ? '#ffea00' : '#555',
+                      borderRadius: '4px', padding: '2px 6px', fontSize: '9.5px',
+                      fontFamily: 'Orbitron', fontWeight: 'bold',
+                      cursor: availableWeeklyWage >= 10000 ? 'pointer' : 'not-allowed'
+                    }}
+                    title="Convert $10,000/wk unused payroll into +$0.50M transfer budget"
+                  >
+                    ⬅️ +$0.5M
+                  </button>
+
+                  {availableWeeklyWage < 0 && (
+                    <button
+                      onClick={handleCoverPayrollDeficit}
+                      disabled={budget <= 0}
+                      style={{
+                        background: budget > 0 ? 'rgba(255, 152, 0, 0.2)' : 'transparent',
+                        border: '1px solid',
+                        borderColor: budget > 0 ? '#ff9800' : 'rgba(255,255,255,0.1)',
+                        color: budget > 0 ? '#ffcc00' : '#555',
+                        borderRadius: '4px', padding: '2px 7px', fontSize: '9.5px',
+                        fontFamily: 'Orbitron', fontWeight: 'bold',
+                        cursor: budget > 0 ? 'pointer' : 'not-allowed'
+                      }}
+                      title="Automatically convert exact Transfer Budget needed to clear your negative Payroll deficit"
+                    >
+                      ⚖️ Cover Deficit
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => handleShiftBudget("to_payroll", 0.5)}
+                    disabled={budget < 0.5}
+                    style={{
+                      background: budget >= 0.5 ? 'rgba(0, 229, 255, 0.12)' : 'transparent',
+                      border: '1px solid',
+                      borderColor: budget >= 0.5 ? '#00e5ff' : 'rgba(255,255,255,0.1)',
+                      color: budget >= 0.5 ? '#00e5ff' : '#555',
+                      borderRadius: '4px', padding: '2px 6px', fontSize: '9.5px',
+                      fontFamily: 'Orbitron', fontWeight: 'bold',
+                      cursor: budget >= 0.5 ? 'pointer' : 'not-allowed'
+                    }}
+                    title="Convert $0.50M transfer budget into +$10,000/wk payroll"
+                  >
+                    +$10K ➡️
+                  </button>
+                  <button
+                    onClick={() => handleShiftBudget("to_payroll", 5)}
+                    disabled={budget < 5}
+                    style={{
+                      background: budget >= 5 ? 'rgba(0, 229, 255, 0.14)' : 'transparent',
+                      border: '1px solid',
+                      borderColor: budget >= 5 ? '#00e5ff' : 'rgba(255,255,255,0.1)',
+                      color: budget >= 5 ? '#00e5ff' : '#555',
+                      borderRadius: '4px', padding: '2px 6px', fontSize: '9.5px',
+                      fontFamily: 'Orbitron', fontWeight: 'bold',
+                      cursor: budget >= 5 ? 'pointer' : 'not-allowed'
+                    }}
+                    title="Convert $5.0M transfer budget into +$100,000/wk payroll"
+                  >
+                    +$100K ➡️
+                  </button>
+                  <button
+                    onClick={() => handleShiftBudget("to_payroll", 25)}
+                    disabled={budget < 25}
+                    style={{
+                      background: budget >= 25 ? 'rgba(0, 229, 255, 0.18)' : 'transparent',
+                      border: '1px solid',
+                      borderColor: budget >= 25 ? '#00e5ff' : 'rgba(255,255,255,0.1)',
+                      color: budget >= 25 ? '#00e5ff' : '#555',
+                      borderRadius: '4px', padding: '2px 6px', fontSize: '9.5px',
+                      fontFamily: 'Orbitron', fontWeight: 'bold',
+                      cursor: budget >= 25 ? 'pointer' : 'not-allowed'
+                    }}
+                    title="Convert $25.0M transfer budget into +$500,000/wk payroll"
+                  >
+                    +$500K ➡️
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Payroll & Wage Bill Box */}
           <div style={{
@@ -2042,6 +2316,28 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
               </strong>
             </div>
           </div>
+
+          {availableWeeklyWage < 0 && (
+            <div style={{
+              width: '100%',
+              background: 'rgba(255, 51, 68, 0.12)',
+              border: '1px solid rgba(255, 51, 68, 0.45)',
+              borderRadius: '6px',
+              padding: '7px 12px',
+              fontSize: '11px',
+              color: '#ff99a4',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '8px'
+            }}>
+              <span>
+                <strong style={{ color: '#ff4d5e', fontFamily: 'Orbitron' }}>🚫 BOARD WAGE FREEZE:</strong>{' '}
+                Payroll exceeds budget by <strong>${Math.abs(availableWeeklyWage).toLocaleString()}/wk</strong>. New signings &amp; wage raises are blocked (wage-cut renewals are still permitted).
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Sub-Header: Navigation Tabs */}
@@ -2456,9 +2752,23 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                   </span>
                 </h3>
 
-                <p style={{ margin: '0 0 16px 0', fontSize: '11px', color: '#aaa', lineHeight: '1.4' }}>
-                  List players to attract bids (<strong style={{ color: '#00ff64' }}>60% chance</strong> next round) and free up weekly payroll room when sold.
+                <p style={{ margin: '0 0 10px 0', fontSize: '11px', color: '#aaa', lineHeight: '1.4' }}>
+                  List players to attract bids (<strong style={{ color: '#00ff64' }}>60% chance</strong> next round), or renew expiring contracts before season end so they don't leave on a Free Transfer.
                 </p>
+
+                {(() => {
+                  const expiringCount = squadRoster.filter(p => (Number(p.contractYears) || assignInitialContractYears(p)) <= 1).length;
+                  if (expiringCount === 0) return null;
+                  return (
+                    <div style={{
+                      marginBottom: '10px', padding: '7px 10px', borderRadius: '6px',
+                      background: 'rgba(255, 152, 0, 0.12)', border: '1px solid rgba(255, 152, 0, 0.4)',
+                      color: '#ffcc80', fontSize: '11px', fontWeight: 'bold'
+                    }}>
+                      ⏳ {expiringCount} player{expiringCount > 1 ? 's have' : ' has'} a contract expiring at the end of this season!
+                    </div>
+                  );
+                })()}
 
                 <div style={{
                   display: 'flex',
@@ -2470,17 +2780,20 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                   {squadRoster.map((player) => {
                     const val = calculatePlayerValue(player, season);
                     const pWage = calculatePlayerWage(player, season, teamFinances?.weeklyWageCap);
+                    const yearsLeft = Number(player.contractYears) || assignInitialContractYears(player);
+                    const isExpiring = yearsLeft <= 1;
                     return (
                       <div key={player.name} style={{
-                        background: 'rgba(255,255,255,0.02)',
+                        background: isExpiring ? 'rgba(255, 152, 0, 0.05)' : 'rgba(255,255,255,0.02)',
                         border: player.transferListed
                           ? '1px solid rgba(255, 69, 0, 0.4)'
-                          : '1px solid rgba(255,255,255,0.05)',
+                          : (isExpiring ? '1px solid rgba(255, 152, 0, 0.35)' : '1px solid rgba(255,255,255,0.05)'),
                         borderRadius: '8px',
                         padding: '10px 12px',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
+                        gap: '8px',
                         transition: 'all 0.2s ease'
                       }}>
                         <div style={{ textAlign: 'left' }}>
@@ -2500,6 +2813,20 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                             >
                               {formatPlayerPositions(player)}
                             </span>
+                            {isExpiring && (
+                              <span style={{
+                                fontSize: '9px',
+                                background: 'rgba(255, 152, 0, 0.2)',
+                                border: '1px solid rgba(255, 152, 0, 0.5)',
+                                padding: '0px 5px',
+                                borderRadius: '3px',
+                                color: '#ffb74d',
+                                fontWeight: 'bold',
+                                fontFamily: 'Orbitron'
+                              }}>
+                                ⏳ EXPIRING
+                              </span>
+                            )}
                             {player.transferListed && (
                               <span style={{
                                 fontSize: '9px',
@@ -2517,7 +2844,10 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                           </div>
                           <div style={{ fontSize: '11px', color: '#aaa', marginTop: '3px' }}>
                             Age: {player.age} | Rating: <strong style={{ color: '#ffd700' }}>⭐ {player.rating}/10</strong>
-                            {player.contractYears ? ` | Contract: ${player.contractYears}y` : ''}
+                            {' | '}Contract:{' '}
+                            <strong style={{ color: isExpiring ? '#ff9800' : (yearsLeft === 2 ? '#00e5ff' : '#00ff64') }}>
+                              {yearsLeft} {yearsLeft === 1 ? 'Year' : 'Yrs'}
+                            </strong>
                           </div>
                           <div style={{ fontSize: '11px', marginTop: '3px', display: 'flex', gap: '12px' }}>
                             <span style={{ color: '#ffd700', fontWeight: 'bold' }}>Value: ${val.toFixed(1)}M</span>
@@ -2525,23 +2855,42 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                           </div>
                         </div>
 
-                        <button
-                          onClick={() => handleToggleTransferList(player.name)}
-                          style={{
-                            background: player.transferListed ? 'rgba(255, 69, 0, 0.15)' : 'transparent',
-                            border: player.transferListed ? '1px solid #ff4500' : '1px solid rgba(255,255,255,0.2)',
-                            borderRadius: '4px',
-                            color: player.transferListed ? '#ff4500' : '#ccc',
-                            padding: '4px 10px',
-                            fontSize: '10px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontFamily: 'Orbitron',
-                            transition: 'all 0.2s ease'
-                          }}
-                        >
-                          {player.transferListed ? "Delist ❌" : "List Player 📤"}
-                        </button>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', flexShrink: 0 }}>
+                          <button
+                            onClick={() => handleOpenRenewal(player)}
+                            style={{
+                              background: isExpiring ? 'rgba(255, 152, 0, 0.2)' : 'rgba(0, 229, 255, 0.1)',
+                              border: isExpiring ? '1px solid #ff9800' : '1px solid rgba(0, 229, 255, 0.4)',
+                              borderRadius: '4px',
+                              color: isExpiring ? '#ffcc80' : '#00e5ff',
+                              padding: '4px 10px',
+                              fontSize: '10px',
+                              cursor: 'pointer',
+                              fontWeight: 'bold',
+                              fontFamily: 'Orbitron',
+                              transition: 'all 0.2s ease'
+                            }}
+                          >
+                            ✍️ Renew
+                          </button>
+                          <button
+                            onClick={() => handleToggleTransferList(player.name)}
+                            style={{
+                              background: player.transferListed ? 'rgba(255, 69, 0, 0.15)' : 'transparent',
+                              border: player.transferListed ? '1px solid #ff4500' : '1px solid rgba(255,255,255,0.2)',
+                              borderRadius: '4px',
+                              color: player.transferListed ? '#ff4500' : '#ccc',
+                              padding: '4px 10px',
+                              fontSize: '10px',
+                              cursor: 'pointer',
+                              fontWeight: 'bold',
+                              fontFamily: 'Orbitron',
+                              transition: 'all 0.2s ease'
+                            }}
+                          >
+                            {player.transferListed ? "Delist ❌" : "List Player 📤"}
+                          </button>
+                        </div>
                       </div>
                     );
                   })}
@@ -2720,8 +3069,18 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
           const reqWage = getRequiredWageForYears(contractNegotiation);
           const acceptChance = getContractAcceptanceChance(contractNegotiation);
           const offeredWageNum = Math.round(Number(contractNegotiation.offeredWage) || 0);
-          const wageRoomAfter = availableWeeklyWage - offeredWageNum;
-          const isOverPayroll = wageRoomAfter < 0;
+          const curWageNum = Number(contractNegotiation.currentWage) || 0;
+          const effectiveWageCost = contractNegotiation.isRenewal
+            ? (offeredWageNum - curWageNum)
+            : offeredWageNum;
+          const wageRoomAfter = availableWeeklyWage - effectiveWageCost;
+          const isWageCutAllowedUnderFreeze = Boolean(
+            contractNegotiation.isRenewal && availableWeeklyWage < 0 && offeredWageNum > 0 && offeredWageNum < curWageNum
+          );
+          const isBoardFreezeBlocked = Boolean(
+            contractNegotiation.isRenewal && availableWeeklyWage < 0 && offeredWageNum >= curWageNum
+          );
+          const isOverPayroll = isWageCutAllowedUnderFreeze ? false : (isBoardFreezeBlocked || wageRoomAfter < 0);
 
           return (
             <div style={{
@@ -2741,11 +3100,13 @@ export default function TransferModal({ isOpen, onClose, leagueState, setLeagueS
                 {/* Popup Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '12px' }}>
                   <div>
-                    <span style={{ fontSize: '10px', color: '#00ff64', fontFamily: 'Orbitron', fontWeight: 'bold', letterSpacing: '1px', display: 'block' }}>
-                      ✅ CLUB FEE AGREED ({contractNegotiation.bidAmount > 0 ? `$${contractNegotiation.bidAmount.toFixed(1)}M` : 'FREE AGENT'})
+                    <span style={{ fontSize: '10px', color: contractNegotiation.isRenewal ? '#ff9800' : '#00ff64', fontFamily: 'Orbitron', fontWeight: 'bold', letterSpacing: '1px', display: 'block' }}>
+                      {contractNegotiation.isRenewal
+                        ? `✍️ CONTRACT EXTENSION (${playerTeamName})`
+                        : `✅ CLUB FEE AGREED (${contractNegotiation.bidAmount > 0 ? `$${contractNegotiation.bidAmount.toFixed(1)}M` : 'FREE AGENT'})`}
                     </span>
                     <h3 style={{ margin: '4px 0 0 0', fontSize: '17px', color: '#fff', fontFamily: 'Orbitron' }}>
-                      📝 CONTRACT NEGOTIATION
+                      {contractNegotiation.isRenewal ? '📝 RENEW PLAYER CONTRACT' : '📝 CONTRACT NEGOTIATION'}
                     </h3>
                   </div>
                   <button
