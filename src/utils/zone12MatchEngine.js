@@ -9,6 +9,41 @@ function getTacklingMod(teamTacticsObj = null) {
   return 0;
 }
 
+const pickLine = (variants) => variants[Math.floor(Math.random() * variants.length)];
+
+function formatPitchArea(zone, isHomePerspective = true) {
+  const z = String(zone || '').toLowerCase();
+  const homeMap = {
+    a1: 'left back',
+    a2: 'their own penalty area',
+    a3: 'right back',
+    b1: 'midfield left',
+    b2: 'midfield',
+    b3: 'midfield right',
+    c1: 'the left wing',
+    c2: 'attacking midfield',
+    c3: 'the right wing',
+    d1: 'the deep left flank',
+    d2: 'the penalty box',
+    d3: 'the deep right flank'
+  };
+  const awayMap = {
+    d3: 'left back',
+    d2: 'their own penalty area',
+    d1: 'right back',
+    c3: 'midfield left',
+    c2: 'midfield',
+    c1: 'midfield right',
+    b3: 'the left wing',
+    b2: 'attacking midfield',
+    b1: 'the right wing',
+    a3: 'the deep left flank',
+    a2: 'the penalty box',
+    a1: 'the deep right flank'
+  };
+  return (isHomePerspective ? homeMap[z] : awayMap[z]) || 'midfield';
+}
+
 /**
  * ==============================================================================
  * 12-BOX TACTICAL SKILLS MATCH ENGINE (zone12MatchEngine.js)
@@ -250,9 +285,9 @@ export function buildTeamZoneRoster(
   const amcs = nonGkPool.filter(p => ['AMC', 'AM'].includes(p.effectivePos));
   const allLeftWings = nonGkPool.filter(p => ['ML', 'LM', 'AML', 'LW', 'FL', 'DML'].includes(p.effectivePos));
   const allRightWings = nonGkPool.filter(p => ['MR', 'RM', 'AMR', 'RW', 'FR', 'DMR'].includes(p.effectivePos));
-  const cutInsideWingers = [...allLeftWings, ...allRightWings].filter(p => p.instruction === 'cut_inside');
-  const pureLeftWings = allLeftWings.filter(p => p.instruction !== 'cut_inside');
-  const pureRightWings = allRightWings.filter(p => p.instruction !== 'cut_inside');
+  const cutInsideWingers = [...allLeftWings, ...allRightWings].filter(p => p.instruction === 'cut_inside' && p.duty !== 'defend');
+  const pureLeftWings = allLeftWings.filter(p => !(p.instruction === 'cut_inside' && p.duty !== 'defend'));
+  const pureRightWings = allRightWings.filter(p => !(p.instruction === 'cut_inside' && p.duty !== 'defend'));
   const strikers = nonGkPool.filter(p => ['ST', 'CF', 'SC', 'FW'].includes(p.effectivePos));
 
   // Overlapping Full-Backs / Wing-Backs (DL / DR):
@@ -277,8 +312,8 @@ export function buildTeamZoneRoster(
   //    unless instructed as a 'shadow_striker' which surges forward into d2/a2 as a box attacker.
   const attackingMCs = mcs.filter(p => p.duty === 'attack');
   const effectiveAmcs = [...amcs, ...attackingMCs];
-  const shadowStrikers = effectiveAmcs.filter(p => p.instruction === 'shadow_striker');
-  const holdingAmcs = effectiveAmcs.filter(p => p.instruction !== 'shadow_striker');
+  const shadowStrikers = effectiveAmcs.filter(p => p.instruction === 'shadow_striker' && p.duty !== 'defend');
+  const holdingAmcs = effectiveAmcs.filter(p => !(p.instruction === 'shadow_striker' && p.duty !== 'defend'));
 
   // 2) Out of Possession:
   //    - Step 1 (pressing opponent's b2/c2 build-up): AMC (or ATT-duty MC) marks first; if none, MC.
@@ -314,8 +349,8 @@ export function buildTeamZoneRoster(
 
   players.forEach(p => {
     const ep = p.effectivePos;
-    const isCutInsideWinger = ['ML', 'LM', 'DML', 'AML', 'LW', 'FL', 'MR', 'RM', 'DMR', 'AMR', 'RW', 'FR'].includes(ep) && p.instruction === 'cut_inside';
-    const isShadowStrikerAmc = (['AMC', 'AM'].includes(ep) || (['MC', 'CM', 'DMC', 'DM'].includes(ep) && p.duty === 'attack')) && p.instruction === 'shadow_striker';
+    const isCutInsideWinger = ['ML', 'LM', 'DML', 'AML', 'LW', 'FL', 'MR', 'RM', 'DMR', 'AMR', 'RW', 'FR'].includes(ep) && p.instruction === 'cut_inside' && p.duty !== 'defend';
+    const isShadowStrikerAmc = (['AMC', 'AM'].includes(ep) || (['MC', 'CM', 'DMC', 'DM'].includes(ep) && p.duty === 'attack')) && p.instruction === 'shadow_striker' && p.duty !== 'defend';
     let box = side === 'home' ? 'b2' : 'c2';
     if (side === 'home') {
       if (ep === 'GK' || p === gk) box = 'a2';
@@ -328,12 +363,14 @@ export function buildTeamZoneRoster(
       } else if (['DMC', 'DM'].includes(ep)) box = p.duty === 'attack' ? 'c2' : 'b2';
       else if (['MC', 'CM'].includes(ep)) box = p.duty === 'attack' ? 'c2' : 'b2';
       else if (['ML', 'LM', 'DML'].includes(ep)) {
-        box = p.duty === 'attack' ? 'd1' : (p.duty === 'defend' ? 'b1' : 'c1');
+        box = p.duty === 'attack' ? 'd1' : (p.duty === 'defend' ? 'a1' : 'c1');
       } else if (['MR', 'RM', 'DMR'].includes(ep)) {
-        box = p.duty === 'attack' ? 'd3' : (p.duty === 'defend' ? 'b3' : 'c3');
+        box = p.duty === 'attack' ? 'd3' : (p.duty === 'defend' ? 'a3' : 'c3');
+      } else if (['AML', 'LW', 'FL'].includes(ep)) {
+        box = p.duty === 'attack' ? 'd1' : (p.duty === 'defend' ? 'a1' : 'c1');
+      } else if (['AMR', 'RW', 'FR'].includes(ep)) {
+        box = p.duty === 'attack' ? 'd3' : (p.duty === 'defend' ? 'a3' : 'c3');
       }
-      else if (['AML', 'LW', 'FL'].includes(ep)) box = p.duty === 'attack' ? 'd1' : 'c1';
-      else if (['AMR', 'RW', 'FR'].includes(ep)) box = p.duty === 'attack' ? 'd3' : 'c3';
       else if (['AMC', 'AM'].includes(ep)) box = 'c2';
       else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = 'd2';
     } else {
@@ -347,12 +384,14 @@ export function buildTeamZoneRoster(
       } else if (['DMC', 'DM'].includes(ep)) box = p.duty === 'attack' ? 'b2' : 'c2';
       else if (['MC', 'CM'].includes(ep)) box = p.duty === 'attack' ? 'b2' : 'c2';
       else if (['MR', 'RM', 'DMR'].includes(ep)) {
-        box = p.duty === 'attack' ? 'a1' : (p.duty === 'defend' ? 'c1' : 'b1');
+        box = p.duty === 'attack' ? 'a1' : (p.duty === 'defend' ? 'd1' : 'b1');
       } else if (['ML', 'LM', 'DML'].includes(ep)) {
-        box = p.duty === 'attack' ? 'a3' : (p.duty === 'defend' ? 'c3' : 'b3');
+        box = p.duty === 'attack' ? 'a3' : (p.duty === 'defend' ? 'd3' : 'b3');
+      } else if (['AMR', 'RW', 'FR'].includes(ep)) {
+        box = p.duty === 'attack' ? 'a1' : (p.duty === 'defend' ? 'd1' : 'b1');
+      } else if (['AML', 'LW', 'FL'].includes(ep)) {
+        box = p.duty === 'attack' ? 'a3' : (p.duty === 'defend' ? 'd3' : 'b3');
       }
-      else if (['AMR', 'RW', 'FR'].includes(ep)) box = p.duty === 'attack' ? 'a1' : 'b1';
-      else if (['AML', 'LW', 'FL'].includes(ep)) box = p.duty === 'attack' ? 'a3' : 'b3';
       else if (['AMC', 'AM'].includes(ep)) box = 'b2';
       else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = 'a2';
     }
@@ -362,13 +401,15 @@ export function buildTeamZoneRoster(
   const centralMids = [...mcs, ...dmcs, ...amcs];
   const effectiveDcs = [...dcs, ...defendDutyDmcs];
   const boxFinishers = [...strikers, ...cutInsideWingers, ...shadowStrikers];
+  const defendLeftWing = allLeftWings.find(p => p.duty === 'defend');
+  const defendRightWing = allRightWings.find(p => p.duty === 'defend');
   return {
     all: nonGkPool,
     gk,
     dcs: dcs.length > 0 ? dcs : [nonGkPool[0]],
     effectiveDcs: effectiveDcs.length > 0 ? effectiveDcs : (dcs.length > 0 ? dcs : [nonGkPool[0]]),
-    dl: dl || pureLeftWings[0] || dcs[0] || nonGkPool[0],
-    dr: dr || pureRightWings[0] || dcs[dcs.length - 1] || nonGkPool[0],
+    dl: dl || defendLeftWing || pureLeftWings[0] || dcs[0] || nonGkPool[0],
+    dr: dr || defendRightWing || pureRightWings[0] || dcs[dcs.length - 1] || nonGkPool[0],
     dlOverlaps,
     drOverlaps,
     dmcs,
@@ -977,7 +1018,11 @@ function runZone12PossessionCore({
     if (!midSuccess && !counterTriggered) {
       const oppSide = initIsHome ? 'away' : 'home';
       const failLog = {
-        text: `${midEventMin}' 🚀 ${initGk.name} (${initAttTeamName}) launches a long distribution upfield, but ${targetDefPlayer.name} (${initDefTeamName}) wins the tackle duel against ${targetAttPlayer.name} and takes possession!`,
+        text: pickLine([
+          `${midEventMin}' 🚀 ${initGk.name} (${initAttTeamName}) launches a long distribution upfield, but ${targetDefPlayer.name} (${initDefTeamName}) wins the tackle duel against ${targetAttPlayer.name} and takes possession!`,
+          `${midEventMin}' 🚀 ${initGk.name} (${initAttTeamName}) sends a booming kick forward, only for ${targetDefPlayer.name} (${initDefTeamName}) to out-muscle ${targetAttPlayer.name} and claim the ball!`,
+          `${midEventMin}' 🚀 ${initGk.name} (${initAttTeamName}) goes long from the back, but ${targetDefPlayer.name} (${initDefTeamName}) reads the flight well and beats ${targetAttPlayer.name} to it!`
+        ]),
         type: 'normal'
       };
       steps[0].stepLog = failLog;
@@ -1161,8 +1206,13 @@ function runZone12PossessionCore({
       const stealShotDuel = resolveDuelWithOverride(finSkill + stealFinMod, defSkillVal + stealDefMod, forcedStealShotDiff);
       const isGoal = stealShotDuel.diff >= 3;
 
+      const stealArea = formatPitchArea(startZone, initIsHome);
       const stealLog = {
-        text: `${midEventMin}' ⚡ ${midMarker.name} (${initDefTeamName}) intercepts ${midPasser.name}'s pass inside [${startZone.toUpperCase()}]!`,
+        text: pickLine([
+          `${midEventMin}' ⚡ ${midMarker.name} (${initDefTeamName}) intercepts ${midPasser.name}'s pass inside ${stealArea}!`,
+          `${midEventMin}' ⚡ Terrible giveaway! ${midMarker.name} (${initDefTeamName}) pounces on ${midPasser.name}'s loose pass in ${stealArea}!`,
+          `${midEventMin}' ⚡ High press pays off! ${midMarker.name} (${initDefTeamName}) steals the ball right off ${midPasser.name} in ${stealArea}!`
+        ]),
         type: 'chance'
       };
       steps[0].stepLog = stealLog;
@@ -1170,11 +1220,19 @@ function runZone12PossessionCore({
 
       const shotLog = isGoal
         ? {
-          text: `${midEventMin}' ⚽ GOAL! ${midMarker.name} (${initDefTeamName}) punishes the mistake in [${startZone.toUpperCase()}] and fires past ${initGk?.name || 'the keeper'}!`,
+          text: pickLine([
+            `${midEventMin}' ⚽ GOAL! ${midMarker.name} (${initDefTeamName}) punishes the mistake in ${stealArea} and fires past ${initGk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! ${midMarker.name} (${initDefTeamName}) makes them pay immediately, slamming the ball home past ${initGk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Clinical punishment by ${midMarker.name} (${initDefTeamName}), burying the chance past ${initGk?.name || 'the keeper'} after the defensive blunder!`
+          ]),
           type: 'goal'
         }
         : {
-          text: `${midEventMin}' 🧤 SAVE! ${midMarker.name} (${initDefTeamName}) gets an instant shot inside [${startZone.toUpperCase()}], but ${defLabel} recovers to keep it out!`,
+          text: pickLine([
+            `${midEventMin}' 🧤 SAVE! ${midMarker.name} (${initDefTeamName}) gets an instant shot inside ${stealArea}, but ${defLabel} recovers to keep it out!`,
+            `${midEventMin}' 🧤 BIG LET-OFF! ${midMarker.name} (${initDefTeamName}) fires quickly after the steal, but ${defLabel} reacts brilliantly to block it!`,
+            `${midEventMin}' 🧤 SAVED! ${midMarker.name} (${initDefTeamName}) tries to punish the error on the spot, yet ${defLabel} stands firm to deny the shot!`
+          ]),
           type: 'save'
         };
 
@@ -1237,8 +1295,14 @@ function runZone12PossessionCore({
     if (!midSuccess && !counterTriggered) {
       if (isHoldPossession && holdPick) {
         zonePath.push(holdPick.zone);
+        const holdFromArea = formatPitchArea(startZone, initIsHome);
+        const holdToArea = formatPitchArea(holdPick.zone, initIsHome);
         const holdLog = {
-          text: `${midEventMin}' 🔄 ${midPasser.name} (${initAttTeamName}) is pressed by ${midMarker.name} in [${startZone.toUpperCase()}], and plays a safe pass to ${holdPick.player.name} in [${holdPick.zone.toUpperCase()}] to hold possession.`,
+          text: pickLine([
+            `${midEventMin}' 🔄 ${midPasser.name} (${initAttTeamName}) is pressed by ${midMarker.name} in ${holdFromArea}, and plays a safe pass to ${holdPick.player.name} in ${holdToArea} to hold possession.`,
+            `${midEventMin}' 🔄 Tightly closed down by ${midMarker.name} in ${holdFromArea}, ${midPasser.name} (${initAttTeamName}) recycles calmly to ${holdPick.player.name} in ${holdToArea}.`,
+            `${midEventMin}' 🔄 No way through in ${holdFromArea} — ${midPasser.name} (${initAttTeamName}) keeps patience and switches the ball safely to ${holdPick.player.name} in ${holdToArea}.`
+          ]),
           type: 'normal'
         };
         steps[0].stepLog = holdLog;
@@ -1271,10 +1335,19 @@ function runZone12PossessionCore({
       }
 
       const oppSide = initIsHome ? 'away' : 'home';
+      const failArea = formatPitchArea(startZone, initIsHome);
       const failLog = {
         text: isKickoffRestart
-          ? `${midEventMin}' ${initAttTeamName} restarts from the center circle — ${midPasser.name} probes forward, before ${midMarker.name} (${initDefTeamName}) closes down and wins possession!`
-          : `${midEventMin}' ${midPasser.name} (${initAttTeamName}) attempts a ${isMidThroughBall ? 'defence-splitting through-ball' : 'forward pass'} from [${startZone.toUpperCase()}], but ${midMarker.name} (${initDefTeamName}) closes down and intercepts cleanly. ${initDefTeamName} wins possession!`,
+          ? pickLine([
+            `${midEventMin}' ${initAttTeamName} restarts from the center circle — ${midPasser.name} probes forward, before ${midMarker.name} (${initDefTeamName}) closes down and wins possession!`,
+            `${midEventMin}' Straight from the kickoff, ${midPasser.name} (${initAttTeamName}) tries to get moving, but ${midMarker.name} (${initDefTeamName}) steps in sharply to win the ball!`,
+            `${midEventMin}' ${initAttTeamName} gets play back underway, yet ${midMarker.name} (${initDefTeamName}) snaps into a challenge on ${midPasser.name} to take control!`
+          ])
+          : pickLine([
+            `${midEventMin}' ${midPasser.name} (${initAttTeamName}) attempts a ${isMidThroughBall ? 'defence-splitting through-ball' : 'forward pass'} from ${failArea}, but ${midMarker.name} (${initDefTeamName}) closes down and intercepts cleanly. ${initDefTeamName} wins possession!`,
+            `${midEventMin}' ${midMarker.name} (${initDefTeamName}) anticipates ${midPasser.name}'s ${isMidThroughBall ? 'ambitious through-ball' : 'pass'} in ${failArea} and snuffs out the attack!`,
+            `${midEventMin}' Breakdown in ${failArea} — ${midPasser.name} (${initAttTeamName}) looks for a ${isMidThroughBall ? 'killer ball' : 'route forward'}, only for ${midMarker.name} (${initDefTeamName}) to cut it out cleanly!`
+          ]),
         type: 'normal'
       };
       steps[0].stepLog = failLog;
@@ -1379,24 +1452,52 @@ function runZone12PossessionCore({
   }
 
   const channelDestDesc = isTeamLongPass
-    ? `long into [${deepTargetZone.toUpperCase()}] (${chosenChannel.channel === 'center' ? 'penalty box' : `${chosenChannel.channel} deep flank`})`
+    ? `long into ${formatPitchArea(deepTargetZone, isHomeAtt)}`
     : (chosenChannel.channel === 'center'
-      ? 'into the central attacking pocket'
-      : `out wide to the ${chosenChannel.channel} flank`);
-      const step1WinLog = counterTriggered
+      ? 'into attacking midfield'
+      : `out wide to the ${chosenChannel.channel} wing`);
+  const step1WinLog = counterTriggered
     ? {
-      text: `${midEventMin}' ⚡ COUNTER! ${midMarker.name} (${attTeamName}) dispossesses ${midPasser.name} cleanly in midfield and surges forward ${channelDestDesc}!`,
+      text: pickLine([
+        `${midEventMin}' ⚡ COUNTER! ${midMarker.name} (${attTeamName}) dispossesses ${midPasser.name} cleanly in midfield and surges forward ${channelDestDesc}!`,
+        `${midEventMin}' ⚡ LIGHTNING BREAK! ${midMarker.name} (${attTeamName}) strips ${midPasser.name} of the ball and drives the counter ${channelDestDesc}!`,
+        `${midEventMin}' ⚡ QUICK COUNTER! ${midMarker.name} (${attTeamName}) intercepts cleanly in midfield and springs ${attTeamName} forward ${channelDestDesc}!`
+      ]),
       type: 'chance'
     }
     : (isGkLongDistribution
       ? {
-        text: `${midEventMin}' 🚀 ${initGk.name} launches a long ball upfield and ${midPasser.name} (${attTeamName}) beats ${midMarker.name} to the tackle to spark a dangerous attack!`,
+        text: pickLine([
+          `${midEventMin}' 🚀 ${initGk.name} launches a long ball upfield and ${midPasser.name} (${attTeamName}) beats ${midMarker.name} to the tackle to spark a dangerous attack!`,
+          `${midEventMin}' 🚀 Direct from ${initGk.name}! ${midPasser.name} (${attTeamName}) wins the battle against ${midMarker.name} and pushes the attack forward!`,
+          `${midEventMin}' 🚀 ${initGk.name} goes long downfield — ${midPasser.name} (${attTeamName}) out-muscles ${midMarker.name} to bring the ball under control in a dangerous area!`
+        ]),
         type: 'chance'
       }
       : {
         text: isKickoffRestart
-          ? `${midEventMin}' ${initAttTeamName} kicks off from midfield — ${midPasser.name} ${midThroughBallSuccess ? 'threads a defence-splitting through-ball past' : 'shakes off'} ${midMarker.name} and moves the ball ${channelDestDesc}!`
-          : `${midEventMin}' ${midPasser.name} (${attTeamName}) ${midThroughBallSuccess ? 'threads a defence-splitting through-ball past' : 'beats the press of'} ${midMarker.name} and plays the ball ${channelDestDesc}!`,
+          ? (midThroughBallSuccess
+            ? pickLine([
+              `${midEventMin}' ${initAttTeamName} kicks off from midfield — ${midPasser.name} threads a defence-splitting through-ball past ${midMarker.name} and moves the ball ${channelDestDesc}!`,
+              `${midEventMin}' Straight from the restart, ${midPasser.name} (${initAttTeamName}) carves open the midfield past ${midMarker.name} with a sharp through-ball ${channelDestDesc}!`,
+              `${midEventMin}' Bold restart by ${initAttTeamName} — ${midPasser.name} slices a clever through-ball past ${midMarker.name} ${channelDestDesc}!`
+            ])
+            : pickLine([
+              `${midEventMin}' ${initAttTeamName} kicks off from midfield — ${midPasser.name} shakes off ${midMarker.name} and moves the ball ${channelDestDesc}!`,
+              `${midEventMin}' Play resumes from the center circle as ${midPasser.name} (${initAttTeamName}) glides past ${midMarker.name} and feeds the ball ${channelDestDesc}!`,
+              `${midEventMin}' ${initAttTeamName} restarts smoothly — ${midPasser.name} turns away from ${midMarker.name} and builds ${channelDestDesc}!`
+            ]))
+          : (midThroughBallSuccess
+            ? pickLine([
+              `${midEventMin}' ${midPasser.name} (${attTeamName}) threads a defence-splitting through-ball past ${midMarker.name} and plays the ball ${channelDestDesc}!`,
+              `${midEventMin}' Superb vision from ${midPasser.name} (${attTeamName}), slicing a killer through-ball past ${midMarker.name} ${channelDestDesc}!`,
+              `${midEventMin}' ${midPasser.name} (${attTeamName}) spots the gap and drills an incisive through-ball beyond ${midMarker.name} ${channelDestDesc}!`
+            ])
+            : pickLine([
+              `${midEventMin}' ${midPasser.name} (${attTeamName}) beats the press of ${midMarker.name} and plays the ball ${channelDestDesc}!`,
+              `${midEventMin}' Composed midfield play from ${midPasser.name} (${attTeamName}), turning past ${midMarker.name} to switch play ${channelDestDesc}!`,
+              `${midEventMin}' ${midPasser.name} (${attTeamName}) finds a yard of space away from ${midMarker.name} and moves the attack ${channelDestDesc}!`
+            ])),
         type: 'chance'
       });
   steps[0].stepLog = step1WinLog;
@@ -1464,14 +1565,30 @@ function runZone12PossessionCore({
     const longShotLog = isGoal
       ? {
         text: isFlank
-          ? `${midEventMin}' 🚀 GOAL! ${shooter.name} (${attTeamName}) cuts inside from the flank and unleashes an unstoppable thunderbolt past ${boxDef.gk?.name || 'the keeper'}!`
-          : `${midEventMin}' 🚀 GOAL! ${shooter.name} (${attTeamName}) shifts the ball onto his shooting boot outside the box and unleashes an unstoppable thunderbolt past ${boxDef.gk?.name || 'the keeper'}!`,
+          ? pickLine([
+            `${midEventMin}' 🚀 GOAL! ${shooter.name} (${attTeamName}) cuts inside from the flank and unleashes an unstoppable thunderbolt past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' 🚀 WHAT A STRIKE! ${shooter.name} (${attTeamName}) drifts in off the wing and curls a screamer into the top corner past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' 🚀 GOAL! Cutting inside with pace, ${shooter.name} (${attTeamName}) rifles a ferocious long-range effort beyond ${boxDef.gk?.name || 'the keeper'}!`
+          ])
+          : pickLine([
+            `${midEventMin}' 🚀 GOAL! ${shooter.name} (${attTeamName}) shifts the ball onto his shooting boot outside the box and unleashes an unstoppable thunderbolt past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' 🚀 SCREAMER! From 25 yards out, ${shooter.name} (${attTeamName}) hammers a rocket past the outstretched fingers of ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' 🚀 GOAL! ${shooter.name} (${attTeamName}) lets fly from distance and finds the corner with a stunning long-range strike!`
+          ]),
         type: 'goal'
       }
       : {
         text: isFlank
-          ? `${midEventMin}' ${shooter.name} (${attTeamName}) cuts inside and lets fly from distance, but ${boxDef.gk?.name || 'the keeper'} reacts well to hold it. ${defTeamName} takes possession!`
-          : `${midEventMin}' ${shooter.name} (${attTeamName}) lets fly with a fierce long-range strike, but ${boxDef.gk?.name || 'the keeper'} reacts well to hold it. ${defTeamName} takes possession!`,
+          ? pickLine([
+            `${midEventMin}' ${shooter.name} (${attTeamName}) cuts inside and lets fly from distance, but ${boxDef.gk?.name || 'the keeper'} reacts well to hold it. ${defTeamName} takes possession!`,
+            `${midEventMin}' ${shooter.name} (${attTeamName}) jinks inside off the flank and fires from range, only for ${boxDef.gk?.name || 'the keeper'} to parry it safely away!`,
+            `${midEventMin}' Ambitious curler from the wing by ${shooter.name} (${attTeamName}), but ${boxDef.gk?.name || 'the keeper'} reads it cleanly and gathers!`
+          ])
+          : pickLine([
+            `${midEventMin}' ${shooter.name} (${attTeamName}) lets fly with a fierce long-range strike, but ${boxDef.gk?.name || 'the keeper'} reacts well to hold it. ${defTeamName} takes possession!`,
+            `${midEventMin}' ${shooter.name} (${attTeamName}) tries his luck from outside the box, forcing a tidy stop from ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' Speculative drive from distance by ${shooter.name} (${attTeamName}), comfortably dealt with by ${boxDef.gk?.name || 'the keeper'}!`
+          ]),
         type: 'save'
       };
 
@@ -1601,6 +1718,7 @@ function runZone12PossessionCore({
   // ---------------------------------------------------------------------------
   if (isTeamLongPass) {
     const boxZone = isHomeAtt ? 'd2' : 'a2';
+    const deepAreaName = formatPitchArea(deepTargetZone, isHomeAtt);
     const attDeepPlayers = (attRoster.zonePlayers[deepTargetZone] || []).filter(
       p => p.effectivePos !== 'GK' && p !== attRoster.gk
     );
@@ -1610,8 +1728,12 @@ function runZone12PossessionCore({
       return returnEmptyZoneTurnover({
         targetZone: deepTargetZone,
         phaseLabel: 'LONG BALL (NO TEAMMATE IN BOX)',
-        logText: `${midEventMin}' 🚀 ${passerName} (${attTeamName}) launches a long ball into [${deepTargetZone.toUpperCase()}], but no ${attTeamName} player is stationed in that box and ${defTeamName} collects possession easily!`,
-        summaryText: `Long ball to [${deepTargetZone.toUpperCase()}] — no ${attTeamName} teammate in box (turnover)`
+        logText: pickLine([
+          `${midEventMin}' 🚀 ${passerName} (${attTeamName}) launches a long ball into ${deepAreaName}, but no ${attTeamName} player is there and ${defTeamName} collects possession easily!`,
+          `${midEventMin}' 🚀 Overhit long pass from ${passerName} (${attTeamName}) toward ${deepAreaName} — nobody makes the run and ${defTeamName} gathers unchallenged!`,
+          `${midEventMin}' 🚀 ${passerName} (${attTeamName}) hoists a long ball into ${deepAreaName}, straight through to ${defTeamName} with no attacker in support!`
+        ]),
+        summaryText: `Long ball to ${deepAreaName} — no ${attTeamName} teammate there (turnover)`
       });
     }
 
@@ -1646,11 +1768,19 @@ function runZone12PossessionCore({
 
       const longTackleLog = tackleWon
         ? {
-          text: `${midEventMin}' 🚀 ${attTarget.name} (${attTeamName}) battles ${defTarget.name} for the long ball in [${deepTargetZone.toUpperCase()}]${attNumBonus ? ` (+${attNumBonus} teammate support)` : ''} and wins the tackle to set up a huge chance!`,
+          text: pickLine([
+            `${midEventMin}' 🚀 ${attTarget.name} (${attTeamName}) battles ${defTarget.name} for the long ball in ${deepAreaName} and wins the challenge to set up a huge chance!`,
+            `${midEventMin}' 🚀 Strong hold-up play! ${attTarget.name} (${attTeamName}) out-muscles ${defTarget.name} in ${deepAreaName} to bring the long ball down!`,
+            `${midEventMin}' 🚀 ${attTarget.name} (${attTeamName}) beats ${defTarget.name} to the long delivery in ${deepAreaName} and opens up space toward goal!`
+          ]),
           type: 'chance'
         }
         : {
-          text: `${midEventMin}' ${defTarget.name} (${defTeamName})${defNumBonus ? ` (+${defNumBonus} defensive cover)` : ''} out-muscles ${attTarget.name} in [${deepTargetZone.toUpperCase()}] to win the long-ball tackle and clear the danger!`,
+          text: pickLine([
+            `${midEventMin}' ${defTarget.name} (${defTeamName}) out-muscles ${attTarget.name} in ${deepAreaName} to win the long-ball challenge and clear the danger!`,
+            `${midEventMin}' Dominant defending from ${defTarget.name} (${defTeamName}) in ${deepAreaName}, beating ${attTarget.name} to the long ball!`,
+            `${midEventMin}' ${attTarget.name} (${attTeamName}) fights for the long pass in ${deepAreaName}, but ${defTarget.name} (${defTeamName}) stands firm and wins possession!`
+          ]),
           type: 'save'
         };
 
@@ -1713,7 +1843,11 @@ function runZone12PossessionCore({
     } else {
       // Uncontested long ball arrival in deep box (0 opposition outfield players in that box)
       const freeLog = {
-        text: `${midEventMin}' 🚀 ${attTarget.name} (${attTeamName}) latches onto the long ball completely unchallenged in [${deepTargetZone.toUpperCase()}]!`,
+        text: pickLine([
+          `${midEventMin}' 🚀 ${attTarget.name} (${attTeamName}) latches onto the long ball completely unchallenged in ${deepAreaName}!`,
+          `${midEventMin}' 🚀 Acres of space! ${attTarget.name} (${attTeamName}) collects the long pass all alone in ${deepAreaName}!`,
+          `${midEventMin}' 🚀 Nobody tracking ${attTarget.name} (${attTeamName}), who brings down the long ball freely in ${deepAreaName}!`
+        ]),
         type: 'chance'
       };
       steps.push({
@@ -1781,11 +1915,19 @@ function runZone12PossessionCore({
 
     const finishLog = isGoal
       ? {
-        text: `${midEventMin}' ⚽ GOAL! After winning the long ball, ${finisher.name} (${attTeamName}) finishes clinically in the box past ${boxDef.gk?.name || 'the keeper'}!`,
+        text: pickLine([
+          `${midEventMin}' ⚽ GOAL! After winning the long ball, ${finisher.name} (${attTeamName}) finishes clinically in the box past ${boxDef.gk?.name || 'the keeper'}!`,
+          `${midEventMin}' ⚽ GOAL! Direct football works! ${finisher.name} (${attTeamName}) pounces inside the box and buries it past ${boxDef.gk?.name || 'the keeper'}!`,
+          `${midEventMin}' ⚽ GOAL! ${finisher.name} (${attTeamName}) makes the long delivery count, firing cleanly past ${boxDef.gk?.name || 'the keeper'}!`
+        ]),
         type: 'goal'
       }
       : {
-        text: `${midEventMin}' 🧤 SAVE! ${finisher.name} (${attTeamName}) gets a shot away after the long ball, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} deny it!`,
+        text: pickLine([
+          `${midEventMin}' 🧤 SAVE! ${finisher.name} (${attTeamName}) gets a shot away after the long ball, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} deny it!`,
+          `${midEventMin}' 🧤 DENIED! ${finisher.name} (${attTeamName}) strikes quickly from the long ball, only for ${boxDef.gk?.name || 'the keeper'} to pull off a sharp save!`,
+          `${midEventMin}' 🧤 BLOCKED! ${boxDef.dc?.name || 'The defense'} pressures ${finisher.name} (${attTeamName}) and ${boxDef.gk?.name || 'the keeper'} keeps out the effort!`
+        ]),
         type: 'save'
       };
 
@@ -1857,11 +1999,16 @@ function runZone12PossessionCore({
     // If attacking through Center without an AMC (or MC on Attacking role) in c2/b2, the pass has no receiver and loses the ball!
     if (!hasAMCInCenter && !isGkLongDistribution) {
       const passerName = (counterTriggered ? midMarker : midPasser)?.name || 'Midfield';
+      const centerArea = formatPitchArea(secondZone, isHomeAtt);
       return returnEmptyZoneTurnover({
         targetZone: secondZone,
         phaseLabel: 'CENTER PASS (NO AMC — TURNOVER)',
-        logText: `${midEventMin}' ${passerName} (${attTeamName}) tries to play a short pass through the center into [${secondZone.toUpperCase()}], but with no AMC stationed there, ${defTeamName} easily intercepts the loose ball!`,
-        summaryText: `Short pass into [${secondZone.toUpperCase()}] — no AMC stationed in central box (turnover)`
+        logText: pickLine([
+          `${midEventMin}' ${passerName} (${attTeamName}) tries to play a short pass into ${centerArea}, but with no attacking midfielder there, ${defTeamName} easily intercepts the loose ball!`,
+          `${midEventMin}' Miscommunication in ${centerArea} — ${passerName} (${attTeamName}) passes into empty space and ${defTeamName} steps in to take possession!`,
+          `${midEventMin}' ${passerName} (${attTeamName}) threads a ball toward ${centerArea}, only to find no teammate in the pocket as ${defTeamName} clears!`
+        ]),
+        summaryText: `Short pass into ${centerArea} — no AMC stationed there (turnover)`
       });
     }
 
@@ -1934,12 +2081,30 @@ function runZone12PossessionCore({
       const dribLog = dribSuccess
         ? {
           text: isShadowSurge
-            ? `${midEventMin}' ⚡ ${amcPlayer.name} (${attTeamName}) bursts from deep past ${oppCentralDef.name} as a Shadow Striker, crashing into the penalty box!`
-            : `${midEventMin}' 🔥 ${amcPlayer.name} (${attTeamName}) drops a shoulder and glides past ${oppCentralDef.name}'s challenge, racing clean through 1-on-1 with the keeper!`,
+            ? pickLine([
+              `${midEventMin}' ⚡ ${amcPlayer.name} (${attTeamName}) bursts from deep past ${oppCentralDef.name} as a Shadow Striker, crashing into the penalty box!`,
+              `${midEventMin}' ⚡ Late run from midfield! ${amcPlayer.name} (${attTeamName}) surges past ${oppCentralDef.name} straight into the box!`,
+              `${midEventMin}' ⚡ Unstoppable burst by ${amcPlayer.name} (${attTeamName}), leaving ${oppCentralDef.name} behind to attack the penalty area!`
+            ])
+            : pickLine([
+              `${midEventMin}' 🔥 ${amcPlayer.name} (${attTeamName}) drops a shoulder and glides past ${oppCentralDef.name}'s challenge, racing clean through 1-on-1 with the keeper!`,
+              `${midEventMin}' 🔥 Silky footwork from ${amcPlayer.name} (${attTeamName}), skipping past ${oppCentralDef.name} to go straight through on goal!`,
+              `${midEventMin}' 🔥 ${amcPlayer.name} (${attTeamName}) weaves right past ${oppCentralDef.name} in attacking midfield and bears down 1-on-1 on the goalkeeper!`
+            ]),
           type: 'chance'
         }
         : {
-          text: `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries to ${isShadowSurge ? 'surge into the box' : 'dribble through the middle'}, but ${oppCentralDef.name} (${defTeamName}) times a sharp tackle to win the ball back!`,
+          text: isShadowSurge
+            ? pickLine([
+              `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries to surge into the box, but ${oppCentralDef.name} (${defTeamName}) times a sharp tackle to win the ball back!`,
+              `${midEventMin}' ${oppCentralDef.name} (${defTeamName}) tracks ${amcPlayer.name}'s late run into the area and dispossesses him cleanly!`,
+              `${midEventMin}' ${amcPlayer.name} (${attTeamName}) drives forward from deep, only for ${oppCentralDef.name} (${defTeamName}) to step across and halt the surge!`
+            ])
+            : pickLine([
+              `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries to dribble through the middle, but ${oppCentralDef.name} (${defTeamName}) times a sharp tackle to win the ball back!`,
+              `${midEventMin}' ${amcPlayer.name} (${attTeamName}) attempts to dance past ${oppCentralDef.name}, who stands strong and nicks the ball away!`,
+              `${midEventMin}' Closed down! ${oppCentralDef.name} (${defTeamName}) reads ${amcPlayer.name}'s trickery in attacking midfield and wins possession!`
+            ]),
           type: 'save'
         };
 
@@ -2025,14 +2190,30 @@ function runZone12PossessionCore({
       const finLog = isGoal
         ? {
           text: isShadowSurge
-            ? `${midEventMin}' ⚽ GOAL! Shadow Striker ${amcPlayer.name} crashes the box after beating ${oppCentralDef.name} and drills a fierce finish past ${boxDef.gk?.name || 'the keeper'}!`
-            : `${midEventMin}' ⚽ GOAL! After dancing past ${oppCentralDef.name}, ${amcPlayer.name} bursts into the box and slots a clinical finish 1-on-1 past ${gk?.name || 'the keeper'}!`,
+            ? pickLine([
+              `${midEventMin}' ⚽ GOAL! Shadow Striker ${amcPlayer.name} crashes the box after beating ${oppCentralDef.name} and drills a fierce finish past ${boxDef.gk?.name || 'the keeper'}!`,
+              `${midEventMin}' ⚽ GOAL! Timed to perfection — ${amcPlayer.name} arrives late in the box and fires clinically beyond ${boxDef.gk?.name || 'the keeper'}!`,
+              `${midEventMin}' ⚽ GOAL! ${amcPlayer.name} caps a surging run into the area with a ruthless finish past ${boxDef.gk?.name || 'the keeper'}!`
+            ])
+            : pickLine([
+              `${midEventMin}' ⚽ GOAL! After dancing past ${oppCentralDef.name}, ${amcPlayer.name} bursts into the box and slots a clinical finish 1-on-1 past ${gk?.name || 'the keeper'}!`,
+              `${midEventMin}' ⚽ GOAL! Cool as ice! ${amcPlayer.name} rounds off a brilliant solo run by tucking the ball past ${gk?.name || 'the keeper'}!`,
+              `${midEventMin}' ⚽ GOAL! ${amcPlayer.name} keeps his composure 1-on-1 and guides the ball calmly past ${gk?.name || 'the keeper'}!`
+            ]),
           type: 'goal'
         }
         : {
           text: isShadowSurge
-            ? `${midEventMin}' 🧤 SAVE! ${amcPlayer.name} bursts into the box, but ${boxDef.dc?.name || 'the defense'} closes down and ${boxDef.gk?.name || 'the keeper'} keeps out the shot!`
-            : `${midEventMin}' 🧤 BIG 1v1 SAVE! ${amcPlayer.name} is clean through on goal, but ${gk?.name || 'the keeper'} spreads himself brilliantly to block the shot! ${defTeamName} clears!`,
+            ? pickLine([
+              `${midEventMin}' 🧤 SAVE! ${amcPlayer.name} bursts into the box, but ${boxDef.dc?.name || 'the defense'} closes down and ${boxDef.gk?.name || 'the keeper'} keeps out the shot!`,
+              `${midEventMin}' 🧤 DENIED! ${amcPlayer.name} fires at the end of his surging run, yet ${boxDef.gk?.name || 'the keeper'} reacts sharply to parry it!`,
+              `${midEventMin}' 🧤 BLOCKED! ${boxDef.dc?.name || 'The defense'} recovers just in time to put off ${amcPlayer.name} and ${boxDef.gk?.name || 'the keeper'} gathers!`
+            ])
+            : pickLine([
+              `${midEventMin}' 🧤 BIG 1v1 SAVE! ${amcPlayer.name} is clean through on goal, but ${gk?.name || 'the keeper'} spreads himself brilliantly to block the shot! ${defTeamName} clears!`,
+              `${midEventMin}' 🧤 WHAT A STOP! ${gk?.name || 'The keeper'} rushes out bravely to smother ${amcPlayer.name}'s 1-on-1 effort!`,
+              `${midEventMin}' 🧤 SAVED! ${amcPlayer.name} tries to slot it past ${gk?.name || 'the keeper'}, who gets a vital boot to it!`
+            ]),
           type: 'save'
         };
 
@@ -2115,11 +2296,31 @@ function runZone12PossessionCore({
 
     const tbLog = tbSuccess
       ? {
-        text: `${midEventMin}' ${amcPlayer.name} (${attTeamName}) ${isAmcThroughBall ? 'slides a killer through-ball into space behind' : 'plays a crisp pass past'} ${oppCentralDef.name} to set up a huge chance in the box!`,
+        text: isAmcThroughBall
+          ? pickLine([
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) slides a killer through-ball into space behind ${oppCentralDef.name} to set up a huge chance in the box!`,
+            `${midEventMin}' Magic from ${amcPlayer.name} (${attTeamName})! A razor-sharp through-ball splits ${oppCentralDef.name} wide open!`,
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) threads the needle past ${oppCentralDef.name} with an incisive pass into the penalty area!`
+          ])
+          : pickLine([
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) plays a crisp pass past ${oppCentralDef.name} to set up a huge chance in the box!`,
+            `${midEventMin}' Neat link-up play! ${amcPlayer.name} (${attTeamName}) slips a tidy pass beyond ${oppCentralDef.name} into the penalty box!`,
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) works an opening around ${oppCentralDef.name} and feeds the ball into a dangerous position!`
+          ]),
         type: 'chance'
       }
       : {
-        text: `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries a ${isAmcThroughBall ? 'killer through-ball' : 'pass into the box'}, but ${oppCentralDef.name} (${defTeamName}) reads the danger and intercepts cleanly!`,
+        text: isAmcThroughBall
+          ? pickLine([
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries a killer through-ball, but ${oppCentralDef.name} (${defTeamName}) reads the danger and intercepts cleanly!`,
+            `${midEventMin}' ${oppCentralDef.name} (${defTeamName}) stretches out a leg to cut off ${amcPlayer.name}'s ambitious through-ball!`,
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) looks to split the backline, yet ${oppCentralDef.name} (${defTeamName}) anticipates it and clears!`
+          ])
+          : pickLine([
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) tries a pass into the box, but ${oppCentralDef.name} (${defTeamName}) reads the danger and intercepts cleanly!`,
+            `${midEventMin}' Tight central marking by ${oppCentralDef.name} (${defTeamName}), cutting out ${amcPlayer.name}'s pass on the edge of the box!`,
+            `${midEventMin}' ${amcPlayer.name} (${attTeamName}) looks for a striker in the area, only for ${oppCentralDef.name} (${defTeamName}) to step in and win possession!`
+          ]),
         type: 'save'
       };
 
@@ -2202,11 +2403,25 @@ function runZone12PossessionCore({
 
     const finLog = isGoal
       ? {
-        text: `${midEventMin}' ⚽ GOAL! ${amcPlayer.name} slips ${isAmcThroughBall ? 'a defence-splitting through-ball' : 'a clever pass'} into the box, and ${striker.name} guides a composed finish past ${boxDef.gk?.name || 'the keeper'}!`,
+        text: isAmcThroughBall
+          ? pickLine([
+            `${midEventMin}' ⚽ GOAL! ${amcPlayer.name} slips a defence-splitting through-ball into the box, and ${striker.name} guides a composed finish past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Latching onto ${amcPlayer.name}'s killer pass, ${striker.name} drills it cleanly past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Clinical combination! ${striker.name} races onto ${amcPlayer.name}'s through-ball and buries it into the bottom corner!`
+          ])
+          : pickLine([
+            `${midEventMin}' ⚽ GOAL! ${amcPlayer.name} slips a clever pass into the box, and ${striker.name} guides a composed finish past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Great link-up from ${amcPlayer.name} to ${striker.name}, who fires home from close range past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! ${striker.name} takes ${amcPlayer.name}'s pass in stride and finishes decisively past ${boxDef.gk?.name || 'the keeper'}!`
+          ]),
         type: 'goal'
       }
       : {
-        text: `${midEventMin}' 🧤 SAVE! ${striker.name} latches onto ${amcPlayer.name}'s pass inside the penalty area, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} combine to keep it out! ${defTeamName} builds from the back!`,
+        text: pickLine([
+          `${midEventMin}' 🧤 SAVE! ${striker.name} latches onto ${amcPlayer.name}'s pass inside the penalty area, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} combine to keep it out! ${defTeamName} builds from the back!`,
+          `${midEventMin}' 🧤 DENIED! ${striker.name} gets a crisp strike away from ${amcPlayer.name}'s pass, but ${boxDef.gk?.name || 'the keeper'} makes a strong save!`,
+          `${midEventMin}' 🧤 SAVED! Under pressure from ${boxDef.dc?.name || 'the defense'}, ${striker.name} shoots from inside the box and ${boxDef.gk?.name || 'the keeper'} holds on!`
+        ]),
         type: 'save'
       };
 
@@ -2282,11 +2497,16 @@ function runZone12PossessionCore({
   // If no teammate is in the bordering flank boxes (e.g. winger pushed to d1/d3 and FB stayed at a1/a3), turnover!
   if (!isGkLongDistribution && attTeamTactics && borderFlankPlayers.length === 0) {
     const passerName = (counterTriggered ? midMarker : midPasser)?.name || 'Midfield';
+    const flankAreaName = formatPitchArea(primaryBorderFlankBox, isHomeAtt);
     return returnEmptyZoneTurnover({
       targetZone: primaryBorderFlankBox,
       phaseLabel: 'SHORT PASS (NO BORDERING RECEIVER)',
-      logText: `${midEventMin}' ${passerName} (${attTeamName}) looks for a short pass out to [${primaryBorderFlankBox.toUpperCase()}], but no teammate is in the bordering flank box and ${defTeamName} intercepts!`,
-      summaryText: `Short pass to [${primaryBorderFlankBox.toUpperCase()}/${secondaryBorderFlankBox.toUpperCase()}] — no teammate in bordering box (turnover)`
+      logText: pickLine([
+        `${midEventMin}' ${passerName} (${attTeamName}) looks for a short pass out to ${flankAreaName}, but no teammate is there and ${defTeamName} intercepts!`,
+        `${midEventMin}' Wayward wide pass by ${passerName} (${attTeamName}) toward ${flankAreaName} — nobody is supporting out wide and ${defTeamName} takes over!`,
+        `${midEventMin}' ${passerName} (${attTeamName}) plays the ball out toward ${flankAreaName}, only for ${defTeamName} to mop up the uncontested pass!`
+      ]),
+      summaryText: `Short pass to ${flankAreaName} — no wide teammate in support (turnover)`
     });
   }
 
@@ -2381,11 +2601,19 @@ function runZone12PossessionCore({
 
     const tbLog = tbSuccess
       ? {
-        text: `${midEventMin}' 🗡️ ${winger.name} (${attTeamName}) curls a sweeping diagonal through-ball past ${oppFullback.name} to put the striker through on goal!`,
+        text: pickLine([
+          `${midEventMin}' 🗡️ ${winger.name} (${attTeamName}) curls a sweeping diagonal through-ball past ${oppFullback.name} to put the striker through on goal!`,
+          `${midEventMin}' 🗡️ Brilliant vision from out wide! ${winger.name} (${attTeamName}) slices a diagonal ball behind ${oppFullback.name} into the box!`,
+          `${midEventMin}' 🗡️ ${winger.name} (${attTeamName}) bends an inch-perfect through-ball around ${oppFullback.name} to unlock the defence!`
+        ]),
         type: 'chance'
       }
       : {
-        text: `${midEventMin}' ${winger.name} (${attTeamName}) looks for a diagonal through-ball into the box, but ${oppFullback.name} (${defTeamName}) cuts out the pass and takes possession!`,
+        text: pickLine([
+          `${midEventMin}' ${winger.name} (${attTeamName}) looks for a diagonal through-ball into the box, but ${oppFullback.name} (${defTeamName}) cuts out the pass and takes possession!`,
+          `${midEventMin}' Alert defending by ${oppFullback.name} (${defTeamName}), stepping in to intercept ${winger.name}'s diagonal ball!`,
+          `${midEventMin}' ${winger.name} (${attTeamName}) tries to curl a pass behind the backline, but ${oppFullback.name} (${defTeamName}) reads it and clears!`
+        ]),
         type: 'save'
       };
 
@@ -2466,11 +2694,19 @@ function runZone12PossessionCore({
 
     const finLog = isGoal
       ? {
-        text: `${midEventMin}' ⚽ GOAL! ${striker.name} sprints onto ${winger.name}'s diagonal through-ball and fires cleanly past ${boxDef.gk?.name || 'the keeper'}!`,
+        text: pickLine([
+          `${midEventMin}' ⚽ GOAL! ${striker.name} sprints onto ${winger.name}'s diagonal through-ball and fires cleanly past ${boxDef.gk?.name || 'the keeper'}!`,
+          `${midEventMin}' ⚽ GOAL! ${striker.name} times his run onto ${winger.name}'s sweeping pass and drills it into the net!`,
+          `${midEventMin}' ⚽ GOAL! Deadly wide-to-central move — ${striker.name} meets ${winger.name}'s through-ball and beats ${boxDef.gk?.name || 'the keeper'}!`
+        ]),
         type: 'goal'
       }
       : {
-        text: `${midEventMin}' 🧤 SAVE! ${striker.name} meets ${winger.name}'s through-ball in the box, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} block the effort!`,
+        text: pickLine([
+          `${midEventMin}' 🧤 SAVE! ${striker.name} meets ${winger.name}'s through-ball in the box, but ${boxDef.gk?.name || 'the keeper'} and ${boxDef.dc?.name || 'the defense'} block the effort!`,
+          `${midEventMin}' 🧤 DENIED! ${striker.name} gets on the end of ${winger.name}'s diagonal pass, only for ${boxDef.gk?.name || 'the keeper'} to make a crucial stop!`,
+          `${midEventMin}' 🧤 SAVED! ${boxDef.dc?.name || 'The defense'} narrows the angle on ${striker.name} and ${boxDef.gk?.name || 'the keeper'} keeps out the shot!`
+        ]),
         type: 'save'
       };
 
@@ -2551,12 +2787,30 @@ function runZone12PossessionCore({
     const dribLog = dribSuccess
       ? {
         text: isCutInsideAction
-          ? `${midEventMin}' ⚡ ${winger.name} (${attTeamName}) ghosts inside off the flank past ${oppFullback.name} directly into [${boxZone.toUpperCase()}] for a shot!`
-          : `${midEventMin}' 🔥 ${winger.name} (${attTeamName}) skins ${oppFullback.name} down the wing and cuts inside, 1-on-1 with the keeper!`,
+          ? pickLine([
+            `${midEventMin}' ⚡ ${winger.name} (${attTeamName}) ghosts inside off the flank past ${oppFullback.name} directly into the penalty box for a shot!`,
+            `${midEventMin}' ⚡ Sharp inverted run! ${winger.name} (${attTeamName}) darts inside off the wing past ${oppFullback.name} into a prime shooting spot!`,
+            `${midEventMin}' ⚡ ${winger.name} (${attTeamName}) cuts sharply inside away from ${oppFullback.name} and surges into the box!`
+          ])
+          : pickLine([
+            `${midEventMin}' 🔥 ${winger.name} (${attTeamName}) skins ${oppFullback.name} down the wing and cuts inside, 1-on-1 with the keeper!`,
+            `${midEventMin}' 🔥 Electric pace! ${winger.name} (${attTeamName}) breezes past ${oppFullback.name} on the flank and bears down on the goalkeeper!`,
+            `${midEventMin}' 🔥 ${winger.name} (${attTeamName}) leaves ${oppFullback.name} trailing in his wake and drives 1-on-1 into the area!`
+          ]),
         type: 'chance'
       }
       : {
-        text: `${midEventMin}' ${winger.name} (${attTeamName}) tries to ${isCutInsideAction ? 'cut inside off the flank' : 'take on ' + oppFullback.name + ' down the flank'}, but ${oppFullback.name} wins a crunching tackle to reclaim possession!`,
+        text: isCutInsideAction
+          ? pickLine([
+            `${midEventMin}' ${winger.name} (${attTeamName}) tries to cut inside off the flank, but ${oppFullback.name} wins a crunching tackle to reclaim possession!`,
+            `${midEventMin}' ${oppFullback.name} (${defTeamName}) anticipates ${winger.name}'s move inside and dispossesses him cleanly!`,
+            `${midEventMin}' No way inside — ${oppFullback.name} (${defTeamName}) shuts the door on ${winger.name} and clears the danger!`
+          ])
+          : pickLine([
+            `${midEventMin}' ${winger.name} (${attTeamName}) tries to take on ${oppFullback.name} down the flank, but ${oppFullback.name} wins a crunching tackle to reclaim possession!`,
+            `${midEventMin}' Strong 1-on-1 defending! ${oppFullback.name} (${defTeamName}) stays on his feet and strips ${winger.name} down the wing!`,
+            `${midEventMin}' ${winger.name} (${attTeamName}) attempts to beat ${oppFullback.name} on the outside, only for ${oppFullback.name} to time a crisp challenge!`
+          ]),
         type: 'save'
       };
 
@@ -2640,11 +2894,31 @@ function runZone12PossessionCore({
 
     const dribFinishLog = isGoal
       ? {
-        text: `${midEventMin}' ⚽ GOAL! ${winger.name} ${isCutInsideAction ? 'cuts inside off the flank' : 'bursts past ' + oppFullback.name} into the penalty area and rifles a low shot past ${boxDef.gk?.name || 'the keeper'}!`,
+        text: isCutInsideAction
+          ? pickLine([
+            `${midEventMin}' ⚽ GOAL! ${winger.name} cuts inside off the flank into the penalty area and rifles a low shot past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Trademark inverted finish — ${winger.name} drifts inside and bends it past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! ${winger.name} comes off the wing into the box and fires unerringly into the corner!`
+          ])
+          : pickLine([
+            `${midEventMin}' ⚽ GOAL! ${winger.name} bursts past ${oppFullback.name} into the penalty area and rifles a low shot past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! Brilliant solo goal by ${winger.name}, beating ${oppFullback.name} and slotting calmly past ${boxDef.gk?.name || 'the keeper'}!`,
+            `${midEventMin}' ⚽ GOAL! ${winger.name} caps a blistering wing run with a clinical 1-on-1 finish past ${boxDef.gk?.name || 'the keeper'}!`
+          ]),
         type: 'goal'
       }
       : {
-        text: `${midEventMin}' 🧤 ${winger.name} ${isCutInsideAction ? 'cuts inside into the box' : 'beats ' + oppFullback.name + ' into the box'} and strikes at goal, but ${boxDef.gk?.name || 'the keeper'} makes a crucial save! ${defTeamName} clears!`,
+        text: isCutInsideAction
+          ? pickLine([
+            `${midEventMin}' 🧤 ${winger.name} cuts inside into the box and strikes at goal, but ${boxDef.gk?.name || 'the keeper'} makes a crucial save! ${defTeamName} clears!`,
+            `${midEventMin}' 🧤 SAVE! ${winger.name} curls one toward the far post after cutting inside, only for ${boxDef.gk?.name || 'the keeper'} to tip it away!`,
+            `${midEventMin}' 🧤 DENIED! ${winger.name} gets a shot off in the area, yet ${boxDef.gk?.name || 'the keeper'} stands tall to block it!`
+          ])
+          : pickLine([
+            `${midEventMin}' 🧤 ${winger.name} beats ${oppFullback.name} into the box and strikes at goal, but ${boxDef.gk?.name || 'the keeper'} makes a crucial save! ${defTeamName} clears!`,
+            `${midEventMin}' 🧤 BIG SAVE! ${boxDef.gk?.name || 'The keeper'} rushes out to narrow the angle and denies ${winger.name} 1-on-1!`,
+            `${midEventMin}' 🧤 STOPPED! After beating ${oppFullback.name}, ${winger.name} shoots low, but ${boxDef.gk?.name || 'the keeper'} gets down quickly to keep it out!`
+          ]),
         type: 'save'
       };
 
@@ -2731,11 +3005,31 @@ function runZone12PossessionCore({
   const crossTypeLabel = isLowCross ? 'LOW CROSS' : 'HIGH CROSS';
   const crossLog = crossSuccess
     ? {
-      text: `${midEventMin}' ${winger.name} (${attTeamName}) creates half a yard on ${oppFullback.name} and whips a dangerous ${isLowCross ? 'low driven cross' : 'high curling cross'} into the six-yard box!`,
+      text: isLowCross
+        ? pickLine([
+          `${midEventMin}' ${winger.name} (${attTeamName}) creates half a yard on ${oppFullback.name} and whips a dangerous low driven cross into the six-yard box!`,
+          `${midEventMin}' ${winger.name} (${attTeamName}) gets to the byline past ${oppFullback.name} and drills a fizzing low cutback across the area!`,
+          `${midEventMin}' Crisp wing play! ${winger.name} (${attTeamName}) shifts past ${oppFullback.name} and flashes a low ball right across the face of goal!`
+        ])
+        : pickLine([
+          `${midEventMin}' ${winger.name} (${attTeamName}) creates half a yard on ${oppFullback.name} and whips a dangerous high curling cross into the six-yard box!`,
+          `${midEventMin}' ${winger.name} (${attTeamName}) digs out a looping aerial cross past ${oppFullback.name} toward the penalty spot!`,
+          `${midEventMin}' Inviting delivery! ${winger.name} (${attTeamName}) lifts his head and swings a high cross over ${oppFullback.name} into the mixer!`
+        ]),
       type: 'chance'
     }
     : {
-      text: `${midEventMin}' ${winger.name} (${attTeamName}) tries to swing a ${isLowCross ? 'low cross' : 'high cross'} into the middle, but ${oppFullback.name} (${defTeamName}) closes down quickly to block it! ${defTeamName} takes possession!`,
+      text: isLowCross
+        ? pickLine([
+          `${midEventMin}' ${winger.name} (${attTeamName}) tries to swing a low cross into the middle, but ${oppFullback.name} (${defTeamName}) closes down quickly to block it! ${defTeamName} takes possession!`,
+          `${midEventMin}' ${oppFullback.name} (${defTeamName}) gets tight to ${winger.name} and snuffs out the low cutback at the near post!`,
+          `${midEventMin}' ${winger.name} (${attTeamName}) attempts a driven cross, but ${oppFullback.name} (${defTeamName}) sticks out a boot to clear!`
+        ])
+        : pickLine([
+          `${midEventMin}' ${winger.name} (${attTeamName}) tries to swing a high cross into the middle, but ${oppFullback.name} (${defTeamName}) closes down quickly to block it! ${defTeamName} takes possession!`,
+          `${midEventMin}' ${oppFullback.name} (${defTeamName}) closes the angle on ${winger.name} and charges down the high cross!`,
+          `${midEventMin}' Well marshalled out wide — ${oppFullback.name} (${defTeamName}) prevents ${winger.name} from lifting the ball into the box!`
+        ]),
       type: 'save'
     };
 
@@ -2827,14 +3121,30 @@ function runZone12PossessionCore({
   const finishLog = isGoal
     ? {
       text: isLowCross
-        ? `${midEventMin}' ⚽ GOAL! ${winger.name}'s low whipped cross finds ${striker.name} in space, who sweeps a clinical finish past ${boxDef.dc?.name || 'the defender'} and ${boxDef.gk?.name || 'the keeper'}!`
-        : `${midEventMin}' ⚽ GOAL! Pinpoint high cross from ${winger.name} finds ${striker.name}, who towers above ${boxDef.dc?.name || 'the defender'} to power a header past ${boxDef.gk?.name || 'the keeper'}!`,
+        ? pickLine([
+          `${midEventMin}' ⚽ GOAL! ${winger.name}'s low whipped cross finds ${striker.name} in space, who sweeps a clinical finish past ${boxDef.dc?.name || 'the defender'} and ${boxDef.gk?.name || 'the keeper'}!`,
+          `${midEventMin}' ⚽ GOAL! Poacher's instinct! ${striker.name} darts ahead of ${boxDef.dc?.name || 'the defender'} to turn home ${winger.name}'s low cutback!`,
+          `${midEventMin}' ⚽ GOAL! ${striker.name} meets ${winger.name}'s driven cross first-time and rifles it past ${boxDef.gk?.name || 'the keeper'}!`
+        ])
+        : pickLine([
+          `${midEventMin}' ⚽ GOAL! Pinpoint high cross from ${winger.name} finds ${striker.name}, who towers above ${boxDef.dc?.name || 'the defender'} to power a header past ${boxDef.gk?.name || 'the keeper'}!`,
+          `${midEventMin}' ⚽ GOAL! Towering leap from ${striker.name}! He rises highest onto ${winger.name}'s cross and nods it cleanly into the net!`,
+          `${midEventMin}' ⚽ GOAL! Unstoppable header by ${striker.name}, glancing ${winger.name}'s hanging cross beyond ${boxDef.gk?.name || 'the keeper'}!`
+        ]),
       type: 'goal'
     }
     : {
       text: isLowCross
-        ? `${midEventMin}' 🧤 ${winger.name}'s low cross reaches ${striker.name} in the area, but ${boxDef.dc?.name || 'the defender'} pressures the shot and ${boxDef.gk?.name || 'the keeper'} denies the finish!`
-        : `${midEventMin}' 🧤 ${winger.name}'s high cross reaches ${striker.name} in the box, but ${boxDef.dc?.name || 'the defender'} challenges well and ${boxDef.gk?.name || 'the keeper'} stops the header!`,
+        ? pickLine([
+          `${midEventMin}' 🧤 ${winger.name}'s low cross reaches ${striker.name} in the area, but ${boxDef.dc?.name || 'the defender'} pressures the shot and ${boxDef.gk?.name || 'the keeper'} denies the finish!`,
+          `${midEventMin}' 🧤 SAVE! ${striker.name} flicks ${winger.name}'s low cutback goalward, yet ${boxDef.gk?.name || 'the keeper'} reacts smartly to keep it out!`,
+          `${midEventMin}' 🧤 DENIED! ${boxDef.dc?.name || 'The defender'} gets a crucial touch to put off ${striker.name} and ${boxDef.gk?.name || 'the keeper'} gathers!`
+        ])
+        : pickLine([
+          `${midEventMin}' 🧤 ${winger.name}'s high cross reaches ${striker.name} in the box, but ${boxDef.dc?.name || 'the defender'} challenges well and ${boxDef.gk?.name || 'the keeper'} stops the header!`,
+          `${midEventMin}' 🧤 SAVE! ${striker.name} wins the aerial battle on ${winger.name}'s cross, but ${boxDef.gk?.name || 'the keeper'} tips the header over!`,
+          `${midEventMin}' 🧤 HELD! Under heavy pressure from ${boxDef.dc?.name || 'the defender'}, ${striker.name} can't get enough power on the header and ${boxDef.gk?.name || 'the keeper'} claims it!`
+        ]),
       type: 'save'
     };
 
@@ -2984,11 +3294,19 @@ export function resolveZone12PenaltyKick({
 
   const log = isGoal
     ? {
-      text: `${minute}' ⚽ PENALTY GOAL! ${safeTaker.name} (${attTeamName}) steps up and buries the spot-kick past ${safeGk.name}!`,
+      text: pickLine([
+        `${minute}' ⚽ PENALTY GOAL! ${safeTaker.name} (${attTeamName}) steps up and buries the spot-kick past ${safeGk.name}!`,
+        `${minute}' ⚽ PENALTY SCORED! Cool nerve from ${safeTaker.name} (${attTeamName}), sending ${safeGk.name} the wrong way from the spot!`,
+        `${minute}' ⚽ GOAL FROM THE SPOT! ${safeTaker.name} (${attTeamName}) blasts the penalty into the corner past ${safeGk.name}!`
+      ]),
       type: 'goal'
     }
     : {
-      text: `${minute}' 🧤 PENALTY SAVED! ${safeGk.name} (${defTeamName}) guesses right and denies ${safeTaker.name} from the penalty spot!`,
+      text: pickLine([
+        `${minute}' 🧤 PENALTY SAVED! ${safeGk.name} (${defTeamName}) guesses right and denies ${safeTaker.name} from the penalty spot!`,
+        `${minute}' 🧤 HEROIC STOP! ${safeGk.name} (${defTeamName}) dives at full stretch to push away ${safeTaker.name}'s spot-kick!`,
+        `${minute}' 🧤 PENALTY MISSED / SAVED! ${safeGk.name} (${defTeamName}) reads ${safeTaker.name} brilliantly to keep the ball out!`
+      ]),
       type: 'save'
     };
 
@@ -3074,8 +3392,14 @@ function resolveMatchPreviewRoleLabel(player) {
     if (duty === 'defend') return { matchPos: 'DMR', shifted: true };
     return { matchPos: ep, shifted: false };
   }
-  if (['AML', 'LW', 'FL', 'AMR', 'RW', 'FR'].includes(ep)) {
+  if (['AML', 'LW', 'FL'].includes(ep)) {
     if (duty === 'attack') return { matchPos: 'IF / WF', shifted: true };
+    if (duty === 'defend') return { matchPos: 'DML', shifted: true };
+    return { matchPos: ep, shifted: false };
+  }
+  if (['AMR', 'RW', 'FR'].includes(ep)) {
+    if (duty === 'attack') return { matchPos: 'IF / WF', shifted: true };
+    if (duty === 'defend') return { matchPos: 'DMR', shifted: true };
     return { matchPos: ep, shifted: false };
   }
   return { matchPos: ep, shifted: false };

@@ -1,19 +1,9 @@
 import React from 'react';
 import {
-  getFormationSlots,
-  getIdealSlotPosition
-} from './FormationTactics';
-import {
   normalizeMentality,
   calculateTeamTacticalStats,
-  getRoleMetadata,
-  getInstructionMetadata,
-  summarizeActiveRoles,
-  computeCPUTacticalPlan,
-  getPlayerEffectiveSkill
+  computeCPUTacticalPlan
 } from '../utils/tacticalRoleEngine';
-import PlayerInfoModal, { PlayerInfoButton } from './PlayerInfoModal';
-import PlayerRoleInstructionsModal from './PlayerRoleInstructionsModal';
 
 /**
  * Calculates a team's effective department stat (attack, midfield, defense)
@@ -126,20 +116,9 @@ export const TacticsPanel = ({
   disabled,
   tactic,
   setTactic,
-  mentalityCooldown = 0,
-  lineup = {},
-  formation = '4-4-2',
-  playerRoles = {},
-  onToggleRole = null,
-  playerInstructions = {},
-  onChangeInstruction = null,
-  captainName = '',
-  onSelectCaptain = null,
   onOpenTeamInstructions = null,
   teamInstructionsSummary = ''
 }) => {
-  const [infoPlayer, setInfoPlayer] = React.useState(null);
-  const [roleModalTarget, setRoleModalTarget] = React.useState(null);
   const normTactic = normalizeMentality(tactic);
   const isMentalityDisabled = disabled;
 
@@ -147,44 +126,6 @@ export const TacticsPanel = ({
     if (isMentalityDisabled) return;
     setTactic(newTactic);
   };
-
-  // Build ordered slot list (including GK) for role & individual instructions controls
-  const rawSlots = getFormationSlots(formation || '4-4-2');
-  const outfieldSlots = rawSlots
-    .filter(s => lineup && lineup[s.id])
-    .map(s => {
-      const player = lineup[s.id];
-      const idealPos = getIdealSlotPosition(s.role, s.x, s.y);
-      const slotWithPos = { ...s, idealPos, label: idealPos };
-      const roleId = (playerRoles && playerRoles[s.id]) || 'normal';
-      const roleMeta = getRoleMetadata(slotWithPos, player, roleId);
-      const instrMeta = getInstructionMetadata(
-        slotWithPos,
-        player,
-        roleMeta.id,
-        playerInstructions && playerInstructions[s.id]
-      );
-      const effSkill = getPlayerEffectiveSkill(player, slotWithPos);
-      const lastName = player.name ? player.name.trim().split(/\s+/).pop() : idealPos;
-      return {
-        slot: slotWithPos,
-        player,
-        idealPos,
-        roleId: roleMeta.id,
-        roleMeta,
-        instrMeta,
-        effSkill,
-        lastName
-      };
-    });
-
-  const activeCpuRoles = disabled ? summarizeActiveRoles(lineup, formation, playerRoles) : [];
-  const pitchPlayers = rawSlots
-    .map(s => lineup && lineup[s.id])
-    .filter(Boolean);
-  const resolvedCaptainName = pitchPlayers.some(p => p.name === captainName)
-    ? captainName
-    : (pitchPlayers[0]?.name || '');
 
   return (
     <div
@@ -301,206 +242,6 @@ export const TacticsPanel = ({
             <span style={{ color: '#ffd700', fontSize: '8px' }}>{teamInstructionsSummary}</span>
           ) : null}
         </button>
-      )}
-
-      {/* Match Captain Selector */}
-      {!disabled && onSelectCaptain && pitchPlayers.length > 0 && (
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          paddingTop: '8px',
-          marginBottom: '8px',
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}>
-          <span className="roll-label" style={{ fontSize: '9px', color: '#ffd700', whiteSpace: 'nowrap' }}>
-            ©️ CAPTAIN
-          </span>
-          <select
-            value={resolvedCaptainName}
-            onChange={(e) => onSelectCaptain(e.target.value)}
-            title="Select on-field match captain"
-            style={{
-              flex: 1,
-              minWidth: 0,
-              background: 'rgba(255, 215, 0, 0.1)',
-              color: '#ffd700',
-              border: '1px solid rgba(255, 215, 0, 0.35)',
-              borderRadius: '4px',
-              padding: '4px 6px',
-              fontSize: '10px',
-              fontFamily: 'Orbitron, sans-serif',
-              fontWeight: 'bold',
-              cursor: 'pointer',
-              outline: 'none'
-            }}
-          >
-            {pitchPlayers.map(p => (
-              <option key={p.name} value={p.name} style={{ background: '#0c1614', color: '#fff' }}>
-                {p.name} ({p.position})
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {/* Player Tactical Roles Section */}
-      {!disabled && outfieldSlots.length > 0 && (
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          paddingTop: '8px',
-          width: '100%'
-        }}>
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            marginBottom: '5px'
-          }}>
-            <span className="roll-label" style={{ fontSize: '8.5px', margin: 0, color: '#00ff64' }}>
-              ROLES &amp; INSTRUCTIONS (CLICK)
-            </span>
-          </div>
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '3px',
-            maxHeight: '165px',
-            overflowY: 'auto',
-            paddingRight: '2px'
-          }}>
-            {outfieldSlots.map(({ slot, player, idealPos, roleMeta, instrMeta, effSkill, lastName }) => (
-              <div
-                key={slot.id}
-                onClick={() => {
-                  setRoleModalTarget({ slot, player });
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '3px 6px',
-                  borderRadius: '4px',
-                  background: roleMeta.id !== 'normal' ? 'rgba(0, 255, 100, 0.08)' : 'rgba(255,255,255,0.03)',
-                  border: roleMeta.id !== 'normal' ? `1px solid ${roleMeta.color}66` : '1px solid rgba(255,255,255,0.06)',
-                  cursor: 'pointer',
-                  fontSize: '8.5px',
-                  userSelect: 'none'
-                }}
-                title={`${player.name} (${idealPos}, ★${effSkill}) — ${roleMeta.label} | ${instrMeta?.label || 'Standard'}: ${instrMeta?.desc || roleMeta.desc}`}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', overflow: 'hidden' }}>
-                  <span style={{
-                    fontFamily: 'Orbitron',
-                    fontSize: '7.5px',
-                    fontWeight: 'bold',
-                    color: slot.role === 'gk' ? '#ffd700' : (slot.role === 'def' ? '#00e5ff' : (slot.role === 'mid' ? '#00ff64' : '#ff4500')),
-                    minWidth: '22px'
-                  }}>
-                    {idealPos}
-                  </span>
-                  <span style={{
-                    color: '#fff',
-                    fontWeight: '600',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    maxWidth: '64px'
-                  }}>
-                    {lastName}
-                  </span>
-                  <span style={{ color: '#ffd700', fontSize: '7.5px', fontFamily: 'Orbitron' }}>
-                    ★{effSkill}
-                  </span>
-                  <PlayerInfoButton player={player} onOpen={setInfoPlayer} size="xs" />
-                </div>
-                <span style={{
-                  fontFamily: 'Orbitron',
-                  fontSize: '6.8px',
-                  fontWeight: 'bold',
-                  color: slot.role === 'gk' ? (instrMeta?.color || '#ffd700') : roleMeta.color,
-                  background: 'rgba(0,0,0,0.35)',
-                  padding: '1px 4px',
-                  borderRadius: '3px',
-                  border: `1px solid ${(slot.role === 'gk' ? (instrMeta?.color || '#ffd700') : roleMeta.color)}55`,
-                  whiteSpace: 'nowrap'
-                }}>
-                  {slot.role === 'gk' ? `GK • ${instrMeta?.shortLabel || 'SHORT'}` : `${roleMeta.shortLabel} • ${instrMeta?.shortLabel || 'PASS'}`} ⚙
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* CPU Active Roles Summary */}
-      {disabled && outfieldSlots.length > 0 && (
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-          paddingTop: '7px',
-          width: '100%'
-        }}>
-          <span className="roll-label" style={{ fontSize: '8px', marginBottom: '4px', display: 'block', color: '#aaa' }}>
-            AI TACTICAL ROLES ({activeCpuRoles.length})
-          </span>
-          {activeCpuRoles.length === 0 ? (
-            <div style={{ fontSize: '8px', color: '#777', fontStyle: 'italic' }}>
-              Standard positional duties
-            </div>
-          ) : (
-            <div style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '3px',
-              justifyContent: 'center',
-              maxHeight: '95px',
-              overflowY: 'auto'
-            }}>
-              {activeCpuRoles.map(item => (
-                <span
-                  key={item.slotId}
-                  style={{
-                    fontSize: '7px',
-                    fontFamily: 'Orbitron',
-                    fontWeight: 'bold',
-                    color: item.color,
-                    background: 'rgba(0,0,0,0.4)',
-                    border: `1px solid ${item.color}55`,
-                    borderRadius: '3px',
-                    padding: '2px 4px'
-                  }}
-                  title={`${item.playerName} (${item.idealPos}): ${item.label}`}
-                >
-                  {item.lastName}: {item.shortLabel}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      {infoPlayer && (
-        <PlayerInfoModal
-          player={infoPlayer}
-          onClose={() => setInfoPlayer(null)}
-        />
-      )}
-      {roleModalTarget && (
-        <PlayerRoleInstructionsModal
-          isOpen={Boolean(roleModalTarget)}
-          onClose={() => setRoleModalTarget(null)}
-          player={roleModalTarget.player}
-          slot={roleModalTarget.slot}
-          currentRoleId={(playerRoles && playerRoles[roleModalTarget.slot.id]) || 'normal'}
-          currentInstructionId={playerInstructions && playerInstructions[roleModalTarget.slot.id]}
-          onSelectRole={(slotId, nextRole, pl, sl) => {
-            if (onToggleRole) onToggleRole(slotId, nextRole, pl, sl);
-          }}
-          onSelectInstruction={(slotId, nextInstr, pl, sl) => {
-            if (onChangeInstruction) onChangeInstruction(slotId, nextInstr, pl, sl);
-          }}
-        />
       )}
     </div>
   );

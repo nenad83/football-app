@@ -30,7 +30,7 @@ import {
 } from '../utils/tacticalRoleEngine';
 import { getCPUMatchLineupAndStats } from '../utils/cpuSquadManager';
 import { getTeamDetails, getTeamDetailsSync, getPrebuiltRoster } from '../data/rosters/rosterRegistry';
-import { getEngineMode, setEngineMode, ENGINE_MODE_D10, ENGINE_MODE_ZONES_12 } from '../utils/matchEngine';
+import { setEngineMode, ENGINE_MODE_ZONES_12 } from '../utils/matchEngine';
 import PlayerInfoModal, { PlayerInfoButton } from './PlayerInfoModal';
 
 const getLastName = (name) => {
@@ -281,16 +281,9 @@ export default function PreMatch() {
   const [awayCounter, setAwayCounter] = useState(false);
   const [homePressing, setHomePressing] = useState(false);
   const [awayPressing, setAwayPressing] = useState(false);
-  // Selected play mode for the match simulation (manual or auto) - default is auto
-  const [playMode, setPlayMode] = useState("auto");
-  const [selectedEngine, setSelectedEngine] = useState(() => {
-    const cur = getEngineMode();
-    return cur === ENGINE_MODE_ZONES_12 ? ENGINE_MODE_ZONES_12 : ENGINE_MODE_D10;
-  });
-  const handleSelectEngine = (mode) => {
-    setSelectedEngine(mode);
-    setEngineMode(mode);
-  };
+  // Always run Autoplay with the 12-Box Skills engine
+  const playMode = "auto";
+  const selectedEngine = ENGINE_MODE_ZONES_12;
   const [showLineupsModal, setShowLineupsModal] = useState(false);
   const [infoPlayer, setInfoPlayer] = useState(null);
   const [cpuHomeData, setCpuHomeData] = useState(null);
@@ -427,12 +420,7 @@ export default function PreMatch() {
     ? playerFormation
     : getCPUFormation(awayTeamRaw, homeTeamRaw, year);
 
-  const isScale10Mode = Boolean(
-    isLeague ||
-    isEurope ||
-    leagueState?.statScale === '1-10' ||
-    getEngineMode() === ENGINE_MODE_D10
-  );
+  const isScale10Mode = true;
 
   const ensureTeam10Stats = (t) => {
     if (!t || isScale10Mode) return t;
@@ -1167,102 +1155,6 @@ export default function PreMatch() {
                 <div style={{ flex: homeTeam.defense, background: '#ff4500' }}></div>
                 <div style={{ flex: awayTeam.defense, background: '#00ff64' }}></div>
               </div>
-            </div>
-          </div>
-
-          {/* Match Engine Selector (Standard d10 vs 12-Box Skills Test Engine) */}
-          <div className="glass-card simulation-mode-box" style={{ width: '100%', padding: '14px', display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '5px' }}>
-            <h4 style={{ fontSize: '11px', fontFamily: 'Orbitron', color: '#00e5ff', margin: '0 0 3px 0', textTransform: 'uppercase', textAlign: 'center', letterSpacing: '1px' }}>
-              MATCH ENGINE
-            </h4>
-            <div className="sim-mode-toggle-group" style={{ display: 'flex', gap: '8px', width: '100%' }}>
-              <button
-                type="button"
-                onClick={() => handleSelectEngine(ENGINE_MODE_D10)}
-                style={{
-                  flex: 1,
-                  padding: '9px 8px',
-                  fontFamily: 'Orbitron',
-                  fontSize: '10px',
-                  fontWeight: 'bold',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  border: selectedEngine === ENGINE_MODE_D10 ? '1.5px solid #00e5ff' : '1.5px solid rgba(255,255,255,0.08)',
-                  background: selectedEngine === ENGINE_MODE_D10 ? 'rgba(0, 229, 255, 0.14)' : 'rgba(0,0,0,0.3)',
-                  color: selectedEngine === ENGINE_MODE_D10 ? '#00e5ff' : '#888',
-                  boxShadow: selectedEngine === ENGINE_MODE_D10 ? '0 0 10px rgba(0, 229, 255, 0.2)' : 'none',
-                  transition: 'all 0.25s ease'
-                }}
-              >
-                ⚡ Standard (d10)
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSelectEngine(ENGINE_MODE_ZONES_12)}
-                style={{
-                  flex: 1,
-                  padding: '9px 8px',
-                  fontFamily: 'Orbitron',
-                  fontSize: '10px',
-                  fontWeight: 'bold',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  border: selectedEngine === ENGINE_MODE_ZONES_12 ? '1.5px solid #00ff64' : '1.5px solid rgba(255,255,255,0.08)',
-                  background: selectedEngine === ENGINE_MODE_ZONES_12 ? 'rgba(0, 255, 100, 0.14)' : 'rgba(0,0,0,0.3)',
-                  color: selectedEngine === ENGINE_MODE_ZONES_12 ? '#00ff64' : '#888',
-                  boxShadow: selectedEngine === ENGINE_MODE_ZONES_12 ? '0 0 10px rgba(0, 255, 100, 0.2)' : 'none',
-                  transition: 'all 0.25s ease'
-                }}
-              >
-                🎯 12-Box Skills
-              </button>
-            </div>
-          </div>
-
-          {/* Match Play Mode Selector */}
-          <div className="glass-card simulation-mode-box" style={{ width: '100%', padding: '15px', display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '5px' }}>
-            <h4 style={{ fontSize: '11px', fontFamily: 'Orbitron', color: '#aaa', margin: '0 0 5px 0', textTransform: 'uppercase', textAlign: 'center', letterSpacing: '1px' }}>MATCH MODE</h4>
-            <div className="sim-mode-toggle-group" style={{ display: 'flex', gap: '10px', width: '100%' }}>
-              <button
-                type="button"
-                onClick={() => setPlayMode("manual")}
-                style={{
-                  flex: 1,
-                  padding: '10px',
-                  fontFamily: 'Orbitron',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  border: playMode === "manual" ? '1.5px solid #00ff64' : '1.5px solid rgba(255,255,255,0.08)',
-                  background: playMode === "manual" ? 'rgba(0, 255, 100, 0.1)' : 'rgba(0,0,0,0.3)',
-                  color: playMode === "manual" ? '#00ff64' : '#888',
-                  boxShadow: playMode === "manual" ? '0 0 10px rgba(0, 255, 100, 0.15)' : 'none',
-                  transition: 'all 0.25s ease'
-                }}
-              >
-                Manual
-              </button>
-              <button
-                type="button"
-                onClick={() => setPlayMode("auto")}
-                style={{
-                  flex: 1,
-                  padding: '10px',
-                  fontFamily: 'Orbitron',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  border: playMode === "auto" ? '1.5px solid #ffd700' : '1.5px solid rgba(255,255,255,0.08)',
-                  background: playMode === "auto" ? 'rgba(255, 215, 0, 0.1)' : 'rgba(0,0,0,0.3)',
-                  color: playMode === "auto" ? '#ffd700' : '#888',
-                  boxShadow: playMode === "auto" ? '0 0 10px rgba(255, 215, 0, 0.15)' : 'none',
-                  transition: 'all 0.25s ease'
-                }}
-              >
-                Autoplay
-              </button>
             </div>
           </div>
 

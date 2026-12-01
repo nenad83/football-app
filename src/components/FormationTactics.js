@@ -93,7 +93,7 @@ export const FORMATIONS = {
     modifiers: { attack: 0, midfield: 0, defense: 0 },
     positions: {
       gk: [{ x: 50, y: 92 }],
-      def: [{ x: 25, y: 78 }, { x: 50, y: 80 }, { x: 75, y: 78 }],
+      def: [{ x: 32, y: 78 }, { x: 50, y: 80 }, { x: 68, y: 78 }],
       mid: [{ x: 10, y: 50 }, { x: 32, y: 48 }, { x: 50, y: 44 }, { x: 68, y: 48 }, { x: 90, y: 50 }],
       att: [{ x: 35, y: 22 }, { x: 65, y: 22 }]
     }
@@ -105,7 +105,7 @@ export const FORMATIONS = {
     modifiers: { attack: 0, midfield: 0, defense: 0 },
     positions: {
       gk: [{ x: 50, y: 92 }],
-      def: [{ x: 25, y: 78 }, { x: 50, y: 80 }, { x: 75, y: 78 }],
+      def: [{ x: 32, y: 78 }, { x: 50, y: 80 }, { x: 68, y: 78 }],
       mid: [{ x: 20, y: 50 }, { x: 42, y: 48 }, { x: 58, y: 48 }, { x: 80, y: 50 }],
       att: [{ x: 20, y: 20 }, { x: 50, y: 16 }, { x: 80, y: 20 }]
     }
@@ -177,7 +177,7 @@ export const FORMATIONS = {
     modifiers: { attack: 0, midfield: 0, defense: 0 },
     positions: {
       gk: [{ x: 50, y: 92 }],
-      def: [{ x: 25, y: 78 }, { x: 50, y: 80 }, { x: 75, y: 78 }],
+      def: [{ x: 32, y: 78 }, { x: 50, y: 80 }, { x: 68, y: 78 }],
       mid: [{ x: 50, y: 62 }, { x: 20, y: 54 }, { x: 80, y: 54 }, { x: 50, y: 38 }],
       att: [{ x: 20, y: 22 }, { x: 50, y: 16 }, { x: 80, y: 22 }]
     }
@@ -189,7 +189,7 @@ export const FORMATIONS = {
     modifiers: { attack: 0, midfield: 0, defense: 0 },
     positions: {
       gk: [{ x: 50, y: 92 }],
-      def: [{ x: 25, y: 78 }, { x: 50, y: 80 }, { x: 75, y: 78 }],
+      def: [{ x: 32, y: 78 }, { x: 50, y: 80 }, { x: 68, y: 78 }],
       mid: [{ x: 12, y: 52 }, { x: 38, y: 54 }, { x: 62, y: 54 }, { x: 88, y: 52 }, { x: 50, y: 38 }],
       att: [{ x: 35, y: 20 }, { x: 65, y: 20 }]
     }
@@ -201,7 +201,7 @@ export const FORMATIONS = {
     modifiers: { attack: 0, midfield: 0, defense: 0 },
     positions: {
       gk: [{ x: 50, y: 92 }],
-      def: [{ x: 25, y: 78 }, { x: 50, y: 80 }, { x: 75, y: 78 }],
+      def: [{ x: 32, y: 78 }, { x: 50, y: 80 }, { x: 68, y: 78 }],
       mid: [{ x: 12, y: 52 }, { x: 38, y: 58 }, { x: 62, y: 58 }, { x: 88, y: 52 }, { x: 35, y: 38 }, { x: 65, y: 38 }],
       att: [{ x: 50, y: 18 }]
     }
@@ -3703,7 +3703,8 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
                     padding: '4px 10px',
                     background: 'rgba(0,0,0,0.3)',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255,255,255,0.04)'
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    gap: '8px'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
                       <span style={{ fontSize: '10px', color: '#888', fontFamily: 'Orbitron', whiteSpace: 'nowrap' }}>FORMATION:</span>
@@ -3718,7 +3719,7 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
                           fontFamily: 'Orbitron',
                           fontSize: '11px',
                           fontWeight: 'bold',
-                          padding: '3px 10px',
+                          padding: '4px 10px',
                           outline: 'none',
                           cursor: 'pointer',
                           display: 'flex',
@@ -3735,46 +3736,111 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
                       </button>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      {/* Team Instructions Popup Button */}
+                    {/* Team Instructions Popup Button */}
+                    <button
+                      type="button"
+                      onClick={() => setShowTeamMentalityModal(true)}
+                      style={{
+                        background: teamTactics.mentality === 'attack'
+                          ? 'rgba(255, 69, 0, 0.16)'
+                          : (teamTactics.mentality === 'defense' ? 'rgba(0, 229, 255, 0.16)' : 'rgba(255, 215, 0, 0.12)'),
+                        border: teamTactics.mentality === 'attack'
+                          ? '1px solid #ff4500'
+                          : (teamTactics.mentality === 'defense' ? '1px solid #00e5ff' : '1px solid rgba(255, 215, 0, 0.5)'),
+                        borderRadius: '6px',
+                        color: teamTactics.mentality === 'attack'
+                          ? '#ff7a45'
+                          : (teamTactics.mentality === 'defense' ? '#00e5ff' : '#ffd700'),
+                        fontSize: '9.5px',
+                        fontWeight: 'bold',
+                        fontFamily: 'Orbitron',
+                        padding: '5px 10px',
+                        cursor: 'pointer',
+                        transition: 'all 0.2s ease',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0
+                      }}
+                      title="Configure Team Instructions: Mentality, Attacking Focus, Passing, Tackling, Pressing & Counter Attack"
+                    >
+                      ⚙️ TEAM INSTRUCTIONS ({teamTactics.mentality === 'attack' ? '⚔️ ATT' : (teamTactics.mentality === 'defense' ? '🛡️ DEF' : '⚖️ NORM')})
+                    </button>
+                  </div>
+
+                  {/* Pitch View Mode & Quick Lineup Actions Row */}
+                  <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '5px 8px',
+                    background: 'rgba(255,255,255,0.02)',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(255,255,255,0.06)'
+                  }}>
+                    <div style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '3px',
+                      background: 'rgba(0,0,0,0.45)',
+                      padding: '2px',
+                      borderRadius: '6px',
+                      border: '1px solid rgba(255,255,255,0.1)'
+                    }}>
                       <button
                         type="button"
-                        onClick={() => setShowTeamMentalityModal(true)}
+                        onClick={() => setPitchViewMode('formation')}
                         style={{
-                          background: teamTactics.mentality === 'attack'
-                            ? 'rgba(255, 69, 0, 0.16)'
-                            : (teamTactics.mentality === 'defense' ? 'rgba(0, 229, 255, 0.16)' : 'rgba(255, 215, 0, 0.12)'),
-                          border: teamTactics.mentality === 'attack'
-                            ? '1px solid #ff4500'
-                            : (teamTactics.mentality === 'defense' ? '1px solid #00e5ff' : '1px solid rgba(255, 215, 0, 0.5)'),
+                          padding: '4px 9px',
                           borderRadius: '4px',
-                          color: teamTactics.mentality === 'attack'
-                            ? '#ff7a45'
-                            : (teamTactics.mentality === 'defense' ? '#00e5ff' : '#ffd700'),
-                          fontSize: '9px',
+                          border: 'none',
+                          background: pitchViewMode === 'formation' ? 'rgba(0, 255, 100, 0.2)' : 'transparent',
+                          color: pitchViewMode === 'formation' ? '#00ff64' : '#888',
+                          fontSize: '8.5px',
                           fontWeight: 'bold',
                           fontFamily: 'Orbitron',
-                          padding: '4px 8px',
                           cursor: 'pointer',
-                          transition: 'all 0.2s ease',
                           whiteSpace: 'nowrap'
                         }}
-                        title="Configure Team Instructions: Mentality, Attacking Focus, Passing, Tackling, Pressing & Counter Attack"
+                        title="Show base formation & drag/drop lineup slots"
                       >
-                        ⚙️ TEAM INSTRUCTIONS ({teamTactics.mentality === 'attack' ? '⚔️ ATT' : (teamTactics.mentality === 'defense' ? '🛡️ DEF' : '⚖️ NORM')})
+                        📋 FORMATION
                       </button>
                       <button
+                        type="button"
+                        onClick={() => setPitchViewMode('match_roles')}
+                        style={{
+                          padding: '4px 9px',
+                          borderRadius: '4px',
+                          border: 'none',
+                          background: pitchViewMode === 'match_roles' ? 'rgba(0, 229, 255, 0.22)' : 'transparent',
+                          color: pitchViewMode === 'match_roles' ? '#00e5ff' : '#888',
+                          fontSize: '8.5px',
+                          fontWeight: 'bold',
+                          fontFamily: 'Orbitron',
+                          cursor: 'pointer',
+                          whiteSpace: 'nowrap'
+                        }}
+                        title="Preview where each player actually moves & plays on the 12-box pitch with their assigned role"
+                      >
+                        🎯 12-BOX ROLES
+                      </button>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                      <button
+                        type="button"
                         onClick={handleAutoFill}
                         style={{
                           background: 'rgba(0, 255, 100, 0.1)',
                           border: '1px solid rgba(0, 255, 100, 0.4)',
-                          borderRadius: '4px',
+                          borderRadius: '5px',
                           color: '#00ff64',
-                          fontSize: '9px',
+                          fontSize: '8.5px',
                           fontWeight: 'bold',
                           fontFamily: 'Orbitron',
-                          padding: '4px 8px',
+                          padding: '4px 9px',
                           cursor: 'pointer',
+                          whiteSpace: 'nowrap',
                           transition: 'all 0.2s ease'
                         }}
                         title="Automatically fill empty slots with highest rated players"
@@ -3782,17 +3848,19 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
                         ⚡ AUTO-FILL
                       </button>
                       <button
+                        type="button"
                         onClick={handleClearAll}
                         style={{
-                          background: 'rgba(255, 69, 0, 0.05)',
-                          border: '1px solid rgba(255, 69, 0, 0.3)',
-                          borderRadius: '4px',
+                          background: 'rgba(255, 69, 0, 0.08)',
+                          border: '1px solid rgba(255, 69, 0, 0.35)',
+                          borderRadius: '5px',
                           color: '#ff4500',
-                          fontSize: '9px',
+                          fontSize: '8.5px',
                           fontWeight: 'bold',
                           fontFamily: 'Orbitron',
-                          padding: '4px 8px',
+                          padding: '4px 9px',
                           cursor: 'pointer',
+                          whiteSpace: 'nowrap',
                           transition: 'all 0.2s ease'
                         }}
                       >
@@ -3800,77 +3868,6 @@ export const FormationTacticsModal = ({ isOpen, onClose, mode, inline = false })
                       </button>
                     </div>
                   </div>
-
-                  {/* Live Tactical Department Ratings Bar */}
-                  {(() => {
-                    const liveStats = calculateTeamTacticalStats(lineup, selectedFormation, playerRoles, 'balanced');
-                    const dDiv = liveStats.divisors?.def || 4;
-                    const mDiv = liveStats.divisors?.mid || 4;
-                    const aDiv = liveStats.divisors?.att || 2;
-                    return (
-                      <div style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '4px 10px',
-                        background: 'rgba(0, 255, 100, 0.04)',
-                        borderRadius: '8px',
-                        border: '1px solid rgba(0, 255, 100, 0.15)',
-                        fontSize: '9.5px',
-                        fontFamily: 'Orbitron'
-                      }}>
-                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                          <span style={{ color: '#00e5ff', fontWeight: 'bold' }} title={`Defense Sum: ${liveStats.defSum.toFixed(1)} ÷ ${dDiv} = ${(liveStats.defSum / dDiv).toFixed(2)}`}>
-                            🛡️ DEF: {liveStats.defense} <span style={{ fontSize: '7.5px', opacity: 0.7 }}>({Number(liveStats.defSum.toFixed(1))}÷{dDiv})</span>
-                          </span>
-                          <span style={{ color: '#00ff64', fontWeight: 'bold' }} title={`Midfield Sum: ${liveStats.midSum.toFixed(1)} ÷ ${mDiv} = ${(liveStats.midSum / mDiv).toFixed(2)}`}>
-                            ⚙️ MID: {liveStats.midfield} <span style={{ fontSize: '7.5px', opacity: 0.7 }}>({Number(liveStats.midSum.toFixed(1))}÷{mDiv})</span>
-                          </span>
-                          <span style={{ color: '#ff4500', fontWeight: 'bold' }} title={`Attack Sum: ${liveStats.attSum.toFixed(1)} ÷ ${aDiv} = ${(liveStats.attSum / aDiv).toFixed(2)}`}>
-                            ⚔️ ATT: {liveStats.attack} <span style={{ fontSize: '7.5px', opacity: 0.7 }}>({Number(liveStats.attSum.toFixed(1))}÷{aDiv})</span>
-                          </span>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(0,0,0,0.45)', padding: '2px', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                          <button
-                            type="button"
-                            onClick={() => setPitchViewMode('formation')}
-                            style={{
-                              padding: '2px 7px',
-                              borderRadius: '4px',
-                              border: 'none',
-                              background: pitchViewMode === 'formation' ? 'rgba(0, 255, 100, 0.2)' : 'transparent',
-                              color: pitchViewMode === 'formation' ? '#00ff64' : '#888',
-                              fontSize: '8px',
-                              fontWeight: 'bold',
-                              fontFamily: 'Orbitron',
-                              cursor: 'pointer'
-                            }}
-                            title="Show base formation & drag/drop lineup slots"
-                          >
-                            📋 FORMATION
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setPitchViewMode('match_roles')}
-                            style={{
-                              padding: '2px 7px',
-                              borderRadius: '4px',
-                              border: 'none',
-                              background: pitchViewMode === 'match_roles' ? 'rgba(0, 229, 255, 0.22)' : 'transparent',
-                              color: pitchViewMode === 'match_roles' ? '#00e5ff' : '#888',
-                              fontSize: '8px',
-                              fontWeight: 'bold',
-                              fontFamily: 'Orbitron',
-                              cursor: 'pointer'
-                            }}
-                            title="Preview where each player actually moves & plays on the 12-box pitch with their assigned role"
-                          >
-                            🎯 MATCH ROLES (12-BOX)
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })()}
 
                   {/* CSS Interactive Field with Enlarged, High-Legibility Boxes */}
                   <div style={{

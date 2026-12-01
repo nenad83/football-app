@@ -56,7 +56,6 @@ import {
 } from "../utils/europeanQualifierHelper";
 import { appendAndPruneNews } from "../utils/newsGenerator";
 import {
-  getEngineMode,
   setEngineMode,
   rollMidfield,
   rollAttackDef,
@@ -616,10 +615,10 @@ export default function Match() {
   }, []);
   const [isGameOver, setIsGameOver] = useState(false);
 
-  const [playMode] = useState(startingTactics.playMode || "manual");
+  const [playMode] = useState("auto");
   const [isPlaying, setIsPlaying] = useState(false);
   const [simSpeed, setSimSpeed] = useState(2200);
-  const [engineMode, setEngineModeState] = useState(() => startingTactics.engineMode || getEngineMode());
+  const [engineMode, setEngineModeState] = useState(ENGINE_MODE_ZONES_12);
   const [lastZone12Result, setLastZone12Result] = useState(null);
 
   const toggleEngineMode = useCallback(() => {
@@ -1066,14 +1065,16 @@ export default function Match() {
         return;
       }
 
+      const activeRuleCupId = isEurope ? 'europe' : (isTournament ? (tournamentState?.cupId || 'tournament') : (isLeague ? 'league' : cup));
+      const activeRuleCountry = leagueState?.country || '';
       const currentSubs = isPlayerHome ? homeSubs : awaySubs;
-      const maxSubs = getSubstitutionLimit(null, season);
+      const maxSubs = getSubstitutionLimit(activeRuleCupId, season, activeRuleCountry);
       if (currentSubs >= maxSubs) {
         alert(`You have already used all ${maxSubs} substitutions!`);
         return;
       }
 
-      const maxStoppages = getStoppageLimit(null, season);
+      const maxStoppages = getStoppageLimit(activeRuleCupId, season, activeRuleCountry);
       const currentStoppages = isPlayerHome ? homeStoppagesUsed : awayStoppagesUsed;
       if (halfPhase !== 'HALFTIME' && time !== 0 && currentStoppages >= maxStoppages) {
         alert(`You cannot make any more substitutions during active play as you have used all ${maxStoppages} stoppage windows!`);
@@ -2169,7 +2170,8 @@ export default function Match() {
 
   const handleSubstitution = (isHome) => {
     const { season } = getPlayerTeamNameAndSeason();
-    const maxSubs = getSubstitutionLimit(null, season);
+    const activeRuleCupId = isEurope ? 'europe' : (isTournament ? (tournamentState?.cupId || 'tournament') : (isLeague ? 'league' : cup));
+    const maxSubs = getSubstitutionLimit(activeRuleCupId, season, leagueState?.country || '');
     if (isHome) {
       if (homeSubs >= maxSubs) return;
       setHomeSubs(prev => prev + 1);
@@ -2513,8 +2515,10 @@ export default function Match() {
 
     // AI CPU substitutions
     if (nextClock.halfPhase === 'SECOND_HALF' || nextTime > 45) {
-      const maxSubs = getSubstitutionLimit(null, season);
-      const maxStoppages = getStoppageLimit(null, season);
+      const activeRuleCupId = isEurope ? 'europe' : (isTournament ? (tournamentState?.cupId || 'tournament') : (isLeague ? 'league' : cup));
+      const activeRuleCountry = leagueState?.country || '';
+      const maxSubs = getSubstitutionLimit(activeRuleCupId, season, activeRuleCountry);
+      const maxStoppages = getStoppageLimit(activeRuleCupId, season, activeRuleCountry);
 
       // Home CPU sub
       if (isHomeDisabled && homeSubs < maxSubs && nextTime >= 60 && Math.random() < 0.20) {
@@ -5615,8 +5619,10 @@ export default function Match() {
   }
 
   const { season } = getPlayerTeamNameAndSeason();
-  const maxSubs = getSubstitutionLimit(null, season);
-  const maxStoppages = getStoppageLimit(null, season);
+  const activeRuleCupId = isEurope ? 'europe' : (isTournament ? (tournamentState?.cupId || 'tournament') : (isLeague ? 'league' : cup));
+  const activeRuleCountry = leagueState?.country || '';
+  const maxSubs = getSubstitutionLimit(activeRuleCupId, season, activeRuleCountry);
+  const maxStoppages = getStoppageLimit(activeRuleCupId, season, activeRuleCountry);
 
   const isHomeSubDisabled = isHomeDisabled || homeSubs >= maxSubs || (time !== 45 && time !== 0 && homeStoppagesUsed >= maxStoppages) || time === 0 || isGameOver || isPenaltyShootout;
   const isAwaySubDisabled = isAwayDisabled || awaySubs >= maxSubs || (time !== 45 && time !== 0 && awayStoppagesUsed >= maxStoppages) || time === 0 || isGameOver || isPenaltyShootout;
