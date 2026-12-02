@@ -77,15 +77,18 @@ export default function PlayerInfoModal({ player, onClose, teamName = '', season
   const posColor = getPosColor(player.position);
 
   const skillRows = [
-    { key: 'passing',   label: 'Passing',    val: baseSkills.passing,   group: 'tech' },
-    { key: 'dribbling', label: 'Dribbling',  val: baseSkills.dribbling, group: 'tech' },
-    { key: 'crossing',  label: 'Crossing',   val: baseSkills.crossing,  group: 'tech' },
-    { key: 'finishing', label: 'Finishing',  val: baseSkills.finishing, group: 'att' },
-    { key: 'longShots', label: 'Long Shots', val: baseSkills.longShots, group: 'att' },
-    { key: 'heading',   label: 'Heading',    val: baseSkills.heading,   group: 'att' },
-    { key: 'marking',   label: 'Marking',    val: baseSkills.marking,   group: 'def' },
-    { key: 'tackling',  label: 'Tackling',   val: baseSkills.tackling,  group: 'def' },
-    { key: 'handling',  label: 'Handling (GK)', val: baseSkills.handling, group: 'gk' }
+    { key: 'passing',      label: 'Passing',      val: baseSkills.passing,      group: 'tech' },
+    { key: 'creativity',   label: 'Creativity',   val: baseSkills.creativity,   group: 'tech' },
+    { key: 'dribbling',    label: 'Dribbling',    val: baseSkills.dribbling,    group: 'tech' },
+    { key: 'crossing',     label: 'Crossing',     val: baseSkills.crossing,     group: 'tech' },
+    { key: 'finishing',    label: 'Finishing',    val: baseSkills.finishing,    group: 'att' },
+    { key: 'longShots',    label: 'Long Shots',   val: baseSkills.longShots,    group: 'att' },
+    { key: 'heading',      label: 'Heading',      val: baseSkills.heading,      group: 'att' },
+    { key: 'acceleration', label: 'Acceleration', val: baseSkills.acceleration, group: 'att' },
+    { key: 'decisions',    label: 'Decisions',    val: baseSkills.decisions,    group: 'def' },
+    { key: 'marking',      label: 'Marking',      val: baseSkills.marking,      group: 'def' },
+    { key: 'tackling',     label: 'Tackling',     val: baseSkills.tackling,     group: 'def' },
+    { key: 'handling',     label: 'Handling (GK)', val: baseSkills.handling,    group: 'gk' }
   ];
 
   const isInjured = Number(player.injuryMatchesLeft) > 0;

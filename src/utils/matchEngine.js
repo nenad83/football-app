@@ -259,17 +259,17 @@ export function resolveFoulCheck({
     return { foul: false, outcome: 'none', refRoll: null, confirmRoll: null };
   }
 
-  // d14 referee check softens yellow/red frequency compared to d10 while keeping foul warnings active
+  // d14 referee check calibrated to realistic football yellow (~2.5-3.5/match) and rare direct red rates
   const refRoll = rollDie(14);
   const isStrict = refereeStrictness === 'strict';
-  let yellowMax = 2;
+  let yellowMax = 4;
   if (isPressing && isStrict) {
-    yellowMax = 4;
+    yellowMax = 6;
   } else if (isPressing || isStrict) {
-    yellowMax = 3;
+    yellowMax = 5;
   }
   if (tackleMode === 'hard') yellowMax += 2;
-  else if (tackleMode === 'easy') yellowMax = Math.max(1, yellowMax - 1);
+  else if (tackleMode === 'easy') yellowMax = Math.max(2, yellowMax - 2);
 
   const allowDirectRed = teamRedCards === 0 && matchRedCards < 1;
   if (refRoll === 1) {

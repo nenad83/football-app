@@ -1,6 +1,27 @@
 import { getFormationSlots, getIdealSlotPosition } from '../components/FormationTactics';
 import { getDefaultInstructionForSlot } from './tacticalRoleEngine';
 import { resolveFoulCheck } from './matchEngine';
+import {
+  runZone12PossessionCoreD12,
+  resolveZone12PenaltyKickD12,
+  resolveZone12CornerKickD12,
+  resolveZone12FreeKickD12,
+  resolveOpposed2SkillD12
+} from './zone12D12RollEngine';
+
+export const ROLL_SYSTEM_D10_DIFF = 'd10_diff';
+export const ROLL_SYSTEM_D12_2SKILL = 'd12_2skill';
+// Switch ACTIVE_ROLL_SYSTEM between ROLL_SYSTEM_D12_2SKILL and ROLL_SYSTEM_D10_DIFF at any time!
+export const ACTIVE_ROLL_SYSTEM = ROLL_SYSTEM_D12_2SKILL;
+export { resolveOpposed2SkillD12 };
+
+export function resolveZone12CornerKick(params = {}) {
+  return resolveZone12CornerKickD12(params, getPlayerSkills);
+}
+
+export function resolveZone12FreeKick(params = {}) {
+  return resolveZone12FreeKickD12(params, getPlayerSkills);
+}
 
 function getTacklingMod(teamTacticsObj = null) {
   const mode = String(teamTacticsObj?.tackling || 'normal').toLowerCase();
@@ -106,15 +127,16 @@ function fmtBonus(b) {
 }
 
 /**
- * Returns the 9 core 1-10 skills for any player.
- * Uses extracted DB `player.skills` when present (e.g. 2001/02 season),
+ * Returns the 12 core 1-10 skills for any player.
+ * Uses extracted DB `player.skills` when present,
  * or derives position-accurate fallback skills from `player.rating` + `player.position`.
  */
 export function getPlayerSkills(player) {
   if (!player) {
     return {
       passing: 5, marking: 5, tackling: 5, dribbling: 5,
-      crossing: 5, heading: 5, finishing: 5, longShots: 5, handling: 5
+      crossing: 5, heading: 5, finishing: 5, longShots: 5,
+      acceleration: 5, decisions: 5, creativity: 5, handling: 5
     };
   }
   const r = clamp10(player.rating || 6);
@@ -125,6 +147,12 @@ export function getPlayerSkills(player) {
   const isFW = ['ST', 'CF', 'SC', 'LW', 'RW', 'FL', 'FR'].includes(pos);
   const isAMC = ['AMC', 'AML', 'AMR'].includes(pos);
   const isDMC = pos === 'DMC' || pos === 'DM';
+  const fallbackAcc = (isFW || isWide) ? r : (isGK ? r - 3 : r - 1);
+  const fallbackDec = isGK ? r - 1 : r;
+  const fallbackCre = (isAMC || pos === 'MC' || isWide) ? r : (isFW ? r - 1 : r - 3);
+  const attrAcc = player.attributes?.acceleration > 0 ? Math.round(player.attributes.acceleration / 2) : null;
+  const attrDec = player.attributes?.decisions > 0 ? Math.round(player.attributes.decisions / 2) : null;
+  const attrCre = player.attributes?.vision > 0 ? Math.round(player.attributes.vision / 2) : null;
 
   // Apply condition fatigue modifier softly if player is exhausted (< 65%)
   const cond = typeof player.condition === 'number' ? player.condition : 100;
@@ -142,6 +170,9 @@ export function getPlayerSkills(player) {
       heading: adj(s.heading ?? r),
       finishing: adj(s.finishing ?? r),
       longShots: adj(s.longShots ?? r),
+      acceleration: adj(s.acceleration ?? attrAcc ?? fallbackAcc),
+      decisions: adj(s.decisions ?? attrDec ?? fallbackDec),
+      creativity: adj(s.creativity ?? attrCre ?? fallbackCre),
       handling: adj(s.handling ?? (isGK ? r : 1))
     };
   }
@@ -155,7 +186,88 @@ export function getPlayerSkills(player) {
     heading: adj(pos === 'DC' || pos === 'ST' || pos === 'CF' ? r : r - 2),
     finishing: adj(isFW ? r : (isAMC ? r - 1 : (isDF ? r - 4 : r - 2))),
     longShots: adj(isAMC || pos === 'MC' || isFW ? r - 1 : r - 3),
+    acceleration: adj(attrAcc ?? fallbackAcc),
+    decisions: adj(attrDec ?? fallbackDec),
+    creativity: adj(attrCre ?? fallbackCre),
     handling: adj(isGK ? r : 1)
+  };
+}
+
+/**
+ * Flank 1v1 Dribble / Cut-Inside skill average (keeps 1-10 scale intact):
+ * Attacker: round((Dribbling + Acceleration) / 2) vs Defender: round((Tackling + Acceleration) / 2)
+ */
+function getFlankDribbleDuelSkills(winger, defender) {
+  const attDrib = winger?.skills?.dribbling ?? 5;
+  const attAcc = winger?.skills?.acceleration ?? 5;
+  const defTack = defender?.skills?.tackling ?? 5;
+  const defAcc = defender?.skills?.acceleration ?? 5;
+  return {
+    attSkill: Math.round((attDrib + attAcc) / 2),
+    defSkill: Math.round((defTack + defAcc) / 2),
+    attSkillName: 'Drib+Acc',
+    defSkillName: 'Tack+Acc'
+  };
+}
+
+/**
+ * Resolves a striker's box finishing skill & instruction modifier by service mode:
+ * mode: 'high_cross' | 'low_cross' | 'through_ball' | 'standard'
+ */
+function getStrikerFinishProfile(finisher, mode = 'standard') {
+  const s = finisher?.skills || {};
+  const fin = s.finishing ?? 5;
+  const head = s.heading ?? 5;
+  const acc = s.acceleration ?? 5;
+  const drib = s.dribbling ?? 5;
+  const instr = finisher?.instruction || 'balanced_finisher';
+
+  if (mode === 'high_cross') {
+    const bonus = instr === 'target_man'
+      ? 1
+      : (['poacher', 'advanced_forward', 'false_nine'].includes(instr) ? -1 : 0);
+    return { skill: head, skillName: 'Heading', instrBonus: bonus };
+  }
+
+  if (instr === 'poacher') {
+    if (mode === 'through_ball' || mode === 'low_cross') {
+      return { skill: Math.round((fin + acc) / 2), skillName: 'Fin+Acc', instrBonus: 1 };
+    }
+    return { skill: fin, skillName: 'Finishing', instrBonus: 1 };
+  }
+
+  if (instr === 'advanced_forward') {
+    if (mode === 'through_ball' || mode === 'standard') {
+      return { skill: Math.round((drib + acc) / 2), skillName: 'Drib+Acc', instrBonus: 1 };
+    }
+    return { skill: fin, skillName: 'Finishing', instrBonus: 0 };
+  }
+
+  if (instr === 'target_man') {
+    return { skill: fin, skillName: 'Finishing', instrBonus: mode === 'low_cross' ? -1 : 0 };
+  }
+
+  // balanced_finisher, false_nine, pressing_forward, or non-striker finishers
+  return { skill: fin, skillName: 'Finishing', instrBonus: 0 };
+}
+
+/**
+ * Step 1 pressing skill: Pressing Forwards press with round((Tackling + Acceleration)/2) + 1 Press Bonus.
+ */
+function getStep1PressProfile(marker) {
+  if (marker?.instruction === 'pressing_forward') {
+    const tack = marker.skills?.tackling ?? 5;
+    const acc = marker.skills?.acceleration ?? 5;
+    return {
+      skill: Math.round((tack + acc) / 2),
+      skillName: 'Tack+Acc',
+      pressBonus: 1
+    };
+  }
+  return {
+    skill: marker?.skills?.marking ?? 5,
+    skillName: 'Marking',
+    pressBonus: 0
   };
 }
 
@@ -310,13 +422,16 @@ export function buildTeamZoneRoster(
   // Tactical role groupings:
   // 1) In Possession: An MC with Attacking duty ('attack') acts as an AMC in c2 (b2 for Away),
   //    unless instructed as a 'shadow_striker' which surges forward into d2/a2 as a box attacker.
+  //    A Striker instructed as a 'false_nine' also drops into c2/b2 as a playmaking #10!
   const attackingMCs = mcs.filter(p => p.duty === 'attack');
-  const effectiveAmcs = [...amcs, ...attackingMCs];
+  const falseNines = strikers.filter(p => p.instruction === 'false_nine');
+  const pressingForwards = strikers.filter(p => p.instruction === 'pressing_forward');
+  const effectiveAmcs = [...amcs, ...attackingMCs, ...falseNines];
   const shadowStrikers = effectiveAmcs.filter(p => p.instruction === 'shadow_striker' && p.duty !== 'defend');
   const holdingAmcs = effectiveAmcs.filter(p => !(p.instruction === 'shadow_striker' && p.duty !== 'defend'));
 
   // 2) Out of Possession:
-  //    - Step 1 (pressing opponent's b2/c2 build-up): AMC (or ATT-duty MC) marks first; if none, MC.
+  //    - Step 1 (pressing opponent's b2/c2 build-up): Pressing Forwards + AMC (or ATT-duty MC) press first; if none, MC.
   //    - Step 2 (defending your own half's b2/c2 against opponent AMC): DMC (or DEF-duty MC) marks first; if none, DC.
   const defendDutyDmcs = dmcs.filter(p => p.duty === 'defend');
   const defendDutyMcs = mcs.filter(p => p.duty === 'defend');
@@ -324,9 +439,12 @@ export function buildTeamZoneRoster(
   const dedicatedMarkers = [...defendDutyDmcs, ...defendDutyMcs];
   const defensiveMids = dedicatedMarkers.length > 0 ? dedicatedMarkers : dmcs;
 
-  const step1PressMids = effectiveAmcs.length > 0
+  const baseStep1Press = effectiveAmcs.length > 0
     ? effectiveAmcs
     : (mcs.length > 0 ? mcs : (dmcs.length > 0 ? dmcs : nonGkPool));
+  const step1PressMids = pressingForwards.length > 0
+    ? [...pressingForwards, ...baseStep1Press.filter(p => !pressingForwards.includes(p))]
+    : baseStep1Press;
 
   // 3) Midfield build-up passers in b2 (c2 for Away): prefer non-attacking MCs and DMCs first, plus ball-playing DCs on support_mid
   const supportMidDcs = dcs.filter(p => p.duty === 'support' || p.instruction === 'direct_pass');
@@ -372,7 +490,7 @@ export function buildTeamZoneRoster(
         box = p.duty === 'attack' ? 'd3' : (p.duty === 'defend' ? 'a3' : 'c3');
       }
       else if (['AMC', 'AM'].includes(ep)) box = 'c2';
-      else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = 'd2';
+      else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = p.instruction === 'false_nine' ? 'c2' : 'd2';
     } else {
       if (ep === 'GK' || p === gk) box = 'd2';
       else if (isCutInsideWinger || isShadowStrikerAmc) box = 'a2';
@@ -393,7 +511,7 @@ export function buildTeamZoneRoster(
         box = p.duty === 'attack' ? 'a3' : (p.duty === 'defend' ? 'd3' : 'b3');
       }
       else if (['AMC', 'AM'].includes(ep)) box = 'b2';
-      else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = 'a2';
+      else if (['ST', 'CF', 'SC', 'FW'].includes(ep)) box = p.instruction === 'false_nine' ? 'b2' : 'a2';
     }
     zonePlayers[box].push(p);
   });
@@ -1105,8 +1223,9 @@ function runZone12PossessionCore({
     const mentalityPassBonus = initAttTactic === 'attack' ? 1 : (initAttTactic === 'defense' ? -2 : 0);
     const gkPassProtectionBonus = (midPasser.effectivePos === 'GK' || midPasser.name === initGk?.name) ? 5 : 0;
 
+    const pressProfile = getStep1PressProfile(midMarker);
     const attStep1Bonus = attNumBonus + doublePivotPassBonus + mentalityPassBonus + ballPlayDcBonus + gkPassProtectionBonus;
-    const defStep1Bonus = defNumBonus + getTacklingMod(initDefTeamTactics);
+    const defStep1Bonus = defNumBonus + getTacklingMod(initDefTeamTactics) + pressProfile.pressBonus;
     const baseCounterThreshold = initAttTactic === 'defense' ? -4 : -2;
     const counterThreshold = initDefTeamTactics?.counterAttack === true
       ? (initAttTactic === 'defense' ? -2 : -1)
@@ -1120,7 +1239,7 @@ function runZone12PossessionCore({
     else if (testOverrides?.forceStep1Outcome === 'counter_2') forcedStep1Diff = counterThreshold;
 
     const passSkill = midPasser.skills.passing;
-    const markSkill = midMarker.skills.marking;
+    const markSkill = pressProfile.skill;
     const step1Duel = resolveDuelWithOverride(passSkill + attStep1Bonus, markSkill + defStep1Bonus, forcedStep1Diff);
     const passDie = step1Duel.attDie;
     const markDie = step1Duel.defDie;
@@ -1165,7 +1284,7 @@ function runZone12PossessionCore({
       defenderPlayer: midMarker,
       defenderSlotId: midMarker.slotId || null,
       defenderPos: midMarker.effectivePos,
-      defenderSkillName: 'Marking',
+      defenderSkillName: pressProfile.skillName,
       defenderSkill: markSkill,
       defenderBonus: defStep1Bonus,
       defenderDie: markDie,
@@ -1895,11 +2014,10 @@ function runZone12PossessionCore({
       isHomeAtt,
       minAttCount: 1
     });
-    const finSkill = isHighCrossLong ? finisher.skills.heading : finisher.skills.finishing;
-    const finSkillName = isHighCrossLong ? 'Heading' : 'Finishing';
-    const finInstrBonus = isHighCrossLong
-      ? (finisher.instruction === 'target_man' ? 1 : (finisher.instruction === 'poacher' ? -1 : 0))
-      : (finisher.instruction === 'poacher' ? 1 : 0);
+    const finProfile = getStrikerFinishProfile(finisher, isHighCrossLong ? 'high_cross' : 'standard');
+    const finSkill = finProfile.skill;
+    const finSkillName = finProfile.skillName;
+    const finInstrBonus = finProfile.instrBonus;
     const totalFinBonus = attMentalityMod + finInstrBonus + boxNum.attBonus;
     const totalDefBonus = defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus;
     const forcedLongFinDiff = testOverrides?.forceStep3Outcome === 'goal'
@@ -2386,9 +2504,10 @@ function runZone12PossessionCore({
     zonePath.push(boxZone);
     const striker = pickRandom(attRoster.strikers);
     const boxDef = getBoxDefenseTarget('standard');
-    const finSkill = striker.skills.finishing;
-    const poacherBonus = striker.instruction === 'poacher' ? 1 : 0;
-    const totalFinBonus = attMentalityMod + strikerThroughBallBonus + poacherBonus + boxNum.attBonus;
+    const finProfile = getStrikerFinishProfile(striker, isAmcThroughBall ? 'through_ball' : 'standard');
+    const finSkill = finProfile.skill;
+    const finSkillName = finProfile.skillName;
+    const totalFinBonus = attMentalityMod + strikerThroughBallBonus + finProfile.instrBonus + boxNum.attBonus;
     const totalDefBonus = defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus;
     const forcedFinDiff = testOverrides?.forceStep3Outcome === 'goal'
       ? 3
@@ -2432,7 +2551,7 @@ function runZone12PossessionCore({
       attackerPlayer: striker,
       attackerSlotId: striker.slotId || null,
       attackerPos: striker.effectivePos,
-      attackerSkillName: 'Finishing',
+      attackerSkillName: finSkillName,
       attackerSkill: finSkill,
       attackerBonus: totalFinBonus,
       attackerDie: finDie,
@@ -2677,9 +2796,10 @@ function runZone12PossessionCore({
     zonePath.push(boxZone);
     const striker = pickRandom(attRoster.strikers);
     const boxDef = getBoxDefenseTarget('low_cross');
-    const finSkill = striker.skills.finishing;
-    const poacherBonus = striker.instruction === 'poacher' ? 1 : 0;
-    const totalFinBonus = attMentalityMod + 2 + poacherBonus + boxNum.attBonus;
+    const finProfile = getStrikerFinishProfile(striker, 'through_ball');
+    const finSkill = finProfile.skill;
+    const finSkillName = finProfile.skillName;
+    const totalFinBonus = attMentalityMod + 2 + finProfile.instrBonus + boxNum.attBonus;
     const totalDefBonus = defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus;
     const forcedTbFin = testOverrides?.forceStep3Outcome === 'goal'
       ? 3
@@ -2717,7 +2837,7 @@ function runZone12PossessionCore({
       attackerPlayer: striker,
       attackerSlotId: striker.slotId || null,
       attackerPos: striker.effectivePos,
-      attackerSkillName: 'Finishing',
+      attackerSkillName: finSkillName,
       attackerSkill: finSkill,
       attackerBonus: totalFinBonus,
       attackerDie: finDie,
@@ -2769,8 +2889,9 @@ function runZone12PossessionCore({
   // 2. Winger / Attacking WB Instruction: DRIBBLE ('dribble') or CUT INSIDE ('cut_inside') -> shoots!
   if (wingAction === 'dribble' || wingAction === 'cut_inside') {
     const isCutInsideAction = wingAction === 'cut_inside';
-    const dribSkill = winger.skills.dribbling;
-    const tackSkill = oppFullback.skills.tackling;
+    const flankDuelSkills = getFlankDribbleDuelSkills(winger, oppFullback);
+    const dribSkill = flankDuelSkills.attSkill;
+    const tackSkill = flankDuelSkills.defSkill;
     const dribAttBonus = flankNum.attBonus + attMentalityMod + step2SkillBonus;
     const dribDefBonus = flankNum.defBonus + defMentalityMod + oppFbTackleMod + defTacklingMod;
     const forcedWingDrib = testOverrides?.forceStep2Outcome === 'success'
@@ -2821,7 +2942,7 @@ function runZone12PossessionCore({
       attackerPlayer: winger,
       attackerSlotId: winger.slotId || null,
       attackerPos: winger.effectivePos,
-      attackerSkillName: 'Dribbling',
+      attackerSkillName: flankDuelSkills.attSkillName,
       attackerSkill: dribSkill,
       attackerBonus: dribAttBonus,
       attackerDie: dribDie,
@@ -2830,7 +2951,7 @@ function runZone12PossessionCore({
       defenderPlayer: oppFullback,
       defenderSlotId: oppFullback.slotId || null,
       defenderPos: oppFullback.effectivePos,
-      defenderSkillName: 'Tackling',
+      defenderSkillName: flankDuelSkills.defSkillName,
       defenderSkill: tackSkill,
       defenderBonus: dribDefBonus,
       defenderDie: tackDie,
@@ -3099,11 +3220,10 @@ function runZone12PossessionCore({
   const striker = pickRandom(attRoster.strikers);
   const boxDef = getBoxDefenseTarget(isLowCross ? 'low_cross' : 'high_cross');
 
-  const strikerSkill = isLowCross ? striker.skills.finishing : striker.skills.heading;
-  const strikerSkillName = isLowCross ? 'Finishing' : 'Heading';
-  const strikerInstrMod = isLowCross
-    ? (striker.instruction === 'poacher' ? 1 : (striker.instruction === 'target_man' ? -1 : 0))
-    : (striker.instruction === 'target_man' ? 1 : (striker.instruction === 'poacher' ? -1 : 0));
+  const strikerProfile = getStrikerFinishProfile(striker, isLowCross ? 'low_cross' : 'high_cross');
+  const strikerSkill = strikerProfile.skill;
+  const strikerSkillName = strikerProfile.skillName;
+  const strikerInstrMod = strikerProfile.instrBonus;
 
   const totalAttBonus = attMentalityMod + strikerInstrMod + boxNum.attBonus;
   const totalDefBonus = defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus;
@@ -3212,7 +3332,20 @@ function runZone12PossessionCore({
  * must pass out of their won zone (e.g. B3 -> B2 MC or up flank) instead of warping to MC.
  */
 export function simulateZone12Possession(params) {
-  let res = runZone12PossessionCore(params);
+  const rollSystem = params?.rollSystem || ACTIVE_ROLL_SYSTEM;
+  let res = rollSystem === ROLL_SYSTEM_D12_2SKILL
+    ? runZone12PossessionCoreD12(params, {
+      buildTeamZoneRoster,
+      getPlayerSkills,
+      formatPitchArea,
+      getBoxNumericalModifiers,
+      pickFlankActor,
+      chooseTargetChannelHelper,
+      pickHoldTargetHelper,
+      resolveBoxDefenseHelper,
+      resolveFlankOrDefBuildUpPlan
+    })
+    : runZone12PossessionCore(params);
   if (!res) return res;
 
   // Replace internal step minute prefixes with exact live clock labels (e.g. 35', 36', 37' or 45+1', 45+2')
@@ -3268,15 +3401,20 @@ export function simulateZone12Possession(params) {
  * Resolves an in-match penalty kick awarded from a defensive foul inside the box in the 12-Box engine.
  * Formula: d10 + taker.finishing + 4 (spot advantage) vs d10 + gk.handling (goal if attacker total > keeper total).
  */
-export function resolveZone12PenaltyKick({
-  attackingSide = 'home',
-  zone = 'd2',
-  taker = null,
-  gk = null,
-  attTeamName = 'Attacker',
-  defTeamName = 'Defender',
-  minute = 1
-}) {
+export function resolveZone12PenaltyKick(params = {}) {
+  const rollSystem = params?.rollSystem || ACTIVE_ROLL_SYSTEM;
+  if (rollSystem === ROLL_SYSTEM_D12_2SKILL) {
+    return resolveZone12PenaltyKickD12(params, getPlayerSkills);
+  }
+  const {
+    attackingSide = 'home',
+    zone = 'd2',
+    taker = null,
+    gk = null,
+    attTeamName = 'Attacker',
+    defTeamName = 'Defender',
+    minute = 1
+  } = params;
   const safeTaker = taker || { name: 'Penalty Taker', position: 'ST', skills: { finishing: 6 } };
   const safeGk = gk || { name: 'Goalkeeper', position: 'GK', skills: { handling: 6 } };
   const takerSkills = safeTaker.skills || getPlayerSkills(safeTaker);
@@ -3876,12 +4014,13 @@ export function advanceZone12SandboxStep({
         minAttCount: 1
       });
       const gkPassProtectionBonus = (midPasser.effectivePos === 'GK' || midPasser.name === initGk?.name) ? 5 : 0;
+      const pressProfile = getStep1PressProfile(midMarker);
       const attStep1Bonus = step1Num.attBonus
         + (initAttRoster.dmcCount >= 2 ? 1 : 0)
         + (initAttTactic === 'attack' ? 1 : (initAttTactic === 'defense' ? -2 : 0))
         + ballPlayDcBonus
         + gkPassProtectionBonus;
-      const defStep1Bonus = step1Num.defBonus + getTacklingMod(initDefTeamTactics);
+      const defStep1Bonus = step1Num.defBonus + getTacklingMod(initDefTeamTactics) + pressProfile.pressBonus;
       const baseCounterThreshold = initAttTactic === 'defense' ? -4 : -2;
       const counterThreshold = initDefTeamTactics?.counterAttack === true
         ? (initAttTactic === 'defense' ? -2 : -1)
@@ -3894,7 +4033,7 @@ export function advanceZone12SandboxStep({
       else if (decision === 'fail_1') forcedStep1Diff = -1;
       else if (decision === 'counter_2') forcedStep1Diff = counterThreshold;
 
-      const s1Duel = resolveDuelWithOverride(midPasser.skills.passing + attStep1Bonus, midMarker.skills.marking + defStep1Bonus, forcedStep1Diff);
+      const s1Duel = resolveDuelWithOverride(midPasser.skills.passing + attStep1Bonus, pressProfile.skill + defStep1Bonus, forcedStep1Diff);
       const midDiff = s1Duel.diff;
       midSuccess = midDiff >= requiredMidDiff;
       counterTriggered = !current.isKickoffRestart && midDiff <= counterThreshold;
@@ -4403,6 +4542,7 @@ export function advanceZone12SandboxStep({
         : (pickRandom(attRoster.strikers) || ctx.actor);
       const boxDefMode = isHighCrossLong ? 'high_cross' : 'standard';
       const boxDef = resolveBoxDefenseHelper(defRoster, boxDefMode);
+      const longFinProfile = getStrikerFinishProfile(finisher, isHighCrossLong ? 'high_cross' : 'standard');
       const nextSession = {
         phase: 'STEP_3',
         possessionSide: ctx.attackingSide,
@@ -4423,9 +4563,9 @@ export function advanceZone12SandboxStep({
           assister: finisher.name !== ctx.actor.name ? ctx.actor : ctx.initiator,
           boxDefMode,
           boxDef,
-          finSkill: isHighCrossLong ? finisher.skills.heading : finisher.skills.finishing,
-          finSkillName: isHighCrossLong ? 'Heading' : 'Finishing',
-          totalFinBonus: attMentalityMod + (ctx.step2SkillBonus || 0) + boxNum.attBonus + (isHighCrossLong ? (finisher.instruction === 'target_man' ? 1 : (finisher.instruction === 'poacher' ? -1 : 0)) : (finisher.instruction === 'poacher' ? 1 : 0)),
+          finSkill: longFinProfile.skill,
+          finSkillName: longFinProfile.skillName,
+          totalFinBonus: attMentalityMod + (ctx.step2SkillBonus || 0) + boxNum.attBonus + longFinProfile.instrBonus,
           totalDefBonus: defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus,
           is1v1Keeper: false,
           counterTriggered: ctx.counterTriggered
@@ -4503,6 +4643,7 @@ export function advanceZone12SandboxStep({
         : (pickRandom(attRoster.strikers) || ctx.actor);
       const boxDefMode = isHighCrossLong ? 'high_cross' : 'standard';
       const boxDef = resolveBoxDefenseHelper(defRoster, boxDefMode);
+      const longFinProfile = getStrikerFinishProfile(finisher, isHighCrossLong ? 'high_cross' : 'standard');
       const nextSession = {
         phase: 'STEP_3',
         possessionSide: ctx.attackingSide,
@@ -4522,9 +4663,9 @@ export function advanceZone12SandboxStep({
           assister: finisher.name !== ctx.actor.name ? ctx.actor : ctx.initiator,
           boxDefMode,
           boxDef,
-          finSkill: isHighCrossLong ? finisher.skills.heading : finisher.skills.finishing,
-          finSkillName: isHighCrossLong ? 'Heading' : 'Finishing',
-          totalFinBonus: attMentalityMod + (ctx.step2SkillBonus || 0) + boxNum.attBonus + (isHighCrossLong ? (finisher.instruction === 'target_man' ? 1 : (finisher.instruction === 'poacher' ? -1 : 0)) : (finisher.instruction === 'poacher' ? 1 : 0)),
+          finSkill: longFinProfile.skill,
+          finSkillName: longFinProfile.skillName,
+          totalFinBonus: attMentalityMod + (ctx.step2SkillBonus || 0) + boxNum.attBonus + longFinProfile.instrBonus,
           totalDefBonus: defMentalityMod + boxDef.dcInstrBonus + defTacklingMod + boxNum.defBonus,
           is1v1Keeper: false,
           counterTriggered: ctx.counterTriggered
@@ -4632,9 +4773,10 @@ export function advanceZone12SandboxStep({
       const oppFbTight = ctx.defender?.instruction === 'tight_mark_winger' ? 1 : (ctx.defender?.instruction === 'aggressive_press' ? -1 : 0);
       const oppFbTack = ctx.defender?.instruction === 'aggressive_press' ? 1 : (ctx.defender?.instruction === 'tight_mark_winger' ? -1 : 0);
       if (activeAction === 'dribble' || activeAction === 'cut_inside') {
-        skillName = 'Dribbling';
-        attSkill = ctx.actor.skills.dribbling;
-        defSkill = ctx.defender.skills.tackling;
+        const flankDuelSkills = getFlankDribbleDuelSkills(ctx.actor, ctx.defender);
+        skillName = flankDuelSkills.attSkillName;
+        attSkill = flankDuelSkills.attSkill;
+        defSkill = flankDuelSkills.defSkill;
         defBonus += oppFbTack;
         is1v1Keeper = activeAction === 'dribble';
         isSelfFinisher = true;
@@ -4708,13 +4850,13 @@ export function advanceZone12SandboxStep({
     let instrBonus = 0;
 
     if (!isSelfFinisher) {
-      if (boxDefMode === 'high_cross') {
-        finSkill = finisher.skills.heading;
-        finSkillName = 'Heading';
-        instrBonus = finisher.instruction === 'target_man' ? 1 : (finisher.instruction === 'poacher' ? -1 : 0);
-      } else {
-        instrBonus = finisher.instruction === 'poacher' ? 1 : (boxDefMode === 'low_cross' && finisher.instruction === 'target_man' ? -1 : 0);
-      }
+      const finMode = activeAction === 'through_ball'
+        ? 'through_ball'
+        : (boxDefMode === 'high_cross' ? 'high_cross' : (boxDefMode === 'low_cross' ? 'low_cross' : 'standard'));
+      const finProfile = getStrikerFinishProfile(finisher, finMode);
+      finSkill = finProfile.skill;
+      finSkillName = finProfile.skillName;
+      instrBonus = finProfile.instrBonus;
     }
 
     const nextSession = {

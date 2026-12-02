@@ -70,7 +70,14 @@ import {
   ENGINE_MODE_CLASSIC_D6,
   ENGINE_MODE_ZONES_12
 } from '../utils/matchEngine';
-import { simulateZone12Possession, resolveZone12PenaltyKick } from '../utils/zone12MatchEngine';
+import {
+  simulateZone12Possession,
+  resolveZone12PenaltyKick,
+  resolveZone12CornerKick,
+  resolveZone12FreeKick,
+  ACTIVE_ROLL_SYSTEM,
+  ROLL_SYSTEM_D12_2SKILL
+} from '../utils/zone12MatchEngine';
 import { createCPUMatchMemory, observeZone12Step2, updateCPUTacticalAI } from '../utils/cpuTacticalAI';
 import Zone12MatchView from './Zone12MatchView';
 
@@ -1292,9 +1299,13 @@ export default function Match() {
   const [rolltwo, setRollTwo] = useState(0);
   const [zone12DuelBreakdown, setZone12DuelBreakdown] = useState({ home: null, away: null });
 
+  const isD12RollActive = ACTIVE_ROLL_SYSTEM === ROLL_SYSTEM_D12_2SKILL;
+
   const updateZone12RollDisplay = (step, attSide) => {
     if (!step) return;
     const isHomeAtt = attSide === 'home';
+    const isD12 = Boolean(step.d12Breakdown || step.rollSystem === ROLL_SYSTEM_D12_2SKILL);
+    const isTie = isD12 && step.diff === 0;
     const attInfo = {
       player: step.attacker,
       pos: step.attackerPos,
@@ -1307,10 +1318,19 @@ export default function Match() {
       zone: step.zone,
       diff: step.diff,
       requiredDiff: step.requiredDiff,
+      isD12,
+      d12Checks: step.d12Breakdown?.att || null,
+      isTie,
       isWinner: Boolean(step.success),
-      outcomeText: step.success
-        ? `WIN (${step.diff >= 0 ? `+${step.diff}` : step.diff} ≥ +${step.requiredDiff})`
-        : (step.counterTriggered ? 'LOST • COUNTER ⚡' : `STOPPED (${step.diff >= 0 ? `+${step.diff}` : step.diff} < +${step.requiredDiff})`)
+      outcomeText: isD12
+        ? (step.success
+          ? `WIN (${step.attackerTotal} vs ${step.defenderTotal})`
+          : (step.holdPossession || isTie
+            ? (step.holdPossession ? `TIE • RECYCLE 🔄 (${step.attackerTotal} vs ${step.defenderTotal})` : `TIE • STOPPED (${step.attackerTotal} vs ${step.defenderTotal})`)
+            : (step.counterTriggered ? `LOST • COUNTER ⚡ (${step.attackerTotal} vs ${step.defenderTotal})` : `LOST (${step.attackerTotal} vs ${step.defenderTotal})`)))
+        : (step.success
+          ? `WIN (${step.diff >= 0 ? `+${step.diff}` : step.diff} ≥ +${step.requiredDiff})`
+          : (step.counterTriggered ? 'LOST • COUNTER ⚡' : `STOPPED (${step.diff >= 0 ? `+${step.diff}` : step.diff} < +${step.requiredDiff})`))
     };
     const defInfo = {
       player: step.defender,
@@ -1324,10 +1344,19 @@ export default function Match() {
       zone: step.zone,
       diff: step.diff,
       requiredDiff: step.requiredDiff,
-      isWinner: !step.success,
-      outcomeText: !step.success
-        ? (step.counterTriggered ? 'COUNTER WIN ⚡' : 'DEFENDED ✓')
-        : 'BEATEN'
+      isD12,
+      d12Checks: step.d12Breakdown?.def || null,
+      isTie,
+      isWinner: !step.success && !step.holdPossession,
+      outcomeText: isD12
+        ? (step.success
+          ? `BEATEN (${step.defenderTotal} vs ${step.attackerTotal})`
+          : (step.holdPossession
+            ? `TIE • HELD (${step.defenderTotal} vs ${step.attackerTotal})`
+            : (step.counterTriggered ? `COUNTER WIN ⚡ (${step.defenderTotal} vs ${step.attackerTotal})` : `DEFENDED ✓ (${step.defenderTotal} vs ${step.attackerTotal})`)))
+        : (!step.success
+          ? (step.counterTriggered ? 'COUNTER WIN ⚡' : 'DEFENDED ✓')
+          : 'BEATEN')
     };
     setrollOne(isHomeAtt ? step.attackerTotal : step.defenderTotal);
     setRollTwo(isHomeAtt ? step.defenderTotal : step.attackerTotal);
@@ -1339,19 +1368,22 @@ export default function Match() {
 
   const renderZone12BreakdownCard = (info) => {
     if (engineMode !== ENGINE_MODE_ZONES_12 || !info) return null;
+    const outcomeColor = info.isWinner
+      ? '#00ff64'
+      : (info.isTie ? '#00e5ff' : '#ff7b72');
     return (
       <div style={{
         marginTop: '6px',
         padding: '6px 8px',
         borderRadius: '6px',
         background: 'rgba(0, 0, 0, 0.42)',
-        border: `1px solid ${info.isWinner ? 'rgba(0, 255, 100, 0.35)' : 'rgba(255, 255, 255, 0.1)'}`,
+        border: `1px solid ${info.isWinner ? 'rgba(0, 255, 100, 0.35)' : (info.isTie ? 'rgba(0, 229, 255, 0.3)' : 'rgba(255, 255, 255, 0.1)')}`,
         width: '100%',
         boxSizing: 'border-box',
         textAlign: 'center',
         display: 'flex',
         flexDirection: 'column',
-        gap: '2px'
+        gap: '3px'
       }}>
         <div style={{ fontSize: '7.5px', fontFamily: 'Orbitron', color: '#ffd700', fontWeight: 'bold', letterSpacing: '0.4px' }}>
           {info.phase}{info.zone ? ` • ${info.zone.toUpperCase()}` : ''}
@@ -1359,20 +1391,47 @@ export default function Match() {
         <div style={{ fontSize: '10px', fontWeight: 'bold', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {info.player} <span style={{ color: '#94a3b8', fontSize: '9px' }}>({info.pos})</span>
         </div>
-        <div style={{ fontSize: '9.5px', color: '#cbd5e1' }}>
-          d10:<strong style={{ color: '#fff' }}>{info.die}</strong> + {info.skillName}:<strong style={{ color: '#00e5ff' }}>{info.skill}</strong>
-          {info.bonus !== 0 && (
-            <strong style={{ color: info.bonus > 0 ? '#00ff64' : '#ff6b6b' }}>
-              {info.bonus > 0 ? ` +${info.bonus}` : ` ${info.bonus}`}
-            </strong>
-          )}
-          {' = '}<strong style={{ color: '#ffd700' }}>{info.total}</strong>
-        </div>
+        {info.isD12 && Array.isArray(info.d12Checks) ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', fontSize: '9.5px', color: '#cbd5e1' }}>
+            {info.d12Checks.map((chk, idx) => (
+              <div
+                key={`${chk.name}_${idx}`}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  padding: '1px 6px',
+                  borderRadius: '4px',
+                  background: chk.hit ? 'rgba(0, 255, 100, 0.10)' : 'rgba(255, 80, 80, 0.10)',
+                  border: `1px solid ${chk.hit ? 'rgba(0, 255, 100, 0.25)' : 'rgba(255, 80, 80, 0.22)'}`
+                }}
+              >
+                <span style={{ color: '#94a3b8', fontSize: '8.5px', fontFamily: 'Orbitron' }}>{chk.name}</span>
+                <span>
+                  d12:<strong style={{ color: '#fff' }}>{chk.roll}</strong>
+                  <span style={{ color: '#64748b' }}> ≤ </span>
+                  <strong style={{ color: '#00e5ff' }}>{chk.target}</strong>{' '}
+                  <strong style={{ color: chk.hit ? '#00ff64' : '#ff6b6b' }}>{chk.hit ? '✓' : '✗'}</strong>
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div style={{ fontSize: '9.5px', color: '#cbd5e1' }}>
+            d10:<strong style={{ color: '#fff' }}>{info.die}</strong> + {info.skillName}:<strong style={{ color: '#00e5ff' }}>{info.skill}</strong>
+            {info.bonus !== 0 && (
+              <strong style={{ color: info.bonus > 0 ? '#00ff64' : '#ff6b6b' }}>
+                {info.bonus > 0 ? ` +${info.bonus}` : ` ${info.bonus}`}
+              </strong>
+            )}
+            {' = '}<strong style={{ color: '#ffd700' }}>{info.total}</strong>
+          </div>
+        )}
         <div style={{
           fontSize: '8px',
           fontFamily: 'Orbitron',
           fontWeight: 'bold',
-          color: info.isWinner ? '#00ff64' : '#ff7b72',
+          color: outcomeColor,
           marginTop: '1px'
         }}>
           {info.outcomeText}
@@ -2768,7 +2827,7 @@ export default function Match() {
       refereeStrictness: isStrictReferee ? 'strict' : 'normal',
       teamRedCards,
       matchRedCards,
-      foulFrequencyScale: engineMode === ENGINE_MODE_ZONES_12 ? 0.55 : 1
+      foulFrequencyScale: engineMode === ENGINE_MODE_ZONES_12 ? 0.85 : 1
     });
     if (!check.foul) return null;
 
@@ -3401,7 +3460,6 @@ export default function Match() {
       zone12PendingRef.current = null;
       zone12NextAttackerRef.current = zoneRes.nextAttacker || defSide;
       zone12RecycleRef.current = zoneRes.nextRecycleState || null;
-      setLastZone12Result(zoneRes);
       if (step2.stepLog) {
         logDuelWithFouls(
           step2.stepLog.text,
@@ -3411,8 +3469,74 @@ export default function Match() {
         );
       }
       if (zoneRes.isGoal) {
+        setLastZone12Result(zoneRes);
         applyZone12Goal(zoneRes);
+      } else if (defFoul) {
+        // Defensive foul in the attacking third (Step 2) -> Direct Free Kick!
+        const attTeamName = teamid[attKey]?.name || 'Attacker';
+        const defTeamName = teamid[defKey]?.name || 'Defender';
+        const fkTaker = isHomeAtt ? zoneRes.homeFreeKickTaker : zoneRes.awayFreeKickTaker;
+        const oppGk = isHomeAtt ? zoneRes.awayGk : zoneRes.homeGk;
+        const fkRes = resolveZone12FreeKick({
+          attackingSide: side,
+          foulZone: step2?.zone || (isHomeAtt ? 'c2' : 'b2'),
+          taker: fkTaker,
+          gk: oppGk,
+          attTeamName,
+          defTeamName,
+          minute: Math.max(1, clockStateRef.current.time)
+        });
+        updateZone12RollDisplay(fkRes.step, side);
+        setLastZone12Result({
+          ...zoneRes,
+          isSetPiece: 'free_kick',
+          zonePath: fkRes.zonePath,
+          activeZone: fkRes.boxZone,
+          steps: [...(zoneRes.steps || []), fkRes.step],
+          isGoal: fkRes.isGoal,
+          scorer: fkRes.scorer,
+          assister: null
+        });
+        logEvent(fkRes.log.text, fkRes.isGoal ? "goal" : (fkRes.isOnTarget ? "save" : "info"), fkRes.isGoal ? side : defSide);
+        if (fkRes.isGoal) {
+          applyZone12Goal({ attackingSide: side, scorer: fkRes.scorer, assister: null });
+        } else {
+          setBallPosition("center");
+        }
+      } else if (zoneRes.cornerAwarded) {
+        // Long shot deflected/tipped behind -> Corner Kick!
+        const attTeamName = teamid[attKey]?.name || 'Attacker';
+        const defTeamName = teamid[defKey]?.name || 'Defender';
+        const cornerRes = resolveZone12CornerKick({
+          attackingSide: side,
+          taker: isHomeAtt ? zoneRes.homeCornerTaker : zoneRes.awayCornerTaker,
+          attacker: isHomeAtt ? zoneRes.homeAerialTarget : zoneRes.awayAerialTarget,
+          defenderDc: isHomeAtt ? zoneRes.awayBestDc : zoneRes.homeBestDc,
+          gk: isHomeAtt ? zoneRes.awayGk : zoneRes.homeGk,
+          attTeamName,
+          defTeamName,
+          minute: Math.max(1, clockStateRef.current.time)
+        });
+        updateZone12RollDisplay(cornerRes.step, side);
+        setLastZone12Result({
+          ...zoneRes,
+          isSetPiece: 'corner',
+          zonePath: cornerRes.zonePath,
+          activeZone: cornerRes.boxZone,
+          steps: [...(zoneRes.steps || []), cornerRes.step],
+          isGoal: cornerRes.isGoal,
+          scorer: cornerRes.scorer,
+          assister: cornerRes.assister
+        });
+        logEvent(cornerRes.deliveryLog.text, "chance", side);
+        logEvent(cornerRes.log.text, cornerRes.isGoal ? "goal" : (cornerRes.isOnTarget ? "save" : "info"), cornerRes.isGoal ? side : defSide);
+        if (cornerRes.isGoal) {
+          applyZone12Goal({ attackingSide: side, scorer: cornerRes.scorer, assister: cornerRes.assister });
+        } else {
+          setBallPosition("center");
+        }
       } else {
+        setLastZone12Result(zoneRes);
         setBallPosition("center");
       }
       finalizePendingWhistleIfStoppageDone();
@@ -3531,6 +3655,42 @@ export default function Match() {
 
       if (penRes.isGoal) {
         applyZone12Goal({ attackingSide: side, scorer: penRes.taker, assister: null });
+      } else {
+        setBallPosition("center");
+      }
+      finalizePendingWhistleIfStoppageDone();
+      return;
+    }
+
+    // Shot deflected by DC or tipped behind by GK -> Corner Kick!
+    if (zoneRes.cornerAwarded) {
+      const attTeamName = teamid[attKey]?.name || 'Attacker';
+      const defTeamName = teamid[defKey]?.name || 'Defender';
+      const cornerRes = resolveZone12CornerKick({
+        attackingSide: side,
+        taker: isHomeAtt ? zoneRes.homeCornerTaker : zoneRes.awayCornerTaker,
+        attacker: isHomeAtt ? zoneRes.homeAerialTarget : zoneRes.awayAerialTarget,
+        defenderDc: isHomeAtt ? zoneRes.awayBestDc : zoneRes.homeBestDc,
+        gk: isHomeAtt ? zoneRes.awayGk : zoneRes.homeGk,
+        attTeamName,
+        defTeamName,
+        minute: Math.max(1, clockStateRef.current.time)
+      });
+      updateZone12RollDisplay(cornerRes.step, side);
+      setLastZone12Result({
+        ...zoneRes,
+        isSetPiece: 'corner',
+        zonePath: cornerRes.zonePath,
+        activeZone: cornerRes.boxZone,
+        steps: [...(zoneRes.steps || []), cornerRes.step],
+        isGoal: cornerRes.isGoal,
+        scorer: cornerRes.scorer,
+        assister: cornerRes.assister
+      });
+      logEvent(cornerRes.deliveryLog.text, "chance", side);
+      logEvent(cornerRes.log.text, cornerRes.isGoal ? "goal" : (cornerRes.isOnTarget ? "save" : "info"), cornerRes.isGoal ? side : defSide);
+      if (cornerRes.isGoal) {
+        applyZone12Goal({ attackingSide: side, scorer: cornerRes.scorer, assister: cornerRes.assister });
       } else {
         setBallPosition("center");
       }
@@ -6015,7 +6175,7 @@ export default function Match() {
           <span>🎲</span>
           <span>
             {engineMode === ENGINE_MODE_ZONES_12
-              ? 'ENGINE: 12-Box Skills (Test)'
+              ? (isD12RollActive ? 'ENGINE: 12-Box (2×d12 Skills)' : 'ENGINE: 12-Box (d10+Skill)')
               : (engineMode === 'd10' ? 'ENGINE: d10 (1-10 scale)' : 'ENGINE: d6 (1-5 classic)')}
           </span>
         </button>
@@ -6075,7 +6235,7 @@ export default function Match() {
           {renderTeamSubsTacticsBar(true)}
 
           <div className="dice-roll-container">
-            <span className="roll-label">{engineMode === ENGINE_MODE_ZONES_12 ? 'ZONE DUEL TOTAL (d10+SKILL)' : (engineMode === 'd10' ? 'MIDFIELD ROLL (d10)' : 'MIDFIELD ROLL (d6)')}</span>
+            <span className="roll-label">{engineMode === ENGINE_MODE_ZONES_12 ? (isD12RollActive ? 'DUEL SUCCESSES (2×d12)' : 'ZONE DUEL TOTAL (d10+SKILL)') : (engineMode === 'd10' ? 'MIDFIELD ROLL (d10)' : 'MIDFIELD ROLL (d6)')}</span>
             <div className="roll-number-glowing">{rollone}</div>
             {renderZone12BreakdownCard(zone12DuelBreakdown.home)}
           </div>
@@ -6558,7 +6718,7 @@ export default function Match() {
           {renderTeamSubsTacticsBar(false)}
 
           <div className="dice-roll-container">
-            <span className="roll-label">{engineMode === ENGINE_MODE_ZONES_12 ? 'ZONE DUEL TOTAL (d10+SKILL)' : (engineMode === 'd10' ? 'MIDFIELD ROLL (d10)' : 'MIDFIELD ROLL (d6)')}</span>
+            <span className="roll-label">{engineMode === ENGINE_MODE_ZONES_12 ? (isD12RollActive ? 'DUEL SUCCESSES (2×d12)' : 'ZONE DUEL TOTAL (d10+SKILL)') : (engineMode === 'd10' ? 'MIDFIELD ROLL (d10)' : 'MIDFIELD ROLL (d6)')}</span>
             <div className="roll-number-glowing">{rolltwo}</div>
             {renderZone12BreakdownCard(zone12DuelBreakdown.away)}
           </div>

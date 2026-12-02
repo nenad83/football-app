@@ -12,7 +12,18 @@ export const ZONE_COORDS = {
   c3: { left: '64%', top: '82%', col: 2, row: 2 },
   d1: { left: '88%', top: '18%', col: 3, row: 0 },
   d2: { left: '90%', top: '50%', col: 3, row: 1 },
-  d3: { left: '88%', top: '82%', col: 3, row: 2 }
+  d3: { left: '88%', top: '82%', col: 3, row: 2 },
+  // Exact set-piece positions (corner flags & edge-of-box free kicks)
+  corner_tl: { left: '3%', top: '6%', col: 0, row: 0, label: 'CORNER' },
+  corner_bl: { left: '3%', top: '94%', col: 0, row: 2, label: 'CORNER' },
+  corner_tr: { left: '97%', top: '6%', col: 3, row: 0, label: 'CORNER' },
+  corner_br: { left: '97%', top: '94%', col: 3, row: 2, label: 'CORNER' },
+  fk_home_l: { left: '77%', top: '24%', col: 2, row: 0, label: 'FREE KICK' },
+  fk_home_c: { left: '75%', top: '50%', col: 2, row: 1, label: 'FREE KICK' },
+  fk_home_r: { left: '77%', top: '76%', col: 2, row: 2, label: 'FREE KICK' },
+  fk_away_l: { left: '23%', top: '76%', col: 1, row: 2, label: 'FREE KICK' },
+  fk_away_c: { left: '25%', top: '50%', col: 1, row: 1, label: 'FREE KICK' },
+  fk_away_r: { left: '23%', top: '24%', col: 1, row: 0, label: 'FREE KICK' }
 };
 
 const COL_LETTERS = ['a', 'b', 'c', 'd'];
@@ -101,9 +112,27 @@ export default function Zone12MatchView({
     const currentSteps = Array.isArray(lastZoneResult.steps) ? lastZoneResult.steps : [];
     const lastStep = currentSteps[currentSteps.length - 1];
     const phase = String(lastStep?.phase || '');
+    const setPieceType = lastZoneResult.isSetPiece || lastStep?.setPiece || null;
     const isLongJump =
       phase.includes('GK LONG') ||
       phase.includes('LONG BALL');
+
+    // Set piece (Corner Kick or Direct Free Kick): place ball at exact corner/FK spot first, then swing into box!
+    if ((setPieceType === 'corner' || setPieceType === 'free_kick') && Array.isArray(lastZoneResult.zonePath) && lastZoneResult.zonePath.length >= 2) {
+      const spStart = lastZoneResult.zonePath[0];
+      const spEnd = lastZoneResult.zonePath[lastZoneResult.zonePath.length - 1];
+      if (ZONE_COORDS[spStart] && ZONE_COORDS[spEnd]) {
+        setDisplayZone(spStart);
+        const tid = setTimeout(() => {
+          setDisplayZone(spEnd);
+        }, 420);
+        timersRef.current.push(tid);
+        return () => {
+          timersRef.current.forEach((t) => clearTimeout(t));
+          timersRef.current = [];
+        };
+      }
+    }
 
     let targetPath;
     if (currentSteps.length <= 1) {
@@ -135,6 +164,16 @@ export default function Zone12MatchView({
 
   const ballCoord = ZONE_COORDS[displayZone] || ZONE_COORDS.b2;
   const attSide = lastZoneResult?.attackingSide;
+  const activeSetPiece = lastZoneResult?.isSetPiece || null;
+  const zoneBadgeText = displayZone.startsWith('corner_')
+    ? '🚩 CORNER KICK'
+    : (displayZone.startsWith('fk_')
+      ? '🎯 FREE KICK'
+      : (activeSetPiece === 'corner'
+        ? '🚩 CORNER -> BOX'
+        : (activeSetPiece === 'free_kick'
+          ? '🎯 FREE KICK -> GOAL'
+          : `ZONE: ${displayZone.toUpperCase()}`)));
 
   return (
     <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -157,13 +196,13 @@ export default function Zone12MatchView({
         <span style={{
           padding: '1px 7px',
           borderRadius: '4px',
-          background: 'rgba(0, 229, 255, 0.14)',
-          border: '1px solid rgba(0, 229, 255, 0.35)',
-          color: '#00e5ff',
+          background: activeSetPiece ? 'rgba(255, 204, 0, 0.18)' : 'rgba(0, 229, 255, 0.14)',
+          border: activeSetPiece ? '1px solid rgba(255, 204, 0, 0.5)' : '1px solid rgba(0, 229, 255, 0.35)',
+          color: activeSetPiece ? '#ffd700' : '#00e5ff',
           fontWeight: 'bold',
           flexShrink: 0
         }}>
-          ZONE: {displayZone.toUpperCase()}
+          {zoneBadgeText}
         </span>
         <span style={{ color: attSide === 'away' ? '#00ff88' : '#cbd5e1', fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'right' }}>
           (⬅ ATT • DEF RIGHT) {awayTeamName} 🥅

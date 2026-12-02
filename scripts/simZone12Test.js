@@ -56,7 +56,9 @@ require.extensions['.js'] = function babelCjsHook(module, filename) {
 // Load real game modules
 const {
   simulateZone12Possession,
-  resolveZone12PenaltyKick
+  resolveZone12PenaltyKick,
+  resolveZone12CornerKick,
+  resolveZone12FreeKick
 } = require(path.join(SRC_ROOT, 'utils', 'zone12MatchEngine.js'));
 const {
   computeCPUTacticalPlan,
@@ -140,7 +142,7 @@ function evaluateSimFoul({ side, rawRoll, isPressing, cards, teamRedCards, match
     refereeStrictness: 'normal',
     teamRedCards,
     matchRedCards,
-    foulFrequencyScale: 0.55
+    foulFrequencyScale: 0.85
   });
   if (!check.foul) return null;
 
@@ -237,6 +239,10 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
     throughBallGoals: 0,
     longShotAttempts: 0,
     longShotGoals: 0,
+    cornersAwarded: 0,
+    cornerGoals: 0,
+    freeKicksAwarded: 0,
+    freeKickGoals: 0,
     penaltiesAwarded: 0,
     penaltyGoals: 0
   };
@@ -285,6 +291,15 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
     const isMilestoneStop = (isFirstHalf && nextMinute >= 45) || (!isFirstHalf && nextMinute >= 90);
     minute = nextMinute;
 
+    const homeAvgOvr = (homeCfg.teamObj.attack + homeCfg.teamObj.midfield + homeCfg.teamObj.defense) / 3;
+    const awayAvgOvr = (awayCfg.teamObj.attack + awayCfg.teamObj.midfield + awayCfg.teamObj.defense) / 3;
+    const homeTeamTactics = {
+      counterAttack: homeTactic === 'defense' || homeAvgOvr < awayAvgOvr - 0.5
+    };
+    const awayTeamTactics = {
+      counterAttack: awayTactic === 'defense' || awayAvgOvr < homeAvgOvr - 0.5
+    };
+
     const zoneRes = simulateZone12Possession({
       homeLineup,
       awayLineup,
@@ -292,6 +307,8 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
       awayRoles,
       homeInstructions: homeCfg.instructions,
       awayInstructions: awayCfg.instructions,
+      homeTeamTactics,
+      awayTeamTactics,
       homeFormation: homeCfg.formation,
       awayFormation: awayCfg.formation,
       homeTactic,
@@ -389,7 +406,7 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
         offenderSlotId: step2.attackerSlotId,
         lineup: attLineup
       });
-      evaluateSimFoul({
+      const defFoulStep2 = evaluateSimFoul({
         side: defSide,
         rawRoll: step2.defenderDie,
         isPressing: defPress,
@@ -400,30 +417,94 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
         offenderSlotId: step2.defenderSlotId,
         lineup: defLineup
       });
-    }
 
-    if (zoneRes.isShot) {
-      if (attSide === 'home') stats.homeShots += 1;
-      else stats.awayShots += 1;
-    }
-    if (zoneRes.isOnTarget) {
-      if (attSide === 'home') stats.homeOnTarget += 1;
-      else stats.awayOnTarget += 1;
-    }
-
-    // Did it end at Step 2 (either turnover/save or direct Long Shot goal)?
-    if (!step2 || !step2.success || zoneRes.steps.length < 3) {
-      if (zoneRes.isGoal) {
-        if (attSide === 'home') homeScore += 1;
-        else awayScore += 1;
-        if (isStep2LS) stats.longShotGoals += 1;
-        nextAttacker = defSide;
-        isKickoffRestart = true;
-        refreshTactics(minute);
-      } else {
-        nextAttacker = zoneRes.nextAttacker || defSide;
-        isKickoffRestart = false;
+      if (zoneRes.isShot) {
+        if (attSide === 'home') stats.homeShots += 1;
+        else stats.awayShots += 1;
       }
+      if (zoneRes.isOnTarget) {
+        if (attSide === 'home') stats.homeOnTarget += 1;
+        else stats.awayOnTarget += 1;
+      }
+
+      // Did it end at Step 2 (turnover/save/miss/long shot)?
+      if (!step2.success || zoneRes.steps.length < 3) {
+        if (zoneRes.isGoal) {
+          if (attSide === 'home') homeScore += 1;
+          else awayScore += 1;
+          if (isStep2LS) stats.longShotGoals += 1;
+          nextAttacker = defSide;
+          isKickoffRestart = true;
+          refreshTactics(minute);
+        } else if (defFoulStep2) {
+          stats.freeKicksAwarded += 1;
+          const fkRes = resolveZone12FreeKick({
+            attackingSide: attSide,
+            foulZone: step2.zone || (attSide === 'home' ? 'c2' : 'b2'),
+            taker: attSide === 'home' ? zoneRes.homeFreeKickTaker : zoneRes.awayFreeKickTaker,
+            gk: attSide === 'home' ? zoneRes.awayGk : zoneRes.homeGk,
+            attTeamName: attSide === 'home' ? homeCfg.name : awayCfg.name,
+            defTeamName: defSide === 'home' ? homeCfg.name : awayCfg.name,
+            minute
+          });
+          if (attSide === 'home') {
+            stats.homeShots += 1;
+            if (fkRes.isOnTarget) stats.homeOnTarget += 1;
+          } else {
+            stats.awayShots += 1;
+            if (fkRes.isOnTarget) stats.awayOnTarget += 1;
+          }
+          if (fkRes.isGoal) {
+            stats.freeKickGoals += 1;
+            if (attSide === 'home') homeScore += 1;
+            else awayScore += 1;
+            nextAttacker = defSide;
+            isKickoffRestart = true;
+            refreshTactics(minute);
+          } else {
+            nextAttacker = defSide;
+            isKickoffRestart = false;
+          }
+        } else if (zoneRes.cornerAwarded) {
+          stats.cornersAwarded += 1;
+          const cornerRes = resolveZone12CornerKick({
+            attackingSide: attSide,
+            taker: attSide === 'home' ? zoneRes.homeCornerTaker : zoneRes.awayCornerTaker,
+            attacker: attSide === 'home' ? zoneRes.homeAerialTarget : zoneRes.awayAerialTarget,
+            defenderDc: attSide === 'home' ? zoneRes.awayBestDc : zoneRes.homeBestDc,
+            gk: attSide === 'home' ? zoneRes.awayGk : zoneRes.homeGk,
+            attTeamName: attSide === 'home' ? homeCfg.name : awayCfg.name,
+            defTeamName: defSide === 'home' ? homeCfg.name : awayCfg.name,
+            minute
+          });
+          if (attSide === 'home') {
+            stats.homeShots += 1;
+            if (cornerRes.isOnTarget) stats.homeOnTarget += 1;
+          } else {
+            stats.awayShots += 1;
+            if (cornerRes.isOnTarget) stats.awayOnTarget += 1;
+          }
+          if (cornerRes.isGoal) {
+            stats.cornerGoals += 1;
+            if (attSide === 'home') homeScore += 1;
+            else awayScore += 1;
+            nextAttacker = defSide;
+            isKickoffRestart = true;
+            refreshTactics(minute);
+          } else {
+            nextAttacker = defSide;
+            isKickoffRestart = false;
+          }
+        } else {
+          nextAttacker = zoneRes.nextAttacker || defSide;
+          recycleState = zoneRes.nextRecycleState || null;
+          isKickoffRestart = false;
+        }
+        continue;
+      }
+    } else {
+      nextAttacker = zoneRes.nextAttacker || defSide;
+      isKickoffRestart = false;
       continue;
     }
 
@@ -494,6 +575,34 @@ function simulateFullZone12Match(homeCfg, awayCfg) {
         refreshTactics(minute);
         continue;
       }
+    } else if (zoneRes.cornerAwarded) {
+      stats.cornersAwarded += 1;
+      const cornerRes = resolveZone12CornerKick({
+        attackingSide: attSide,
+        taker: attSide === 'home' ? zoneRes.homeCornerTaker : zoneRes.awayCornerTaker,
+        attacker: attSide === 'home' ? zoneRes.homeAerialTarget : zoneRes.awayAerialTarget,
+        defenderDc: attSide === 'home' ? zoneRes.awayBestDc : zoneRes.homeBestDc,
+        gk: attSide === 'home' ? zoneRes.awayGk : zoneRes.homeGk,
+        attTeamName: attSide === 'home' ? homeCfg.name : awayCfg.name,
+        defTeamName: defSide === 'home' ? homeCfg.name : awayCfg.name,
+        minute
+      });
+      if (attSide === 'home') {
+        stats.homeShots += 1;
+        if (cornerRes.isOnTarget) stats.homeOnTarget += 1;
+      } else {
+        stats.awayShots += 1;
+        if (cornerRes.isOnTarget) stats.awayOnTarget += 1;
+      }
+      if (cornerRes.isGoal) {
+        stats.cornerGoals += 1;
+        if (attSide === 'home') homeScore += 1;
+        else awayScore += 1;
+        nextAttacker = defSide;
+        isKickoffRestart = true;
+        refreshTactics(minute);
+        continue;
+      }
     }
 
     nextAttacker = zoneRes.nextAttacker || defSide;
@@ -534,6 +643,10 @@ function runScenario(title, homeCfg, awayCfg, matchCount) {
     throughBallGoals: 0,
     longShotAttempts: 0,
     longShotGoals: 0,
+    cornersAwarded: 0,
+    cornerGoals: 0,
+    freeKicksAwarded: 0,
+    freeKickGoals: 0,
     penaltiesAwarded: 0,
     penaltyGoals: 0,
     yellows: 0,
@@ -577,6 +690,7 @@ function runScenario(title, homeCfg, awayCfg, matchCount) {
   );
   console.log(`Through Balls  : ${avg(totals.throughBallAttempts)} att/match (${pct(totals.throughBallSuccess, totals.throughBallAttempts)}% success) -> ${avg(totals.throughBallGoals)} goals/match (${pct(totals.throughBallGoals, totalGoals)}% of all goals)`);
   console.log(`Long Shots     : ${avg(totals.longShotAttempts)} att/match -> ${avg(totals.longShotGoals)} goals/match`);
+  console.log(`Set Pieces     : Corners ${avg(totals.cornersAwarded)}/match (${totals.cornerGoals} goals) | Direct FKs ${avg(totals.freeKicksAwarded)}/match (${totals.freeKickGoals} goals)`);
   console.log(`Discipline/Pen : Yellows ${avg(totals.yellows)}/match | Reds ${avg(totals.totalReds)}/match (direct ${totals.directReds}, 2nd-Y ${totals.secondYellowReds}) | Pens ${avg(totals.penaltiesAwarded)}/match (${totals.penaltyGoals}/${totals.penaltiesAwarded} scored)`);
 
   return totals;

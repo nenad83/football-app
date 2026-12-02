@@ -1500,11 +1500,35 @@ export function getAvailableInstructionsForSlot(slot, player, roleId = 'normal')
       },
       {
         id: 'poacher',
-        label: 'Box Poacher (+1 Low/1v1 Finish)',
+        label: 'Box Poacher (Fin+Acc +1)',
         shortLabel: 'POACHER',
         icon: '⚡',
         color: '#ff4500',
-        desc: 'Clinical on the deck: +1 Finishing on Low Crosses & Through-Balls, -1 Heading on High Crosses.'
+        desc: 'Explosive in the box: uses (Finishing + Acceleration)/2 with +1 bonus on Through-Balls & Low Crosses (+1 Finishing on central passes), -1 Heading on High Crosses.'
+      },
+      {
+        id: 'advanced_forward',
+        label: 'Advanced Forward (Drib+Acc +1)',
+        shortLabel: 'ADV FWD',
+        icon: '🚀',
+        color: '#ff7043',
+        desc: 'Runs the channels: uses (Dribbling + Acceleration)/2 with +1 bonus on Through-Balls & central attacks to beat defenders before shooting (-1 Heading on High Crosses).'
+      },
+      {
+        id: 'false_nine',
+        label: 'False Nine (Drop to #10)',
+        shortLabel: 'FALSE 9',
+        icon: '🧠',
+        color: '#00e5ff',
+        desc: 'Drops deep into attacking midfield (c2/b2) to link play and thread passes for wingers & shadow strikers, while still finishing in the box (-1 Heading on High Crosses).'
+      },
+      {
+        id: 'pressing_forward',
+        label: 'Pressing Forward (High Press)',
+        shortLabel: 'PRESS FWD',
+        icon: '🔥',
+        color: '#ff9800',
+        desc: 'Hunts defenders in build-up: joins Step 1 pressing using (Tackling + Acceleration)/2 with +1 Press Bonus to force high turnovers and instant shots!'
       }
     ];
   }

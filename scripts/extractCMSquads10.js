@@ -712,7 +712,7 @@ function decodePlayer10(staffBuf, staffOffset, cmDb, seasonYear, clubIdOverride 
   // 1 to 10 Star Rating from 0-200 CA
   const rating = getRating10(currentAbility);
 
-  // Extract 9 core 1-10 player skills from CM 01/02 70-byte player record (pOffset + 27 + attrIdx)
+  // Extract 12 core 1-10 player skills from CM 01/02 70-byte player record (pOffset + 27 + attrIdx)
   // CM stores 1-20 values (or 0 if random/unset in editor). Convert 1-20 -> 1-10, fallback to position-adjusted rating.
   const primaryPos = uniquePositions[0] || "MC";
   const dept = getGeneralPosition(primaryPos);
@@ -723,27 +723,33 @@ function decodePlayer10(staffBuf, staffOffset, cmDb, seasonYear, clubIdOverride 
     return Math.max(1, Math.min(10, Math.round(fallback10)));
   };
 
-  const rawCrossing  = staffBuf.readUInt8(pOffset + 27 + 8);
-  const rawDribbling = staffBuf.readUInt8(pOffset + 27 + 11);
-  const rawFinishing = staffBuf.readUInt8(pOffset + 27 + 12);
-  const rawHandling  = staffBuf.readUInt8(pOffset + 27 + 15);
-  const rawHeading   = staffBuf.readUInt8(pOffset + 27 + 16);
-  const rawLongShots = staffBuf.readUInt8(pOffset + 27 + 22);
-  const rawMarking   = staffBuf.readUInt8(pOffset + 27 + 23);
-  const rawPassing   = staffBuf.readUInt8(pOffset + 27 + 28);
-  const rawTackling  = staffBuf.readUInt8(pOffset + 27 + 35);
+  const rawAcceleration = staffBuf.readUInt8(pOffset + 27 + 0);
+  const rawCrossing     = staffBuf.readUInt8(pOffset + 27 + 8);
+  const rawDecisions    = staffBuf.readUInt8(pOffset + 27 + 9);
+  const rawDribbling    = staffBuf.readUInt8(pOffset + 27 + 11);
+  const rawFinishing    = staffBuf.readUInt8(pOffset + 27 + 12);
+  const rawHandling     = staffBuf.readUInt8(pOffset + 27 + 15);
+  const rawHeading      = staffBuf.readUInt8(pOffset + 27 + 16);
+  const rawLongShots    = staffBuf.readUInt8(pOffset + 27 + 22);
+  const rawMarking      = staffBuf.readUInt8(pOffset + 27 + 23);
+  const rawPassing      = staffBuf.readUInt8(pOffset + 27 + 28);
+  const rawTackling     = staffBuf.readUInt8(pOffset + 27 + 35);
+  const rawCreativity   = staffBuf.readUInt8(pOffset + 27 + 40); // CM 'vision' / Creativity
 
   const isWide = ['ML', 'MR', 'AML', 'AMR', 'DL', 'DR', 'LW', 'RW'].includes(primaryPos);
   const skills = {
-    passing:   scaleCM20To10(rawPassing,   dept === 'MF' ? rating : (dept === 'GK' ? Math.max(2, rating - 3) : Math.max(3, rating - 1))),
-    marking:   scaleCM20To10(rawMarking,   dept === 'DF' ? rating : (primaryPos === 'DMC' ? rating : (dept === 'MF' ? Math.max(3, rating - 2) : Math.max(1, rating - 4)))),
-    tackling:  scaleCM20To10(rawTackling,  dept === 'DF' ? rating : (primaryPos === 'DMC' ? rating : (dept === 'MF' ? Math.max(3, rating - 1) : Math.max(1, rating - 4)))),
-    dribbling: scaleCM20To10(rawDribbling, (dept === 'FW' || isWide || primaryPos === 'AMC') ? rating : (dept === 'MF' ? Math.max(3, rating - 1) : Math.max(2, rating - 3))),
-    crossing:  scaleCM20To10(rawCrossing,  isWide ? rating : (dept === 'MF' || dept === 'FW' ? Math.max(3, rating - 2) : Math.max(2, rating - 3))),
-    heading:   scaleCM20To10(rawHeading,   (primaryPos === 'DC' || primaryPos === 'ST' || primaryPos === 'CF') ? rating : Math.max(3, rating - 2)),
-    finishing: scaleCM20To10(rawFinishing, dept === 'FW' ? rating : (primaryPos === 'AMC' ? Math.max(4, rating - 1) : (dept === 'MF' ? Math.max(3, rating - 2) : Math.max(1, rating - 4)))),
-    longShots: scaleCM20To10(rawLongShots, (primaryPos === 'AMC' || primaryPos === 'MC' || dept === 'FW') ? Math.max(4, rating - 1) : Math.max(2, rating - 3)),
-    handling:  scaleCM20To10(rawHandling,  dept === 'GK' ? rating : 1)
+    passing:      scaleCM20To10(rawPassing,      dept === 'MF' ? rating : (dept === 'GK' ? Math.max(2, rating - 3) : Math.max(3, rating - 1))),
+    marking:      scaleCM20To10(rawMarking,      dept === 'DF' ? rating : (primaryPos === 'DMC' ? rating : (dept === 'MF' ? Math.max(3, rating - 2) : Math.max(1, rating - 4)))),
+    tackling:     scaleCM20To10(rawTackling,     dept === 'DF' ? rating : (primaryPos === 'DMC' ? rating : (dept === 'MF' ? Math.max(3, rating - 1) : Math.max(1, rating - 4)))),
+    dribbling:    scaleCM20To10(rawDribbling,    (dept === 'FW' || isWide || primaryPos === 'AMC') ? rating : (dept === 'MF' ? Math.max(3, rating - 1) : Math.max(2, rating - 3))),
+    crossing:     scaleCM20To10(rawCrossing,     isWide ? rating : (dept === 'MF' || dept === 'FW' ? Math.max(3, rating - 2) : Math.max(2, rating - 3))),
+    heading:      scaleCM20To10(rawHeading,      (primaryPos === 'DC' || primaryPos === 'ST' || primaryPos === 'CF') ? rating : Math.max(3, rating - 2)),
+    finishing:    scaleCM20To10(rawFinishing,    dept === 'FW' ? rating : (primaryPos === 'AMC' ? Math.max(4, rating - 1) : (dept === 'MF' ? Math.max(3, rating - 2) : Math.max(1, rating - 4)))),
+    longShots:    scaleCM20To10(rawLongShots,    (primaryPos === 'AMC' || primaryPos === 'MC' || dept === 'FW') ? Math.max(4, rating - 1) : Math.max(2, rating - 3)),
+    acceleration: scaleCM20To10(rawAcceleration, (dept === 'FW' || isWide) ? rating : (dept === 'GK' ? Math.max(2, rating - 3) : Math.max(3, rating - 1))),
+    decisions:    scaleCM20To10(rawDecisions,    Math.max(3, rating - (dept === 'GK' ? 1 : 0))),
+    creativity:   scaleCM20To10(rawCreativity,   (primaryPos === 'AMC' || primaryPos === 'MC' || isWide) ? rating : (dept === 'FW' ? Math.max(3, rating - 1) : Math.max(2, rating - 3))),
+    handling:     scaleCM20To10(rawHandling,     dept === 'GK' ? rating : 1)
   };
 
   const rawLeftFoot  = staffBuf.readUInt8(pOffset + 27 + 21);
@@ -1524,15 +1530,18 @@ function synthesizeSquadFiller10(existingPlayers, team, seasonYear, region = "")
     const isWide = ['ML', 'MR', 'AML', 'AMR', 'DL', 'DR', 'LW', 'RW'].includes(pos);
     const clamp10 = (v) => Math.max(1, Math.min(10, Math.round(v)));
     const skills = {
-      passing:   clamp10(dept === 'MF' ? rating : (dept === 'GK' ? rating - 3 : rating - 1)),
-      marking:   clamp10(dept === 'DF' || pos === 'DMC' ? rating : (dept === 'MF' ? rating - 2 : rating - 4)),
-      tackling:  clamp10(dept === 'DF' || pos === 'DMC' ? rating : (dept === 'MF' ? rating - 1 : rating - 4)),
-      dribbling: clamp10((dept === 'FW' || isWide || pos === 'AMC') ? rating : (dept === 'MF' ? rating - 1 : rating - 3)),
-      crossing:  clamp10(isWide ? rating : (dept === 'MF' || dept === 'FW' ? rating - 2 : rating - 3)),
-      heading:   clamp10((pos === 'DC' || pos === 'ST' || pos === 'CF') ? rating : rating - 2),
-      finishing: clamp10(dept === 'FW' ? rating : (pos === 'AMC' ? rating - 1 : (dept === 'MF' ? rating - 2 : rating - 4))),
-      longShots: clamp10((pos === 'AMC' || pos === 'MC' || dept === 'FW') ? rating - 1 : rating - 3),
-      handling:  clamp10(dept === 'GK' ? rating : 1)
+      passing:      clamp10(dept === 'MF' ? rating : (dept === 'GK' ? rating - 3 : rating - 1)),
+      marking:      clamp10(dept === 'DF' || pos === 'DMC' ? rating : (dept === 'MF' ? rating - 2 : rating - 4)),
+      tackling:     clamp10(dept === 'DF' || pos === 'DMC' ? rating : (dept === 'MF' ? rating - 1 : rating - 4)),
+      dribbling:    clamp10((dept === 'FW' || isWide || pos === 'AMC') ? rating : (dept === 'MF' ? rating - 1 : rating - 3)),
+      crossing:     clamp10(isWide ? rating : (dept === 'MF' || dept === 'FW' ? rating - 2 : rating - 3)),
+      heading:      clamp10((pos === 'DC' || pos === 'ST' || pos === 'CF') ? rating : rating - 2),
+      finishing:    clamp10(dept === 'FW' ? rating : (pos === 'AMC' ? rating - 1 : (dept === 'MF' ? rating - 2 : rating - 4))),
+      longShots:    clamp10((pos === 'AMC' || pos === 'MC' || dept === 'FW') ? rating - 1 : rating - 3),
+      acceleration: clamp10((dept === 'FW' || isWide) ? rating : (dept === 'GK' ? rating - 3 : rating - 1)),
+      decisions:    clamp10(dept === 'GK' ? rating - 1 : rating),
+      creativity:   clamp10((pos === 'AMC' || pos === 'MC' || isWide) ? rating : (dept === 'FW' ? rating - 1 : rating - 3)),
+      handling:     clamp10(dept === 'GK' ? rating : 1)
     };
 
     squad.push({

@@ -344,8 +344,10 @@ function buildInstructionsForPlan({
           ? ['cut_inside', 'low_cross', 'high_cross']
           : ['low_cross', 'high_cross'];
       }
-      // Late desperation long-shot option for elite wide shooters
-      if (isPushingHard && posture === 'all_out_attack' && skills.longShots >= 9 && skills.longShots >= skills.crossing) {
+      // Long-shot option for strong wide shooters (e.g. Robben, Nedved, Beckham)
+      if (!isProtectingLead && skills.longShots >= 8 && skills.longShots >= skills.crossing && skills.longShots >= skills.dribbling) {
+        pref = ['long_shot', ...pref];
+      } else if (isPushingHard && posture === 'all_out_attack' && skills.longShots >= 8 && skills.longShots >= skills.crossing) {
         pref = ['long_shot', ...pref];
       }
       instructions[slotId] = pickValidInstruction(slot, player, roleId, pref);
@@ -360,7 +362,9 @@ function buildInstructionsForPlan({
         // Protect possession cleanly when defending a lead
         pref = ['pass'];
       } else if (activePlan === 'central_playmaker' || isPushingHard) {
-        if (skills.passing >= 9 && skills.passing >= skills.dribbling && skills.passing >= skills.longShots) {
+        if (skills.longShots >= 8 && skills.longShots >= skills.passing && skills.longShots >= skills.dribbling) {
+          pref = ['long_shot', 'pass'];
+        } else if (skills.passing >= 9 && skills.passing >= skills.dribbling && skills.passing >= skills.longShots) {
           pref = ['through_ball', 'pass'];
         } else if (skills.finishing >= 8 && (posture === 'all_out_attack' || activePlan === 'aerial_wings')) {
           pref = ['shadow_striker', 'pass'];
@@ -372,8 +376,8 @@ function buildInstructionsForPlan({
           pref = ['pass'];
         }
       } else {
-        // Normal play: pick strongest natural style without over-forcing risky moves
-        if (skills.longShots >= 9 && skills.longShots > skills.passing) pref = ['long_shot', 'pass'];
+        // Normal play: pick strongest natural style (including genuine long-shot specialists!)
+        if (skills.longShots >= 8 && skills.longShots >= skills.passing) pref = ['long_shot', 'pass'];
         else if (skills.dribbling >= 9 && skills.dribbling > skills.passing) pref = ['dribble', 'pass'];
         else if (skills.passing >= 9) pref = ['through_ball', 'pass'];
         else pref = ['pass'];
@@ -405,14 +409,28 @@ function buildInstructionsForPlan({
 
     // 8. Strikers (ST / CF)
     if (slot.role === 'att') {
-      let pref = ['balanced'];
+      let pref = ['balanced_finisher'];
+      const finAcc = Math.round(((skills.finishing || 5) + (skills.acceleration || 5)) / 2);
+      const dribAcc = Math.round(((skills.dribbling || 5) + (skills.acceleration || 5)) / 2);
+      const tackAcc = Math.round(((skills.tackling || 5) + (skills.acceleration || 5)) / 2);
+
       if (activePlan === 'aerial_wings' || activePlan === 'direct_long') {
-        pref = skills.heading >= 7 ? ['target_man', 'balanced'] : ['balanced'];
+        pref = skills.heading >= 7 ? ['target_man', 'balanced_finisher'] : ['balanced_finisher'];
       } else if (activePlan === 'low_cutback' || activePlan === 'central_playmaker') {
-        pref = skills.finishing >= 7 ? ['poacher', 'balanced'] : ['balanced'];
+        if (dribAcc >= 8 && dribAcc > finAcc) {
+          pref = ['advanced_forward', 'poacher', 'balanced_finisher'];
+        } else if (finAcc >= 7) {
+          pref = ['poacher', 'balanced_finisher'];
+        } else if (skills.passing >= 8 && skills.dribbling >= 7) {
+          pref = ['false_nine', 'balanced_finisher'];
+        }
+      } else if (isPushingHard && tackAcc >= 7 && skills.acceleration >= 8) {
+        pref = ['pressing_forward', 'poacher', 'balanced_finisher'];
       } else {
-        if (skills.heading >= skills.finishing + 2) pref = ['target_man', 'balanced'];
-        else if (skills.finishing >= skills.heading + 2) pref = ['poacher', 'balanced'];
+        if (skills.heading >= skills.finishing + 2) pref = ['target_man', 'balanced_finisher'];
+        else if (dribAcc >= 8 && dribAcc > finAcc) pref = ['advanced_forward', 'poacher', 'balanced_finisher'];
+        else if (finAcc >= skills.heading + 2) pref = ['poacher', 'balanced_finisher'];
+        else if (skills.passing >= 8 && skills.passing > skills.finishing) pref = ['false_nine', 'balanced_finisher'];
       }
       instructions[slotId] = pickValidInstruction(slot, player, roleId, pref);
     }
@@ -436,15 +454,21 @@ function evaluateSmartTeamTactics({
   isStrictReferee,
   teamRedCards,
   teamYellows,
-  bookedDefenders
+  bookedDefenders,
+  hasFastCounterThreat = false
 }) {
-  // 1. Smart Counter-Attack
+  // 1. Smart Counter-Attack (especially for underdogs & squads with fast attackers!)
   let counterAttack = false;
   if (posture === 'damage_control') {
-    counterAttack = false;
+    counterAttack = hasFastCounterThreat;
   } else if (posture === 'cautious_def' || posture === 'defensive' || posture === 'park_bus') {
     counterAttack = true;
+  } else if (tier <= -1 && posture !== 'all_out_attack') {
+    // Weaker teams look to sit compact and spring counter-attacks!
+    counterAttack = true;
   } else if (oppMentality === 'attack' && posture !== 'all_out_attack') {
+    counterAttack = true;
+  } else if (hasFastCounterThreat && (!isHomeSide || tier <= 0) && posture !== 'all_out_attack') {
     counterAttack = true;
   } else if ((!isHomeSide || tier <= 0) && effectiveGoalDiff >= 0 && effectiveGoalDiff <= 1 && posture !== 'all_out_attack') {
     counterAttack = true;
@@ -598,6 +622,9 @@ export function updateCPUTacticalAI({
 
   // 4. Smart Counter-Attack & Tackling (with short cooldown except urgent safety drops)
   const prevTactics = memory.teamTactics || {};
+  const attackingPlayers = Object.values(lineup || {}).filter(p => p && ['ST', 'CF', 'SC', 'LW', 'RW', 'AML', 'AMR', 'ML', 'MR'].includes(String(p.position || '').toUpperCase()));
+  const fastCount = attackingPlayers.filter(p => (getPlayerSkills(p).acceleration || 5) >= 8).length;
+  const hasFastCounterThreat = fastCount >= 2 || (attackingPlayers.length > 0 && (attackingPlayers.reduce((s, p) => s + (getPlayerSkills(p).acceleration || 5), 0) / attackingPlayers.length) >= 7.5);
   const desired = evaluateSmartTeamTactics({
     posture,
     tier,
@@ -609,7 +636,8 @@ export function updateCPUTacticalAI({
     isStrictReferee,
     teamRedCards,
     teamYellows,
-    bookedDefenders
+    bookedDefenders,
+    hasFastCounterThreat
   });
 
   let nextCounter = prevTactics.counterAttack ?? false;
