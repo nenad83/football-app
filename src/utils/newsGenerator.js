@@ -47,7 +47,8 @@ export const CATEGORY_CONFIG = {
   pressure: { label: 'MEDIA SPOTLIGHT', color: '#e6005c', icon: '🔥' },
   drama: { label: 'SEASON DRAMA', color: '#9c27b0', icon: '🎯' },
   award: { label: 'MONTHLY AWARDS', color: '#ffd700', icon: '🏆' },
-  yearlyAward: { label: 'ANNUAL AWARDS', color: '#ffd700', icon: '👑' }
+  yearlyAward: { label: 'ANNUAL AWARDS', color: '#ffd700', icon: '👑' },
+  press: { label: 'PRESS CONFERENCE', color: '#38bdf8', icon: '🎙️' }
 };
 
 /**

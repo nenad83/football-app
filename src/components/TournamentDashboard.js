@@ -8,8 +8,9 @@ import { sortGroupTable, initializeKnockouts } from "../utils/tournamentRules";
 import NewsFeed from './NewsFeed';
 import Fixtures from './Fixtures';
 import { generateInitialNews } from '../utils/newsGenerator';
+import { generateSeasonStartPressConference, generatePreMatchPressConference, generatePostMatchPressConference } from '../utils/pressConferenceEngine';
 import { simulateFixture as simulateFixtureEngine } from '../utils/matchEngine';
-import { scaleStatTo10 } from '../data/rosters/rosterRegistry';
+import { scaleStatTo10, getTeamDetailsSync } from '../data/rosters/rosterRegistry';
 import NationFlag from './NationFlag';
 import { NATIONALITIES, resolveNationality } from '../utils/nationalities';
 
@@ -435,6 +436,166 @@ export default function TournamentDashboard() {
     };
     reader.readAsText(file);
   };
+
+  // Sync Tournament Opener, Pre-Match, and Post-Match Press Conferences into News Desk
+  useEffect(() => {
+    if (!tournamentState) return;
+    const pTeam = (tournamentState.teams || []).find(t => t.idnum === tournamentState.playerTeamId);
+    if (!pTeam) return;
+
+    const existingKeys = new Set([
+      ...(Array.isArray(tournamentState.pressKeysGenerated) ? tournamentState.pressKeysGenerated : []),
+      ...(Array.isArray(tournamentState.newsFeed) ? tournamentState.newsFeed.map(n => n?.pressKey || n?.id).filter(Boolean) : [])
+    ]);
+
+    const newPressItems = [];
+    const addedKeys = [];
+    const cupLabel = tournamentState.cupName || 'International Cup';
+    const mgrName = tournamentState.managerName || 'Sir Alex';
+    const currStage = tournamentState.stage || 'groups';
+    const currRound = tournamentState.currentRound || 1;
+    const cupIdStr = tournamentState.cupId || 'cup';
+
+    const getOppMgr = (oppObj) => {
+      if (!oppObj) return null;
+      if (oppObj.manager) return oppObj.manager;
+      try {
+        const det = getTeamDetailsSync(oppObj.name, cupIdStr);
+        return det?.manager || null;
+      } catch (e) {
+        return null;
+      }
+    };
+    const avgRate = (t) => t ? Math.round(((Number(t.attack) || 6) + (Number(t.midfield) || 6) + (Number(t.defense) || 6)) / 3) : 7;
+
+    // 1. Tournament Opener Press Conference
+    const openerKey = `press_tourney_start_${cupIdStr}_${pTeam.name}`.replace(/\s+/g, '_').toLowerCase();
+    if (!existingKeys.has(openerKey)) {
+      const startPc = generateSeasonStartPressConference({
+        teamName: pTeam.name,
+        managerName: mgrName,
+        season: cupLabel,
+        country: 'default',
+        competitionName: cupLabel,
+        expectationText: tournamentState.boardExpectation?.text || 'Reach the Knockouts',
+        budget: 0,
+        isTournament: true,
+        round: 1
+      });
+      startPc.id = openerKey;
+      startPc.pressKey = openerKey;
+      newPressItems.push(startPc);
+      addedKeys.push(openerKey);
+    }
+
+    // 2. Post-Match Press Conferences for any newly played user matches (Group, FinalGroup, or Knockout)
+    const allPlayedMatches = [];
+    (tournamentState.fixtures || []).forEach((rArr, rIdx) => {
+      (rArr || []).forEach(f => {
+        if (f && f.played && (f.homeId === tournamentState.playerTeamId || f.awayId === tournamentState.playerTeamId)) {
+          allPlayedMatches.push({ f, stageLabel: `Group Round ${rIdx + 1}`, key: `press_tpost_${cupIdStr}_grp_r${rIdx + 1}_${f.homeId}_${f.awayId}` });
+        }
+      });
+    });
+    if (tournamentState.knockoutState) {
+      Object.entries(tournamentState.knockoutState).forEach(([kStage, kVal]) => {
+        const flatList = kStage === 'finalGroup' && Array.isArray(kVal) ? kVal.flat() : (Array.isArray(kVal) ? kVal : []);
+        flatList.forEach((f, idx) => {
+          if (f && f.played && (f.homeId === tournamentState.playerTeamId || f.awayId === tournamentState.playerTeamId)) {
+            allPlayedMatches.push({
+              f,
+              stageLabel: f.stageName || kStage,
+              key: `press_tpost_${cupIdStr}_${kStage}_${idx}_${f.homeId}_${f.awayId}`
+            });
+          }
+        });
+      });
+    }
+    const latestPlayed = allPlayedMatches.length > 0 ? allPlayedMatches[allPlayedMatches.length - 1] : null;
+    if (latestPlayed && !existingKeys.has(latestPlayed.key)) {
+      const { f, stageLabel, key } = latestPlayed;
+      const postIsHome = f.homeId === tournamentState.playerTeamId;
+      const postOpp = (tournamentState.teams || []).find(t => t.idnum === (postIsHome ? f.awayId : f.homeId));
+      if (postOpp) {
+        newPressItems.push(generatePostMatchPressConference({
+          pressKey: key,
+          teamName: pTeam.name,
+          managerName: mgrName,
+          opponentName: postOpp.name,
+          opponentManager: getOppMgr(postOpp),
+          playerGoals: postIsHome ? f.homeScore : f.awayScore,
+          opponentGoals: postIsHome ? f.awayScore : f.homeScore,
+          isHome: postIsHome,
+          competitionName: cupLabel,
+          country: 'default',
+          round: currRound,
+          dateStr: `Post-${stageLabel}`,
+          stageName: stageLabel,
+          playerRating: avgRate(pTeam),
+          oppRating: avgRate(postOpp)
+        }));
+        addedKeys.push(key);
+      }
+    }
+
+    // 3. Pre-Match Press Conference for the upcoming tournament fixture
+    let upcoming = null;
+    let upStageLabel = `Group Matchday ${currRound}`;
+    let upIsKnockout = false;
+    let preKey = null;
+
+    if (currStage === 'groups') {
+      const rf = tournamentState.fixtures?.[currRound - 1];
+      upcoming = rf?.find(f => !f.played && (f.homeId === tournamentState.playerTeamId || f.awayId === tournamentState.playerTeamId));
+      if (upcoming) preKey = `press_tpre_${cupIdStr}_grp_r${currRound}_${upcoming.homeId}_${upcoming.awayId}`;
+    } else if (currStage === 'finalGroup') {
+      const rf = tournamentState.knockoutState?.finalGroup?.[currRound - 1];
+      upcoming = rf?.find(f => !f.played && (f.homeId === tournamentState.playerTeamId || f.awayId === tournamentState.playerTeamId));
+      upStageLabel = `Final Group Match ${currRound}`;
+      if (upcoming) preKey = `press_tpre_${cupIdStr}_fgrp_r${currRound}_${upcoming.homeId}_${upcoming.awayId}`;
+    } else if (tournamentState.knockoutState?.[currStage]) {
+      upcoming = tournamentState.knockoutState[currStage].find(
+        f => !f.played && (f.homeId === tournamentState.playerTeamId || f.awayId === tournamentState.playerTeamId)
+      );
+      upStageLabel = upcoming?.stageName || currStage.toUpperCase();
+      upIsKnockout = true;
+      if (upcoming) preKey = `press_tpre_${cupIdStr}_${currStage}_${upcoming.homeId}_${upcoming.awayId}`;
+    }
+
+    if (upcoming && preKey && !existingKeys.has(preKey)) {
+      const nextIsHome = upcoming.homeId === tournamentState.playerTeamId;
+      const nextOpp = (tournamentState.teams || []).find(t => t.idnum === (nextIsHome ? upcoming.awayId : upcoming.homeId));
+      if (nextOpp) {
+        newPressItems.push(generatePreMatchPressConference({
+          pressKey: preKey,
+          teamName: pTeam.name,
+          managerName: mgrName,
+          opponentName: nextOpp.name,
+          opponentManager: getOppMgr(nextOpp),
+          isHome: nextIsHome,
+          competitionName: cupLabel,
+          country: 'default',
+          round: currRound,
+          dateStr: `Pre-${upStageLabel}`,
+          playerRating: avgRate(pTeam),
+          oppRating: avgRate(nextOpp),
+          isKnockout: upIsKnockout,
+          stageName: upStageLabel
+        }));
+        addedKeys.push(preKey);
+      }
+    }
+
+    if (newPressItems.length > 0) {
+      const updatedState = {
+        ...tournamentState,
+        newsFeed: [...newPressItems, ...(tournamentState.newsFeed || [])],
+        pressKeysGenerated: Array.from(new Set([...(tournamentState.pressKeysGenerated || []), ...addedKeys]))
+      };
+      setTournamentState(updatedState);
+      localStorage.setItem("retro_tournament_state", JSON.stringify(updatedState));
+    }
+  }, [tournamentState]);
 
   if (!tournamentState) {
     return <div className="Match team-select-container"><div className="empty-kit-slot">...</div></div>;
@@ -925,6 +1086,41 @@ export default function TournamentDashboard() {
     localStorage.setItem("retro_tournament_state", JSON.stringify(updatedState));
   };
 
+  const handleCompletePressConference = (newsId, result) => {
+    if (!tournamentState || !tournamentState.newsFeed) return;
+    const targetItem = tournamentState.newsFeed.find(item => item.id === newsId);
+    if (!targetItem?.pressConference || targetItem.pressConference.attended) return;
+
+    const fanDelta = Number(result?.fanDeltaApplied || 0);
+    const boardDelta = Number(result?.boardDeltaApplied || 0);
+    const prevFan = tournamentState.fanConfidence !== undefined ? tournamentState.fanConfidence : 50;
+    const nextFan = Math.max(0, Math.min(100, prevFan + fanDelta));
+
+    const updatedNewsFeed = tournamentState.newsFeed.map(item => {
+      if (item.id !== newsId || !item.pressConference) return item;
+      return {
+        ...item,
+        isRead: true,
+        pressConference: {
+          ...item.pressConference,
+          attended: Boolean(result?.attended),
+          declined: Boolean(result?.declined),
+          summaryQuotes: result?.summaryQuotes || [],
+          fanDeltaApplied: fanDelta,
+          boardDeltaApplied: boardDelta
+        }
+      };
+    });
+
+    const updatedState = {
+      ...tournamentState,
+      fanConfidence: nextFan,
+      newsFeed: updatedNewsFeed
+    };
+    setTournamentState(updatedState);
+    localStorage.setItem("retro_tournament_state", JSON.stringify(updatedState));
+  };
+
   return (
     <div className="Match team-select-container league-dashboard-arena">
       <div className="matchheader selector-header" style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1100px' }}>
@@ -1045,6 +1241,7 @@ export default function TournamentDashboard() {
           onSelectTab={(tabId) => setOfficeTab(tabId)}
           onMarkRead={handleMarkNewsRead}
           onMarkAllRead={handleMarkAllNewsRead}
+          onCompletePressConference={handleCompletePressConference}
         />
       )}
 

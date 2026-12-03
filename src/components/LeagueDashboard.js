@@ -23,6 +23,8 @@ import NewsFeed from './NewsFeed';
 import Fixtures from './Fixtures';
 import { createDomesticCup, advanceDomesticCup, getDomesticCupExpectation, CUP_STAGE_NAMES } from '../utils/domesticCupGenerator';
 import { generateInitialNews, generateMatchdayNews, generateDomesticCupDrawNews, generateDomesticCupMatchNews, generateMonthlyAwardsNews, generateYearlyAwardsNews, generateRetirementNews, getQualitativeRating, appendAndPruneNews, pruneNewsFeed } from '../utils/newsGenerator';
+import { generateSeasonStartPressConference, generatePreMatchPressConference, generatePostMatchPressConference } from '../utils/pressConferenceEngine';
+import { assignDatesToSeasonCalendar, resolveActiveCalendarView, formatCalendarDate, formatShortCalendarDate } from '../utils/seasonCalendarEngine';
 import { checkMonthConclusion, generateMatchEvents, recordMatchEventsInStats, calculateMonthlyAwards, calculateYearlyAwards, awardManagerTitle, repairCareerAwardManagerNames } from '../utils/awardsManager';
 import { loadSeasonRosters, cleanStale1To5Rosters, scaleStatTo10, getTeamDetailsSync, getPrebuiltRoster, getTransferMarketPool, advancePlayerSquadForNextSeason, calculateSquadTacticalAverages, clearCareerTransferLedger } from '../data/rosters/rosterRegistry';
 import { applyTeamTheme, resetToDefaultTheme } from '../utils/themeManager';
@@ -650,12 +652,14 @@ const getBoardConfidence = (state, standingsList, playerPos, isSouthAmerica) => 
             cupScore = Math.max(10, 50 - orderDiff * 15);
           }
         }
-        return Math.round(leagueScore * 0.75 + cupScore * 0.25);
+        const pressDelta = Math.max(-10, Math.min(10, Number(state.pressBoardDelta || 0)));
+        return Math.max(0, Math.min(100, Math.round(leagueScore * 0.75 + cupScore * 0.25) + pressDelta));
       }
     }
   }
 
-  return Math.round(leagueScore);
+  const pressDelta = Math.max(-10, Math.min(10, Number(state.pressBoardDelta || 0)));
+  return Math.max(0, Math.min(100, Math.round(leagueScore) + pressDelta));
 };
 
 const calculateStandingsForRounds = (teamsList, fixturesList, startRound, endRound) => {
@@ -2935,6 +2939,295 @@ export default function LeagueDashboard() {
     reader.readAsText(file);
   };
 
+  // Sync Real Season Calendar Dates, Day Phases, and Date-Gated Press Conferences
+  useEffect(() => {
+    if (!leagueState || leagueState.isSacked || leagueState.isUnemployed) return;
+    const pTeam = (leagueState.teams || []).find(t => t.idnum === leagueState.playerTeamId);
+    if (!pTeam) return;
+
+    const seasonStr = leagueState.season || '2004/05';
+    const currRound = leagueState.currentRound || 1;
+    const calIdx = leagueState.calendarIndex || 0;
+    let workingCal = Array.isArray(leagueState.calendar) ? leagueState.calendar : [];
+    let calendarUpgraded = false;
+
+    // 0A. Enrich calendar entries with real era-authentic dates if not yet stamped
+    if (workingCal.length > 0 && !workingCal[0]?.matchDate) {
+      workingCal = assignDatesToSeasonCalendar({
+        calendar: workingCal,
+        season: seasonStr,
+        country: leagueState.country,
+        region: leagueState.region,
+        europeanCup: leagueState.europeanCup
+      });
+      calendarUpgraded = true;
+    }
+
+    // 0B. Automatically transition calendarPhase whenever a match completes (calendarIndex advances)
+    let activePhase = leagueState.calendarPhase;
+    let phaseChanged = false;
+    if (leagueState.calendarPhaseIndex !== calIdx || !activePhase) {
+      activePhase = calIdx === 0 ? 'season_launch' : 'post_match';
+      phaseChanged = true;
+    }
+
+    const existingKeys = new Set([
+      ...(Array.isArray(leagueState.pressKeysGenerated) ? leagueState.pressKeysGenerated : []),
+      ...(Array.isArray(leagueState.newsFeed) ? leagueState.newsFeed.map(n => n?.pressKey || n?.id).filter(Boolean) : [])
+    ]);
+
+    const newPressItems = [];
+    const addedKeys = [];
+    const mgrName = leagueState.managerName || 'Sir Alex';
+    const countryName = leagueState.country
+      ? leagueState.country.charAt(0).toUpperCase() + leagueState.country.slice(1)
+      : 'England';
+    const currEv = workingCal.length > 0 && calIdx < workingCal.length ? workingCal[calIdx] : { type: 'league', index: currRound };
+    const prevEv = workingCal.length > 0 && calIdx > 0 ? workingCal[calIdx - 1] : (currRound > 1 ? { type: 'league', index: currRound - 1 } : null);
+    const seasonDone = workingCal.length > 0 ? calIdx >= workingCal.length : false;
+
+    const getOppManagerName = (oppObj) => {
+      if (!oppObj) return null;
+      if (oppObj.manager) return oppObj.manager;
+      try {
+        const det = getTeamDetailsSync(oppObj.name, seasonStr);
+        return det?.manager || null;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const teamRatingAvg = (t) => {
+      if (!t) return 7;
+      return Math.round(((Number(t.attack) || 6) + (Number(t.midfield) || 6) + (Number(t.defense) || 6)) / 3);
+    };
+
+    // Detect star player & any injured player from saved squad
+    let starPlayerName = null;
+    let injuredPlayerName = null;
+    try {
+      const sqRaw = localStorage.getItem(`retro_squad_${pTeam.name}_${seasonStr}`);
+      if (sqRaw) {
+        const sq = JSON.parse(sqRaw);
+        if (Array.isArray(sq) && sq.length > 0) {
+          const best = [...sq].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0))[0];
+          if (best?.name) starPlayerName = best.name;
+          const inj = sq.find(p => Number(p?.injuryMatchesLeft) > 0);
+          if (inj?.name) injuredPlayerName = inj.name;
+        }
+      }
+    } catch (e) {
+      // ignore squad parse error
+    }
+
+    // 1. Season Launch Press Conference (ONLY on season_launch phase)
+    const seasonStartKey = `press_season_start_${seasonStr}_${leagueState.leagueName || 'league'}_${pTeam.name}`.replace(/\s+/g, '_').toLowerCase();
+    if (activePhase === 'season_launch' && currRound <= 2 && !existingKeys.has(seasonStartKey)) {
+      const startPc = generateSeasonStartPressConference({
+        teamName: pTeam.name,
+        managerName: mgrName,
+        season: seasonStr,
+        country: countryName,
+        competitionName: leagueState.leagueName || 'League',
+        expectationText: leagueState.boardExpectation?.text || 'Finish Respectably',
+        budget: leagueState.budget || 0,
+        isTournament: false,
+        round: currRound
+      });
+      startPc.id = seasonStartKey;
+      startPc.pressKey = seasonStartKey;
+      if (currEv?.matchDate) {
+        startPc.dateStr = `Season Launch • ${formatShortCalendarDate(currEv.preMatchDate)}`;
+      }
+      newPressItems.push(startPc);
+      addedKeys.push(seasonStartKey);
+    }
+
+    // 2. Post-Match Press Conference (ONLY on post_match phase — e.g. Monday after Sunday match!)
+    if (activePhase === 'post_match' && prevEv) {
+      let playedFixture = null;
+      let postOpp = null;
+      let postIsHome = true;
+      let postComp = leagueState.leagueName || 'League';
+      let postStage = null;
+      let postKey = null;
+
+      if (prevEv.type === 'league') {
+        const prevFixtures = leagueState.fixtures?.[(prevEv.index || currRound - 1) - 1];
+        const f = prevFixtures?.find(m => m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          playedFixture = f;
+          postIsHome = f.homeId === leagueState.playerTeamId;
+          postOpp = (leagueState.teams || []).find(t => t.idnum === (postIsHome ? f.awayId : f.homeId));
+          postKey = `press_post_${seasonStr}_league_r${prevEv.index}_${f.homeId}_${f.awayId}`;
+        }
+      } else if ((prevEv.type === 'domestic_cup' || prevEv.isDomesticCup) && leagueState.domesticCupState) {
+        const dc = leagueState.domesticCupState;
+        const stArr = dc.knockoutState?.[prevEv.stage] || [];
+        const f = stArr.find(m => m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          playedFixture = f;
+          postIsHome = f.homeId === leagueState.playerTeamId;
+          const oppId = postIsHome ? f.awayId : f.homeId;
+          postOpp = (dc.participatingTeams || []).find(t => t.idnum === oppId) || (leagueState.teams || []).find(t => t.idnum === oppId);
+          postComp = dc.cupName || 'Domestic Cup';
+          postStage = CUP_STAGE_NAMES?.[prevEv.stage] || prevEv.stage;
+          postKey = `press_post_${seasonStr}_domcup_${prevEv.stage}_${f.homeId}_${f.awayId}`;
+        }
+      } else if (prevEv.type === 'europe' && leagueState.europeanCupState) {
+        const ec = leagueState.europeanCupState;
+        const epId = ec.europeanPlayerTeamId;
+        const toCamel = (str) => String(str || '').replace(/_([a-z0-9])/g, (g) => g[1].toUpperCase());
+        let f = null;
+        if (prevEv.stage === 'group_stage' || prevEv.stage === 'league_stage') {
+          f = ec.fixtures?.[(prevEv.matchday || 1) - 1]?.find(m => m.played && (m.homeId === epId || m.awayId === epId));
+        } else {
+          const kKey = toCamel(prevEv.stage) + (prevEv.stage !== 'final' ? `Leg${prevEv.matchday || 1}` : '');
+          f = ec.knockoutState?.[kKey]?.find(m => m.played && (m.homeId === epId || m.awayId === epId));
+        }
+        if (f) {
+          playedFixture = f;
+          postIsHome = f.homeId === epId;
+          postOpp = (ec.teams || []).find(t => t.idnum === (postIsHome ? f.awayId : f.homeId));
+          postComp = (leagueState.europeanCup || 'European Cup').toUpperCase();
+          postStage = prevEv.stage ? prevEv.stage.replace(/_/g, ' ').toUpperCase() : null;
+          postKey = `press_post_${seasonStr}_euro_${prevEv.stage}_${prevEv.matchday || 1}_${f.homeId}_${f.awayId}`;
+        }
+      }
+
+      if (playedFixture && postOpp && postKey && !existingKeys.has(postKey)) {
+        const pGoals = postIsHome ? playedFixture.homeScore : playedFixture.awayScore;
+        const oGoals = postIsHome ? playedFixture.awayScore : playedFixture.homeScore;
+        const postDateLabel = prevEv.postMatchDate
+          ? formatCalendarDate(prevEv.postMatchDate, false)
+          : (postStage ? `Post-${postStage}` : `After Round ${Math.max(1, currRound - 1)}`);
+        const postPc = generatePostMatchPressConference({
+          pressKey: postKey,
+          teamName: pTeam.name,
+          managerName: mgrName,
+          opponentName: postOpp.name,
+          opponentManager: getOppManagerName(postOpp),
+          playerGoals: pGoals,
+          opponentGoals: oGoals,
+          isHome: postIsHome,
+          competitionName: postComp,
+          country: countryName,
+          round: currRound,
+          dateStr: postDateLabel,
+          stageName: postStage,
+          playerRating: teamRatingAvg(pTeam),
+          oppRating: teamRatingAvg(postOpp),
+          topScorerName: starPlayerName
+        });
+        newPressItems.push(postPc);
+        addedKeys.push(postKey);
+      }
+    }
+
+    // 3. Pre-Match Press Conference (ONLY on pre_match or matchday phase — e.g. Saturday before Sunday match!)
+    if (!seasonDone && (activePhase === 'pre_match' || activePhase === 'matchday') && currEv) {
+      let nextOpp = null;
+      let nextIsHome = true;
+      let nextComp = leagueState.leagueName || 'League';
+      let nextStage = null;
+      let nextIsKnockout = false;
+      let preKey = null;
+
+      if (currEv.type === 'league') {
+        const rf = leagueState.fixtures?.[(currEv.index || currRound) - 1];
+        const f = rf?.find(m => !m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          nextIsHome = f.homeId === leagueState.playerTeamId;
+          nextOpp = (leagueState.teams || []).find(t => t.idnum === (nextIsHome ? f.awayId : f.homeId));
+          preKey = `press_pre_${seasonStr}_league_r${currEv.index}_${f.homeId}_${f.awayId}`;
+        }
+      } else if ((currEv.type === 'domestic_cup' || currEv.isDomesticCup) && leagueState.domesticCupState) {
+        const dc = leagueState.domesticCupState;
+        const f = (dc.knockoutState?.[currEv.stage] || []).find(m => !m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          nextIsHome = f.homeId === leagueState.playerTeamId;
+          const oppId = nextIsHome ? f.awayId : f.homeId;
+          nextOpp = (dc.participatingTeams || []).find(t => t.idnum === oppId) || (leagueState.teams || []).find(t => t.idnum === oppId);
+          nextComp = dc.cupName || 'Domestic Cup';
+          nextStage = CUP_STAGE_NAMES?.[currEv.stage] || currEv.stage;
+          nextIsKnockout = true;
+          preKey = `press_pre_${seasonStr}_domcup_${currEv.stage}_${f.homeId}_${f.awayId}`;
+        }
+      } else if (currEv.type === 'europe' && leagueState.europeanCupState) {
+        const ec = leagueState.europeanCupState;
+        const epId = ec.europeanPlayerTeamId;
+        const toCamel = (str) => String(str || '').replace(/_([a-z0-9])/g, (g) => g[1].toUpperCase());
+        let f = null;
+        if (currEv.stage === 'group_stage' || currEv.stage === 'league_stage') {
+          f = ec.fixtures?.[(currEv.matchday || 1) - 1]?.find(m => !m.played && (m.homeId === epId || m.awayId === epId));
+        } else {
+          const kKey = toCamel(currEv.stage) + (currEv.stage !== 'final' ? `Leg${currEv.matchday || 1}` : '');
+          f = ec.knockoutState?.[kKey]?.find(m => !m.played && (m.homeId === epId || m.awayId === epId));
+          nextIsKnockout = true;
+        }
+        if (f) {
+          nextIsHome = f.homeId === epId;
+          nextOpp = (ec.teams || []).find(t => t.idnum === (nextIsHome ? f.awayId : f.homeId));
+          nextComp = (leagueState.europeanCup || 'European Cup').toUpperCase();
+          nextStage = currEv.stage ? currEv.stage.replace(/_/g, ' ').toUpperCase() : null;
+          preKey = `press_pre_${seasonStr}_euro_${currEv.stage}_${currEv.matchday || 1}_${f.homeId}_${f.awayId}`;
+        }
+      } else if (currEv.type === 'europe_qualifier' && leagueState.europeanQualifierState?.opponent) {
+        nextOpp = leagueState.europeanQualifierState.opponent;
+        nextIsHome = currEv.leg === 1;
+        nextComp = (leagueState.europeanCup || 'European Cup').toUpperCase();
+        nextStage = `Playoff Leg ${currEv.leg || 1}`;
+        nextIsKnockout = true;
+        preKey = `press_pre_${seasonStr}_euroqual_leg${currEv.leg || 1}_${nextOpp.name}`.replace(/\s+/g, '_').toLowerCase();
+      }
+
+      if (nextOpp && preKey && !existingKeys.has(preKey)) {
+        const preDateLabel = currEv.preMatchDate
+          ? formatCalendarDate(currEv.preMatchDate, false)
+          : (nextStage ? `Pre-${nextStage}` : `Pre-Round ${currRound}`);
+        const prePc = generatePreMatchPressConference({
+          pressKey: preKey,
+          teamName: pTeam.name,
+          managerName: mgrName,
+          opponentName: nextOpp.name,
+          opponentManager: getOppManagerName(nextOpp),
+          isHome: nextIsHome,
+          competitionName: nextComp,
+          country: countryName,
+          round: currRound,
+          dateStr: preDateLabel,
+          playerRating: teamRatingAvg(pTeam),
+          oppRating: teamRatingAvg(nextOpp),
+          isKnockout: nextIsKnockout,
+          stageName: nextStage,
+          starPlayer: starPlayerName,
+          injuredPlayer: injuredPlayerName
+        });
+        newPressItems.push(prePc);
+        addedKeys.push(preKey);
+      }
+    }
+
+    if (calendarUpgraded || phaseChanged || newPressItems.length > 0) {
+      const updatedFeed = newPressItems.length > 0
+        ? appendAndPruneNews(leagueState.newsFeed || [], newPressItems, currRound)
+        : (leagueState.newsFeed || []);
+      const updatedKeys = addedKeys.length > 0
+        ? Array.from(new Set([...(leagueState.pressKeysGenerated || []), ...addedKeys]))
+        : (leagueState.pressKeysGenerated || []);
+      const updatedState = {
+        ...leagueState,
+        calendar: workingCal,
+        calendarPhase: activePhase,
+        calendarPhaseIndex: calIdx,
+        newsFeed: updatedFeed,
+        pressKeysGenerated: updatedKeys
+      };
+      setLeagueState(updatedState);
+      localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+    }
+  }, [leagueState]);
+
   if (!leagueState) return <div className="Match team-select-container"><div className="empty-kit-slot">...</div></div>;
 
   const {
@@ -4492,6 +4785,74 @@ export default function LeagueDashboard() {
     localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
   };
 
+  const handleCompletePressConference = (newsId, result) => {
+    if (!leagueState || !leagueState.newsFeed) return;
+    const targetItem = leagueState.newsFeed.find(item => item.id === newsId);
+    if (!targetItem?.pressConference || targetItem.pressConference.attended) return;
+
+    const fanDelta = Number(result?.fanDeltaApplied || 0);
+    const boardDelta = Number(result?.boardDeltaApplied || 0);
+    const prevFan = leagueState.fanConfidence !== undefined ? leagueState.fanConfidence : 50;
+    const nextFan = Math.max(0, Math.min(100, prevFan + fanDelta));
+    const prevBoardDelta = Number(leagueState.pressBoardDelta || 0);
+    const nextBoardDelta = Math.max(-10, Math.min(10, prevBoardDelta + boardDelta));
+
+    const updatedNewsFeed = leagueState.newsFeed.map(item => {
+      if (item.id !== newsId || !item.pressConference) return item;
+      return {
+        ...item,
+        isRead: true,
+        pressConference: {
+          ...item.pressConference,
+          attended: Boolean(result?.attended),
+          declined: Boolean(result?.declined),
+          summaryQuotes: result?.summaryQuotes || [],
+          fanDeltaApplied: fanDelta,
+          boardDeltaApplied: boardDelta
+        }
+      };
+    });
+
+    const updatedState = {
+      ...leagueState,
+      fanConfidence: nextFan,
+      pressBoardDelta: nextBoardDelta,
+      newsFeed: updatedNewsFeed
+    };
+    setLeagueState(updatedState);
+    localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+  };
+
+  // Advance the event-driven FM calendar: season_launch / post_match -> pre_match -> matchday
+  const handleAdvanceCalendarPhase = () => {
+    if (!leagueState) return;
+    const currPhase = leagueState.calendarPhase || 'pre_match';
+    let nextPhase = 'matchday';
+    if (currPhase === 'season_launch' || currPhase === 'post_match') {
+      nextPhase = 'pre_match';
+    } else if (currPhase === 'pre_match') {
+      nextPhase = 'matchday';
+    } else {
+      setOfficeTab('home');
+      return;
+    }
+    const updatedState = {
+      ...leagueState,
+      calendarPhase: nextPhase,
+      calendarPhaseIndex: leagueState.calendarIndex || 0
+    };
+    setLeagueState(updatedState);
+    localStorage.setItem("retro_league_career", JSON.stringify(updatedState));
+    if (nextPhase === 'matchday') {
+      setOfficeTab('home');
+    } else if (nextPhase === 'pre_match') {
+      setOfficeTab('news');
+    }
+  };
+
+  const activeCalendarView = resolveActiveCalendarView(leagueState);
+  const isMatchdayReady = !activeCalendarView || activeCalendarView.isSeasonOver || activeCalendarView.phase === 'matchday';
+
   const simulateDomesticCupRound = () => {
     let stateCopy = JSON.parse(JSON.stringify(leagueState));
     if (!stateCopy || !stateCopy.domesticCupState) return;
@@ -5189,6 +5550,130 @@ export default function LeagueDashboard() {
         })}
       </div>
 
+      {/* Football Manager Live Date, Upcoming Schedule & Continue Bar */}
+      {!leagueState.isUnemployed && !leagueState.isSacked && activeCalendarView && activeCalendarView.formattedDate && (
+        <div style={{
+          width: '100%',
+          maxWidth: '1100px',
+          margin: '0 auto 14px',
+          padding: '10px 16px',
+          borderRadius: '10px',
+          background: 'linear-gradient(90deg, rgba(12, 20, 36, 0.92), rgba(16, 28, 48, 0.92))',
+          border: '1px solid rgba(0, 229, 255, 0.22)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+          boxSizing: 'border-box',
+          boxShadow: '0 6px 20px rgba(0, 0, 0, 0.35)'
+        }}>
+          {/* Row 1: Current Live Date + Phase + Window (Left) & Continue Button (Right) */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', width: '100%' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <div style={{
+                padding: '5px 11px',
+                borderRadius: '7px',
+                background: 'rgba(0, 0, 0, 0.5)',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                fontFamily: 'Orbitron',
+                fontSize: '12px',
+                fontWeight: 'bold',
+                color: '#fff',
+                letterSpacing: '0.6px'
+              }}>
+                📅 {activeCalendarView.formattedDate.toUpperCase()}
+              </div>
+              <span style={{
+                padding: '4px 9px',
+                borderRadius: '6px',
+                background: `${activeCalendarView.phaseColor}1a`,
+                border: `1px solid ${activeCalendarView.phaseColor}66`,
+                color: activeCalendarView.phaseColor,
+                fontFamily: 'Orbitron',
+                fontSize: '9.5px',
+                fontWeight: 'bold',
+                letterSpacing: '0.6px'
+              }}>
+                {activeCalendarView.phaseIcon} {activeCalendarView.phaseLabel}
+              </span>
+              <span style={{
+                padding: '4px 8px',
+                borderRadius: '6px',
+                background: activeCalendarView.transferWindow.open ? 'rgba(0, 255, 100, 0.1)' : 'rgba(148, 163, 184, 0.1)',
+                border: `1px solid ${activeCalendarView.transferWindow.open ? 'rgba(0, 255, 100, 0.35)' : 'rgba(148, 163, 184, 0.25)'}`,
+                color: activeCalendarView.transferWindow.open ? '#00ff64' : '#94a3b8',
+                fontFamily: 'Orbitron',
+                fontSize: '8.5px',
+                fontWeight: 'bold'
+              }}>
+                {activeCalendarView.transferWindow.open ? '🟢' : '🔒'} {activeCalendarView.transferWindow.label}
+              </span>
+            </div>
+
+            {!activeCalendarView.isSeasonOver && (
+              <button
+                type="button"
+                onClick={handleAdvanceCalendarPhase}
+                style={{
+                  padding: '7px 14px',
+                  borderRadius: '7px',
+                  background: activeCalendarView.phase === 'matchday'
+                    ? 'linear-gradient(135deg, rgba(0, 255, 100, 0.25), rgba(0, 200, 83, 0.25))'
+                    : 'linear-gradient(135deg, rgba(0, 145, 255, 0.35), rgba(0, 229, 255, 0.35))',
+                  border: activeCalendarView.phase === 'matchday' ? '1px solid #00ff64' : '1px solid #00e5ff',
+                  color: activeCalendarView.phase === 'matchday' ? '#00ff64' : '#ffffff',
+                  fontFamily: 'Orbitron',
+                  fontSize: '10px',
+                  fontWeight: 'bold',
+                  letterSpacing: '0.8px',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                  boxShadow: activeCalendarView.phase === 'matchday' ? '0 0 12px rgba(0,255,100,0.25)' : '0 0 12px rgba(0,229,255,0.25)'
+                }}
+              >
+                {activeCalendarView.phase === 'season_launch' || activeCalendarView.phase === 'post_match'
+                  ? `▶ CONTINUE TO PRE-MATCH (${formatShortCalendarDate(activeCalendarView.upcomingEvents[0]?.preMatchDate).toUpperCase()})`
+                  : (activeCalendarView.phase === 'pre_match'
+                    ? `▶ CONTINUE TO MATCHDAY (${activeCalendarView.nextMatchFormatted.toUpperCase()})`
+                    : `⚽ MATCHDAY (${activeCalendarView.nextMatchFormatted.toUpperCase()})`)}
+              </button>
+            )}
+          </div>
+
+          {/* Row 2: Upcoming Real Dates Mini-Strip */}
+          {!activeCalendarView.isSeasonOver && activeCalendarView.upcomingEvents.length > 0 && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', paddingTop: '6px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+              <span style={{ fontSize: '8.5px', fontFamily: 'Orbitron', color: '#64748b', letterSpacing: '0.8px' }}>
+                UPCOMING:
+              </span>
+              {activeCalendarView.upcomingEvents.slice(0, 4).map((uEv, uIdx) => {
+                const tag = uEv.type === 'europe' || uEv.type === 'europe_qualifier'
+                  ? (leagueState.europeanCup || 'EUR').toUpperCase()
+                  : ((uEv.type === 'domestic_cup' || uEv.isDomesticCup) ? 'CUP' : `R${uEv.index || ''}`);
+                const isNext = uIdx === 0;
+                return (
+                  <span
+                    key={`cal_up_${uIdx}_${uEv.matchDate}`}
+                    style={{
+                      padding: '3px 8px',
+                      borderRadius: '5px',
+                      background: isNext ? 'rgba(0, 229, 255, 0.12)' : 'rgba(255, 255, 255, 0.03)',
+                      border: isNext ? '1px solid rgba(0, 229, 255, 0.35)' : '1px solid rgba(255, 255, 255, 0.07)',
+                      fontSize: '9px',
+                      fontFamily: 'Orbitron',
+                      color: isNext ? '#e2e8f0' : '#94a3b8',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    <strong style={{ color: isNext ? '#00e5ff' : '#cbd5e1' }}>{uEv.formattedDate}</strong> • {tag}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {officeTab === "jobs" && (
         <WorldJobsPanel
           leagueState={leagueState}
@@ -5208,6 +5693,7 @@ export default function LeagueDashboard() {
           onSelectTab={(tabId) => setOfficeTab(tabId)}
           onMarkRead={handleMarkNewsRead}
           onMarkAllRead={handleMarkAllNewsRead}
+          onCompletePressConference={handleCompletePressConference}
         />
       )}
 
@@ -6261,21 +6747,48 @@ export default function LeagueDashboard() {
                           SIMULATE MIDWEEK ROUND ➔
                         </button>
                       ) : (
-                        <div style={{ display: 'flex', width: '95%', gap: '10px', justifyContent: 'center' }}>
-                          <button
-                            className="match-control-btn kickoff-theme-btn glowing-btn pulse"
-                            style={{ flex: 1, background: 'linear-gradient(135deg, #0091ff, #00e5ff)', borderColor: '#00e5ff' }}
-                            onClick={handleKickOff}
-                          >
-                            {isSouthAmerica ? "ENTER CONTINENTAL STAGE ➔" : "ENTER EUROPEAN STAGE ➔"}
-                          </button>
-                          <button
-                            className="match-control-btn"
-                            style={{ width: '35%', fontSize: '11px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.02)', color: '#aaa', cursor: 'pointer' }}
-                            onClick={handleSimulateRound}
-                          >
-                            SIM ROUND
-                          </button>
+                        <div style={{ display: 'flex', flexDirection: 'column', width: '95%', gap: '6px', alignItems: 'center' }}>
+                          <div style={{ display: 'flex', width: '100%', gap: '10px', justifyContent: 'center' }}>
+                            <button
+                              className={isMatchdayReady ? "match-control-btn kickoff-theme-btn glowing-btn pulse" : "match-control-btn"}
+                              disabled={!isMatchdayReady}
+                              title={!isMatchdayReady ? `Available on Matchday (${activeCalendarView?.nextMatchFormatted})` : ''}
+                              style={{
+                                flex: 1,
+                                background: isMatchdayReady ? 'linear-gradient(135deg, #0091ff, #00e5ff)' : 'rgba(255,255,255,0.04)',
+                                borderColor: isMatchdayReady ? '#00e5ff' : 'rgba(255,255,255,0.12)',
+                                color: isMatchdayReady ? undefined : '#64748b',
+                                opacity: isMatchdayReady ? 1 : 0.45,
+                                cursor: isMatchdayReady ? 'pointer' : 'not-allowed'
+                              }}
+                              onClick={() => { if (isMatchdayReady) handleKickOff(); }}
+                            >
+                              {isMatchdayReady
+                                ? (isSouthAmerica ? "ENTER CONTINENTAL STAGE ➔" : "ENTER EUROPEAN STAGE ➔")
+                                : `🔒 MATCHDAY: ${activeCalendarView?.nextMatchFormatted?.toUpperCase()}`}
+                            </button>
+                            <button
+                              className="match-control-btn"
+                              disabled={!isMatchdayReady}
+                              style={{
+                                width: '35%',
+                                fontSize: '11px',
+                                border: '1px solid rgba(255,255,255,0.2)',
+                                background: 'rgba(255,255,255,0.02)',
+                                color: isMatchdayReady ? '#aaa' : '#555',
+                                opacity: isMatchdayReady ? 1 : 0.4,
+                                cursor: isMatchdayReady ? 'pointer' : 'not-allowed'
+                              }}
+                              onClick={() => { if (isMatchdayReady) handleSimulateRound(); }}
+                            >
+                              SIM ROUND
+                            </button>
+                          </div>
+                          {!isMatchdayReady && (
+                            <span style={{ fontSize: '10px', color: '#94a3b8', fontFamily: 'Orbitron' }}>
+                              Use ▶ CONTINUE above to advance to Matchday
+                            </span>
+                          )}
                         </div>
                       )}
                     </>
@@ -6367,30 +6880,58 @@ export default function LeagueDashboard() {
                           {isDomesticCupNext ? "SIMULATE CUP ROUND ➔" : "SIMULATE ROUND ➔"}
                         </button>
                       ) : (
-                        <div style={{ display: 'flex', width: '95%', gap: '10px', justifyContent: 'center' }}>
-                          <button
-                            className="match-control-btn kickoff-theme-btn glowing-btn pulse"
-                            style={{
-                              flex: 1,
-                              background: isEuropeanQualifierNext
-                                ? 'linear-gradient(135deg, #ffb300, #ffd700)'
-                                : (isDomesticCupNext ? 'linear-gradient(135deg, #ff0055, #ff4081)' : undefined),
-                              borderColor: isEuropeanQualifierNext ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : undefined),
-                              color: isEuropeanQualifierNext ? '#121217' : undefined
-                            }}
-                            onClick={handleKickOff}
-                          >
-                            {isEuropeanQualifierNext
-                              ? `PLAY QUALIFIER LEG ${currentEvent.leg} ➔`
-                              : (isDomesticCupNext ? `PLAY CUP MATCH ➔` : `PLAY ROUND ${currentEvent.index}`)}
-                          </button>
-                          <button
-                            className="match-control-btn"
-                            style={{ width: '35%', fontSize: '11px', border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.02)', color: '#aaa', cursor: 'pointer' }}
-                            onClick={handleSimulateRound}
-                          >
-                            {isEuropeanQualifierNext ? "SIM LEG" : "SIM ROUND"}
-                          </button>
+                        <div style={{ display: 'flex', flexDirection: 'column', width: '95%', gap: '6px', alignItems: 'center' }}>
+                          <div style={{ display: 'flex', width: '100%', gap: '10px', justifyContent: 'center' }}>
+                            <button
+                              className={isMatchdayReady ? "match-control-btn kickoff-theme-btn glowing-btn pulse" : "match-control-btn"}
+                              disabled={!isMatchdayReady}
+                              title={!isMatchdayReady ? `Available on Matchday (${activeCalendarView?.nextMatchFormatted})` : ''}
+                              style={{
+                                flex: 1,
+                                background: isMatchdayReady
+                                  ? (isEuropeanQualifierNext
+                                    ? 'linear-gradient(135deg, #ffb300, #ffd700)'
+                                    : (isDomesticCupNext ? 'linear-gradient(135deg, #ff0055, #ff4081)' : undefined))
+                                  : 'rgba(255,255,255,0.04)',
+                                borderColor: isMatchdayReady
+                                  ? (isEuropeanQualifierNext ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : undefined))
+                                  : 'rgba(255,255,255,0.12)',
+                                color: isMatchdayReady
+                                  ? (isEuropeanQualifierNext ? '#121217' : undefined)
+                                  : '#64748b',
+                                opacity: isMatchdayReady ? 1 : 0.45,
+                                cursor: isMatchdayReady ? 'pointer' : 'not-allowed'
+                              }}
+                              onClick={() => { if (isMatchdayReady) handleKickOff(); }}
+                            >
+                              {isMatchdayReady
+                                ? (isEuropeanQualifierNext
+                                  ? `PLAY QUALIFIER LEG ${currentEvent.leg} ➔`
+                                  : (isDomesticCupNext ? `PLAY CUP MATCH ➔` : `PLAY ROUND ${currentEvent.index}`))
+                                : `🔒 MATCHDAY: ${activeCalendarView?.nextMatchFormatted?.toUpperCase()}`}
+                            </button>
+                            <button
+                              className="match-control-btn"
+                              disabled={!isMatchdayReady}
+                              style={{
+                                width: '35%',
+                                fontSize: '11px',
+                                border: '1px solid rgba(255,255,255,0.2)',
+                                background: 'rgba(255,255,255,0.02)',
+                                color: isMatchdayReady ? '#aaa' : '#555',
+                                opacity: isMatchdayReady ? 1 : 0.4,
+                                cursor: isMatchdayReady ? 'pointer' : 'not-allowed'
+                              }}
+                              onClick={() => { if (isMatchdayReady) handleSimulateRound(); }}
+                            >
+                              {isEuropeanQualifierNext ? "SIM LEG" : "SIM ROUND"}
+                            </button>
+                          </div>
+                          {!isMatchdayReady && (
+                            <span style={{ fontSize: '10px', color: '#94a3b8', fontFamily: 'Orbitron' }}>
+                              Use ▶ CONTINUE above to advance to Matchday
+                            </span>
+                          )}
                         </div>
                       )}
                     </>

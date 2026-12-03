@@ -1,22 +1,26 @@
 import React, { useState } from 'react';
 import { CATEGORY_CONFIG, getQualitativeRating } from '../utils/newsGenerator';
+import PressConferenceModal from './PressConferenceModal';
 
 export default function NewsFeed({
   newsItems = [],
   onSelectTab,
   onMarkRead,
-  onMarkAllRead
+  onMarkAllRead,
+  onCompletePressConference
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedNewsId, setSelectedNewsId] = useState(
     newsItems.length > 0 ? newsItems[0].id : null
   );
   const [searchQuery, setSearchQuery] = useState('');
+  const [activePressItem, setActivePressItem] = useState(null);
 
   // Filter items based on category and search query
   const filteredItems = newsItems.filter(item => {
     const matchesCategory =
       activeCategory === 'all' ||
+      (activeCategory === 'press' && item.category === 'press') ||
       (activeCategory === 'match' && (item.category === 'match' || item.category === 'league' || item.category === 'drama' || item.category === 'cup')) ||
       (activeCategory === 'transfer' && item.category === 'transfer') ||
       (activeCategory === 'preview' && (item.category === 'preview' || item.category === 'derby')) ||
@@ -101,6 +105,7 @@ export default function NewsFeed({
       <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
         {[
           { id: 'all', label: '🌐 ALL NEWS' },
+          { id: 'press', label: '🎙️ PRESS' },
           { id: 'match', label: '⚽ MATCHES & DRAMA' },
           { id: 'transfer', label: '💰 TRANSFERS' },
           { id: 'preview', label: '🧠 TACTICS & DERBIES' },
@@ -754,6 +759,138 @@ export default function NewsFeed({
                 })() : activeNews.body}
               </div>
 
+              {/* Press Conference Interactive Panel */}
+              {activeNews.pressConference && (() => {
+                const pc = activeNews.pressConference;
+                const handleDecline = () => {
+                  if (onCompletePressConference) {
+                    onCompletePressConference(activeNews.id, {
+                      attended: false,
+                      declined: true,
+                      summaryQuotes: [],
+                      fanDeltaApplied: 0,
+                      boardDeltaApplied: 0
+                    });
+                  }
+                };
+                return (
+                  <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
+                    padding: '14px',
+                    borderRadius: '10px',
+                    background: 'rgba(56, 189, 248, 0.08)',
+                    border: '1px solid rgba(56, 189, 248, 0.35)'
+                  }}>
+                    {pc.opponentComment && (
+                      <div style={{
+                        padding: '10px 12px',
+                        borderRadius: '8px',
+                        background: 'rgba(255, 69, 0, 0.1)',
+                        borderLeft: '3px solid #ff7043'
+                      }}>
+                        <div style={{ fontSize: '9.5px', fontFamily: 'Orbitron', color: '#ffab91', fontWeight: 'bold', marginBottom: '4px' }}>
+                          {pc.opponentComment.moodLabel || '🎙️ OPPONENT MANAGER'} • {pc.opponentComment.speaker} ({pc.opponentComment.team})
+                        </div>
+                        <div style={{ fontSize: '12.5px', color: '#f8fafc', fontStyle: 'italic', lineHeight: 1.45 }}>
+                          {pc.opponentComment.quote}
+                        </div>
+                      </div>
+                    )}
+
+                    {!pc.attended && !pc.declined && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => setActivePressItem(activeNews)}
+                          style={{
+                            background: 'linear-gradient(135deg, #0284c7, #38bdf8)',
+                            border: '1px solid #7dd3fc',
+                            borderRadius: '8px',
+                            color: '#000',
+                            fontWeight: 'bold',
+                            fontSize: '11.5px',
+                            fontFamily: 'Orbitron',
+                            padding: '10px 18px',
+                            cursor: 'pointer',
+                            boxShadow: '0 0 14px rgba(56, 189, 248, 0.35)'
+                          }}
+                        >
+                          🎙️ ATTEND PRESS CONFERENCE
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleDecline}
+                          style={{
+                            background: 'rgba(255, 255, 255, 0.05)',
+                            border: '1px solid rgba(255, 255, 255, 0.16)',
+                            borderRadius: '8px',
+                            color: '#94a3b8',
+                            fontWeight: 'bold',
+                            fontSize: '10.5px',
+                            fontFamily: 'Orbitron',
+                            padding: '10px 14px',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          SEND ASSISTANT / SKIP
+                        </button>
+                      </div>
+                    )}
+
+                    {pc.declined && !pc.attended && (
+                      <div style={{ fontSize: '11.5px', color: '#94a3b8', fontStyle: 'italic' }}>
+                        ✓ Your assistant manager handled this press conference cleanly.
+                      </div>
+                    )}
+
+                    {pc.attended && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                          <span style={{ fontSize: '11px', fontFamily: 'Orbitron', color: '#00ff64', fontWeight: 'bold' }}>
+                            ✓ PRESS CONFERENCE ATTENDED
+                          </span>
+                          <div style={{ display: 'flex', gap: '8px', fontSize: '10px', fontFamily: 'Orbitron' }}>
+                            {pc.fanDeltaApplied !== 0 && (
+                              <span style={{ color: pc.fanDeltaApplied > 0 ? '#00ff64' : '#ff6b6b' }}>
+                                ❤️ Fans {pc.fanDeltaApplied > 0 ? `+${pc.fanDeltaApplied}%` : `${pc.fanDeltaApplied}%`}
+                              </span>
+                            )}
+                            {pc.boardDeltaApplied !== 0 && (
+                              <span style={{ color: pc.boardDeltaApplied > 0 ? '#00e5ff' : '#ff6b6b' }}>
+                                💼 Board {pc.boardDeltaApplied > 0 ? `+${pc.boardDeltaApplied}%` : `${pc.boardDeltaApplied}%`}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {(pc.summaryQuotes || []).map((q, idx) => (
+                          <div
+                            key={`pc_quote_${idx}`}
+                            style={{
+                              padding: '8px 10px',
+                              borderRadius: '6px',
+                              background: 'rgba(0, 0, 0, 0.35)',
+                              border: '1px solid rgba(255, 255, 255, 0.08)'
+                            }}
+                          >
+                            <div style={{ fontSize: '9px', fontFamily: 'Orbitron', color: '#ffd700', marginBottom: '2px' }}>
+                              {q.subject} • {q.icon} {q.tone}
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#f1f5f9', fontStyle: 'italic' }}>
+                              {q.quote}
+                            </div>
+                            <div style={{ fontSize: '10.5px', color: '#94a3b8', marginTop: '2px' }}>
+                              → {q.reaction}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
               {/* Quick Jump Action Button */}
               {activeNews.actionTab && onSelectTab && (
                 <div style={{ marginTop: 'auto', paddingTop: '15px', borderTop: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'flex-end' }}>
@@ -785,6 +922,19 @@ export default function NewsFeed({
         </div>
 
       </div>
+
+      {activePressItem && (
+        <PressConferenceModal
+          newsItem={activePressItem}
+          onClose={() => setActivePressItem(null)}
+          onComplete={(newsId, result) => {
+            if (onCompletePressConference) {
+              onCompletePressConference(newsId, result);
+            }
+            setActivePressItem(null);
+          }}
+        />
+      )}
     </div>
   );
 }
