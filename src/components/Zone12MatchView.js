@@ -117,15 +117,21 @@ export default function Zone12MatchView({
       phase.includes('GK LONG') ||
       phase.includes('LONG BALL');
 
-    // Set piece (Corner Kick or Direct Free Kick): place ball at exact corner/FK spot first, then swing into box!
-    if ((setPieceType === 'corner' || setPieceType === 'free_kick') && Array.isArray(lastZoneResult.zonePath) && lastZoneResult.zonePath.length >= 2) {
+    // Stage 1 of Set piece (Corner Kick or Direct Free Kick): place ball at exact corner/FK spot first, then swing into box!
+    // Stage 2 (setPieceDelivered: true): ball is already in the box (d2/a2), keep it there while the finish resolves.
+    if (
+      !lastZoneResult.setPieceDelivered &&
+      (setPieceType === 'corner' || setPieceType === 'free_kick') &&
+      Array.isArray(lastZoneResult.zonePath) &&
+      lastZoneResult.zonePath.length >= 2
+    ) {
       const spStart = lastZoneResult.zonePath[0];
       const spEnd = lastZoneResult.zonePath[lastZoneResult.zonePath.length - 1];
       if (ZONE_COORDS[spStart] && ZONE_COORDS[spEnd]) {
         setDisplayZone(spStart);
         const tid = setTimeout(() => {
           setDisplayZone(spEnd);
-        }, 420);
+        }, 380);
         timersRef.current.push(tid);
         return () => {
           timersRef.current.forEach((t) => clearTimeout(t));
@@ -139,6 +145,8 @@ export default function Zone12MatchView({
       // Step 1: ensure ball travels from previous spot -> startZone -> secondZone (if passed)
       const sZone = lastZoneResult.startZone || activeZone;
       targetPath = activeZone !== sZone ? [sZone, activeZone] : [activeZone];
+    } else if (Array.isArray(lastZoneResult.zonePath) && lastZoneResult.zonePath.length >= 2 && !lastZoneResult.setPieceDelivered) {
+      targetPath = lastZoneResult.zonePath;
     } else {
       targetPath = [activeZone];
     }

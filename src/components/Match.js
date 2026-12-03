@@ -1448,6 +1448,7 @@ export default function Match() {
   const [hasAwayChance, setHasAwayChance] = useState(false);
   const [hasHomeScoreChance, setHasHomeScoreChance] = useState(false);
   const [hasAwayScoreChance, setHasAwayScoreChance] = useState(false);
+  const [pendingSetPiece, setPendingSetPiece] = useState(null);
 
   const [showGoalFlash, setShowGoalFlash] = useState(false);
   const [goalSubtitle, setGoalSubtitle] = useState("");
@@ -2486,6 +2487,7 @@ export default function Match() {
     setHasAwayChance(false);
     setHasHomeScoreChance(false);
     setHasAwayScoreChance(false);
+    setPendingSetPiece(null);
     setBallPosition("center");
 
     if (engineMode === ENGINE_MODE_ZONES_12 && zoneRes) {
@@ -2679,16 +2681,45 @@ export default function Match() {
       return;
     }
 
-    // Dynamic pacing: grant extra time during key attack build-ups and goal chances so commentary can be comfortably read
+    // Dynamic pacing: grant extra time during key attack build-ups, set-piece deliveries, and goal chances
     let stepDelay = simSpeed;
-    if (hasHomeScoreChance || hasAwayScoreChance) {
+    if (pendingSetPiece) {
+      stepDelay = Math.round(simSpeed * 1.25);
+    } else if (hasHomeScoreChance || hasAwayScoreChance) {
       stepDelay = Math.round(simSpeed * 1.3);
     } else if (hasHomeChance || hasAwayChance) {
       stepDelay = Math.round(simSpeed * 1.15);
     }
 
     const timer = setTimeout(() => {
-      if (hasHomeScoreChance) {
+      if (pendingSetPiece) {
+        const sp = pendingSetPiece;
+        setPendingSetPiece(null);
+        const spData = sp.data;
+        updateZone12RollDisplay(spData.step, sp.side);
+        setLastZone12Result({
+          ...sp.zoneRes,
+          isSetPiece: sp.kind,
+          setPieceDelivered: true,
+          zonePath: [spData.boxZone],
+          activeZone: spData.boxZone,
+          steps: [...(sp.zoneRes.steps || []), spData.step],
+          isGoal: spData.isGoal,
+          scorer: spData.scorer,
+          assister: spData.assister || null
+        });
+        logEvent(
+          spData.log.text,
+          spData.isGoal ? "goal" : (spData.isOnTarget ? "save" : "info"),
+          spData.isGoal ? sp.side : sp.defSide
+        );
+        if (spData.isGoal) {
+          applyZone12Goal({ attackingSide: sp.side, scorer: spData.scorer, assister: spData.assister || null });
+        } else {
+          setBallPosition("center");
+        }
+        finalizePendingWhistleIfStoppageDone();
+      } else if (hasHomeScoreChance) {
         handleHomeScoreChance();
       } else if (hasAwayScoreChance) {
         handleAwayScoreChance();
@@ -2716,6 +2747,7 @@ export default function Match() {
     hasAwayChance,
     hasHomeScoreChance,
     hasAwayScoreChance,
+    pendingSetPiece,
     simSpeed
   ]);
 
@@ -3440,15 +3472,18 @@ export default function Match() {
       forcedOffender: step2.defenderPlayer ? { player: step2.defenderPlayer, slotId: step2.defenderSlotId } : null
     });
 
-      const hasStep3 = zoneRes.steps.length >= 3;
+    const hasStep3 = zoneRes.steps.length >= 3;
     if (hasStep3 && step2.success) {
-      const boxPreviewZone = step2.zone || zoneRes.zonePath[zoneRes.zonePath.length - 1] || zoneRes.activeZone;
-      const step2Idx = zoneRes.zonePath.indexOf(boxPreviewZone);
+      // Pass / cross / dribble succeeded -> move the ball into the penalty box (d2/a2) NOW so the attacker visibly has it before Step 3!
+      const step3Zone = zoneRes.steps[2]?.zone || (isHomeAtt ? 'd2' : 'a2');
+      const deliveryPath = (step2.zone && step2.zone !== step3Zone)
+        ? [step2.zone, step3Zone]
+        : [step3Zone];
       setLastZone12Result({
         ...zoneRes,
         steps: zoneRes.steps.slice(0, 2),
-        zonePath: step2Idx >= 0 ? zoneRes.zonePath.slice(0, step2Idx + 1) : zoneRes.zonePath,
-        activeZone: boxPreviewZone,
+        zonePath: deliveryPath,
+        activeZone: step3Zone,
         isGoal: false
       });
       if (step2.stepLog) {
@@ -3472,7 +3507,7 @@ export default function Match() {
         setLastZone12Result(zoneRes);
         applyZone12Goal(zoneRes);
       } else if (defFoul) {
-        // Defensive foul in the attacking third (Step 2) -> Direct Free Kick!
+        // Defensive foul in the attacking third (Step 2) -> Direct Free Kick (Stage 1: place & curve ball; Stage 2: resolve shot/goal!)
         const attTeamName = teamid[attKey]?.name || 'Attacker';
         const defTeamName = teamid[defKey]?.name || 'Defender';
         const fkTaker = isHomeAtt ? zoneRes.homeFreeKickTaker : zoneRes.awayFreeKickTaker;
@@ -3486,25 +3521,18 @@ export default function Match() {
           defTeamName,
           minute: Math.max(1, clockStateRef.current.time)
         });
-        updateZone12RollDisplay(fkRes.step, side);
         setLastZone12Result({
           ...zoneRes,
           isSetPiece: 'free_kick',
+          setPieceDelivered: false,
           zonePath: fkRes.zonePath,
           activeZone: fkRes.boxZone,
-          steps: [...(zoneRes.steps || []), fkRes.step],
-          isGoal: fkRes.isGoal,
-          scorer: fkRes.scorer,
-          assister: null
+          isGoal: false
         });
-        logEvent(fkRes.log.text, fkRes.isGoal ? "goal" : (fkRes.isOnTarget ? "save" : "info"), fkRes.isGoal ? side : defSide);
-        if (fkRes.isGoal) {
-          applyZone12Goal({ attackingSide: side, scorer: fkRes.scorer, assister: null });
-        } else {
-          setBallPosition("center");
-        }
+        setPendingSetPiece({ kind: 'free_kick', data: fkRes, zoneRes, side, defSide });
+        return;
       } else if (zoneRes.cornerAwarded) {
-        // Long shot deflected/tipped behind -> Corner Kick!
+        // Long shot deflected/tipped behind -> Corner Kick (Stage 1: corner flag -> box delivery; Stage 2: header/goal/clearance!)
         const attTeamName = teamid[attKey]?.name || 'Attacker';
         const defTeamName = teamid[defKey]?.name || 'Defender';
         const cornerRes = resolveZone12CornerKick({
@@ -3517,24 +3545,17 @@ export default function Match() {
           defTeamName,
           minute: Math.max(1, clockStateRef.current.time)
         });
-        updateZone12RollDisplay(cornerRes.step, side);
         setLastZone12Result({
           ...zoneRes,
           isSetPiece: 'corner',
+          setPieceDelivered: false,
           zonePath: cornerRes.zonePath,
           activeZone: cornerRes.boxZone,
-          steps: [...(zoneRes.steps || []), cornerRes.step],
-          isGoal: cornerRes.isGoal,
-          scorer: cornerRes.scorer,
-          assister: cornerRes.assister
+          isGoal: false
         });
         logEvent(cornerRes.deliveryLog.text, "chance", side);
-        logEvent(cornerRes.log.text, cornerRes.isGoal ? "goal" : (cornerRes.isOnTarget ? "save" : "info"), cornerRes.isGoal ? side : defSide);
-        if (cornerRes.isGoal) {
-          applyZone12Goal({ attackingSide: side, scorer: cornerRes.scorer, assister: cornerRes.assister });
-        } else {
-          setBallPosition("center");
-        }
+        setPendingSetPiece({ kind: 'corner', data: cornerRes, zoneRes, side, defSide });
+        return;
       } else {
         setLastZone12Result(zoneRes);
         setBallPosition("center");
@@ -3662,7 +3683,7 @@ export default function Match() {
       return;
     }
 
-    // Shot deflected by DC or tipped behind by GK -> Corner Kick!
+    // Shot deflected by DC or tipped behind by GK -> Corner Kick (Stage 1: corner flag -> box delivery; Stage 2: header/goal/clearance!)
     if (zoneRes.cornerAwarded) {
       const attTeamName = teamid[attKey]?.name || 'Attacker';
       const defTeamName = teamid[defKey]?.name || 'Defender';
@@ -3676,25 +3697,16 @@ export default function Match() {
         defTeamName,
         minute: Math.max(1, clockStateRef.current.time)
       });
-      updateZone12RollDisplay(cornerRes.step, side);
       setLastZone12Result({
         ...zoneRes,
         isSetPiece: 'corner',
+        setPieceDelivered: false,
         zonePath: cornerRes.zonePath,
         activeZone: cornerRes.boxZone,
-        steps: [...(zoneRes.steps || []), cornerRes.step],
-        isGoal: cornerRes.isGoal,
-        scorer: cornerRes.scorer,
-        assister: cornerRes.assister
+        isGoal: false
       });
       logEvent(cornerRes.deliveryLog.text, "chance", side);
-      logEvent(cornerRes.log.text, cornerRes.isGoal ? "goal" : (cornerRes.isOnTarget ? "save" : "info"), cornerRes.isGoal ? side : defSide);
-      if (cornerRes.isGoal) {
-        applyZone12Goal({ attackingSide: side, scorer: cornerRes.scorer, assister: cornerRes.assister });
-      } else {
-        setBallPosition("center");
-      }
-      finalizePendingWhistleIfStoppageDone();
+      setPendingSetPiece({ kind: 'corner', data: cornerRes, zoneRes, side, defSide });
       return;
     }
 
