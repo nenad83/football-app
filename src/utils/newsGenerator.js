@@ -1535,3 +1535,258 @@ export const generateRetirementNews = ({ retirees = [], teamName, season, round 
     };
   });
 };
+
+/**
+ * Resolves a human-friendly continental competition name for news headlines.
+ */
+export const getContinentalCompetitionLabel = (europeanCup = "cl", region = "europe", season = "2004/05") => {
+  const startYr = parseInt(String(season || "2004").slice(0, 4), 10) || 2004;
+  if (region === "north_america") return "CONCACAF Champions Cup";
+  if (region === "south_america") {
+    return europeanCup === "uefa" ? "Copa Sudamericana" : "Copa Libertadores";
+  }
+  if (europeanCup === "uecl") return "UEFA Conference League";
+  if (europeanCup === "uefa") return startYr >= 2009 ? "UEFA Europa League" : "UEFA Cup";
+  return startYr >= 1992 ? "UEFA Champions League" : "European Cup";
+};
+
+/**
+ * Generates breaking news for Continental Cup Finals (win/loss) and Knockout progressions/eliminations.
+ */
+export const generateContinentalCupMatchNews = ({
+  competitionName,
+  stageName = "Final",
+  isFinal = false,
+  teamName,
+  opponentName,
+  managerName = "Manager",
+  scoreStr = "",
+  isWinner = false,
+  venueName = "",
+  round = 1
+}) => {
+  const timestamp = Date.now();
+  const venuePhrase = venueName ? ` at ${venueName}` : "";
+
+  let title = "";
+  let summary = "";
+  let body = "";
+  let categoryLabel = CATEGORY_CONFIG.cup.label;
+
+  if (isFinal) {
+    if (isWinner) {
+      categoryLabel = "🏆 CONTINENTAL CHAMPIONS";
+      title = `🏆 GLORY! ${teamName} Win the ${competitionName}!`;
+      summary = `Manager ${managerName} guides ${teamName} to a historic ${scoreStr} triumph over ${opponentName}${venuePhrase}!`;
+      body = `An unforgettable night of football${venuePhrase}! ${teamName} have defeated ${opponentName} (${scoreStr}) to lift the ${competitionName} trophy.\n\nManager ${managerName} was mobbed by players and coaching staff at the final whistle as travelling supporters erupted in celebration. This landmark triumph cements ${teamName}'s place in football history and sends the manager's reputation soaring across the continent.`;
+    } else {
+      categoryLabel = "💔 FINAL HEARTBREAK";
+      title = `💔 ${competitionName} Final Agony: ${teamName} Defeated by ${opponentName}`;
+      summary = `${teamName} fell just short${venuePhrase}, losing ${scoreStr} to ${opponentName} in the ${competitionName} Final.`;
+      body = `Bitter heartbreak${venuePhrase} as ${teamName}'s remarkable run to the ${competitionName} Final ended in a ${scoreStr} defeat to ${opponentName}.\n\nManager ${managerName} consoled visibly emotional players on the pitch before praising the squad's determination in the post-match press conference. While the trophy slipped away at the final hurdle, supporters applauded the team's heroic continental campaign.`;
+    }
+  } else if (isWinner) {
+    categoryLabel = "⭐ CONTINENTAL KNOCKOUT";
+    title = `⚡ ${teamName} Advance Past ${opponentName} in ${competitionName}!`;
+    summary = `${teamName} progress from the ${stageName} (${scoreStr}) to keep their continental dream alive.`;
+    body = `A statement knockout performance from ${teamName}! Overcoming ${opponentName} (${scoreStr}) in the ${stageName}, Manager ${managerName}'s side march confidently into the next round of the ${competitionName}.\n\nSupporters are beginning to dream of silverware as momentum builds across the squad.`;
+  } else {
+    categoryLabel = "❌ CONTINENTAL EXIT";
+    title = `❌ ${teamName} Knocked Out of ${competitionName} by ${opponentName}`;
+    summary = `${teamName}'s continental campaign ends in the ${stageName} after falling to ${opponentName} (${scoreStr}).`;
+    body = `${teamName}'s ${competitionName} adventure has come to an end in the ${stageName} following a decisive loss to ${opponentName} (${scoreStr}).\n\nManager ${managerName} admitted the dressing room was devastated after the tie, but insisted the squad must immediately refocus on domestic objectives for the remainder of the campaign.`;
+  }
+
+  return {
+    id: `news_continental_${isFinal ? "final" : "ko"}_${timestamp}`,
+    round,
+    dateStr: isFinal ? `${competitionName} Final` : stageName,
+    category: "cup",
+    categoryLabel,
+    title,
+    summary,
+    body,
+    isRead: false,
+    timestamp,
+    actionTab: "home"
+  };
+};
+
+/**
+ * Generates breaking news for Domestic League Playoff Finals (MLS Cup, Liguilla, Mata-Mata, Argentina 2025-26).
+ */
+export const generatePlayoffFinalNews = ({
+  playoffTitle,
+  trophyTitle,
+  stageLabel = "Championship Final",
+  teamName,
+  opponentName,
+  managerName = "Manager",
+  scoreStr = "",
+  userPlayed = false,
+  userWon = false,
+  winnerName = "",
+  season = "",
+  round = 1
+}) => {
+  const timestamp = Date.now();
+  let title = "";
+  let summary = "";
+  let body = "";
+  let categoryLabel = `🏆 ${String(trophyTitle || "CHAMPIONS").toUpperCase()}`;
+
+  if (userPlayed && userWon) {
+    title = `🏆 CHAMPIONS! ${teamName} Win the ${playoffTitle}!`;
+    summary = `Manager ${managerName} leads ${teamName} past ${opponentName} (${scoreStr}) to lift the ${trophyTitle}!`;
+    body = `Pure ecstasy at the final whistle! ${teamName} defeated ${opponentName} (${scoreStr}) in the ${stageLabel} to conquer the ${playoffTitle} and claim the ${trophyTitle} for the ${season} season.\n\nManager ${managerName} hailed the players' nerve under sudden-death knockout pressure as fans celebrated late into the night.`;
+  } else if (userPlayed && !userWon) {
+    categoryLabel = "💔 PLAYOFF FINAL HEARTBREAK";
+    title = `💔 ${playoffTitle} Final Heartbreak: ${teamName} Edged Out by ${opponentName}`;
+    summary = `${teamName} suffered a painful ${scoreStr} defeat to ${opponentName} in the ${stageLabel}.`;
+    body = `Agony on championship day as ${teamName} fell ${scoreStr} to ${opponentName} in the ${stageLabel} of the ${playoffTitle}.\n\nManager ${managerName} thanked the fans for their unwavering support throughout the season and vowed the squad would come back stronger next campaign.`;
+  } else {
+    title = `🏆 ${winnerName} Win the ${playoffTitle}!`;
+    summary = `${winnerName} triumphed in the ${stageLabel} to lift the ${trophyTitle}!`;
+    body = `Glory on the biggest stage! ${winnerName} conquered the ${playoffTitle} bracket to be crowned ${trophyTitle} for the ${season} campaign.`;
+  }
+
+  return {
+    id: `news_playoff_final_${timestamp}`,
+    round,
+    dateStr: stageLabel,
+    category: "cup",
+    categoryLabel,
+    title,
+    summary,
+    body,
+    isRead: false,
+    timestamp,
+    actionTab: "home"
+  };
+};
+
+/**
+ * Generates breaking news when the user is fired / sacked by their club.
+ */
+export const generateManagerSackedNews = ({
+  clubName,
+  managerName = "Manager",
+  reason = "",
+  position = null,
+  confidence = null,
+  season = "",
+  round = 1
+}) => {
+  const timestamp = Date.now();
+  const posText = position ? `sitting in ${position}${position === 1 ? "st" : (position === 2 ? "nd" : (position === 3 ? "rd" : "th"))} place` : "following a disappointing run";
+  const confText = confidence !== null && confidence !== undefined ? ` with board confidence down at ${Math.round(confidence)}%` : "";
+
+  return {
+    id: `news_sacked_${season}_${timestamp}`,
+    pressKey: `news_sacked_${season}_${clubName}`,
+    round,
+    dateStr: "Breaking News",
+    category: "board",
+    categoryLabel: "⚡ MANAGER SACKED",
+    title: `⚡ BREAKING: ${clubName} Sack Manager ${managerName}!`,
+    summary: `The board of directors at ${clubName} have terminated ${managerName}'s contract ${posText}${confText}.`,
+    body: `Shockwaves across the league today as ${clubName} officially announced the immediate dismissal of Manager ${managerName}.\n\n${reason || `With the club ${posText}${confText}, the board concluded that a change in the dugout was unavoidable.`}\n\nClub officials thanked ${managerName} briefly for their time in charge while beginning the search for a successor. ${managerName} now faces the job market to rebuild their managerial reputation.`,
+    isRead: false,
+    timestamp,
+    actionTab: "jobs"
+  };
+};
+
+/**
+ * Generates breaking news when the user signs for a new club in the off-season.
+ */
+export const generateManagerAppointedNews = ({
+  newClubName,
+  prevClubName = "",
+  managerName = "Manager",
+  country = "",
+  season = "",
+  budget = 10,
+  expectationText = "",
+  round = 1
+}) => {
+  const timestamp = Date.now();
+  const fromPhrase = prevClubName && prevClubName !== newClubName ? ` after leaving ${prevClubName}` : "";
+  const countryLabel = country ? ` (${country.charAt(0).toUpperCase() + country.slice(1)})` : "";
+
+  return {
+    id: `news_appointed_${season}_${timestamp}`,
+    round,
+    dateStr: `Pre-Season ${season}`,
+    category: "board",
+    categoryLabel: "🤝 NEW APPOINTMENT",
+    title: `🤝 BREAKING: ${newClubName} Unveil ${managerName} as New Manager!`,
+    summary: `${managerName} takes the reins at ${newClubName}${countryLabel}${fromPhrase} ahead of the ${season} season.`,
+    body: `It's official! ${newClubName} have unveiled ${managerName} as their new first-team manager${fromPhrase} for the upcoming ${season} campaign.\n\nAddressing a packed press room alongside the club chairman, ${managerName} outlined an ambitious vision for the squad. Backed by a $${Number(budget || 0).toFixed(1)}M transfer budget${expectationText ? ` and a board mandate to "${expectationText}"` : ""}, supporters are already buzzing with anticipation ahead of Matchday 1.`,
+    isRead: false,
+    timestamp: timestamp + 500,
+    actionTab: "board"
+  };
+};
+
+/**
+ * Generates breaking news for International Tournament Finals (win/loss) and Knockout eliminations.
+ */
+export const generateTournamentOutcomeNews = ({
+  cupName = "International Cup",
+  stageName = "Final",
+  isFinal = false,
+  teamName,
+  opponentName,
+  managerName = "Manager",
+  scoreStr = "",
+  isWinner = false,
+  venueName = "",
+  round = 1
+}) => {
+  const timestamp = Date.now();
+  const venuePhrase = venueName ? ` at ${venueName}` : "";
+
+  let title = "";
+  let summary = "";
+  let body = "";
+  let categoryLabel = "🏆 INTERNATIONAL CUP";
+
+  if (isFinal) {
+    if (isWinner) {
+      categoryLabel = "🏆 CHAMPIONS!";
+      title = `🏆 GLORY! ${teamName} Win ${cupName}!`;
+      summary = `Manager ${managerName} leads ${teamName} to a legendary ${scoreStr} Final victory over ${opponentName}${venuePhrase}!`;
+      body = `History has been made${venuePhrase}! ${teamName} have defeated ${opponentName} (${scoreStr}) in the ${cupName} Final to spark nationwide celebrations!\n\nManager ${managerName} lifted the golden trophy with the captain as millions celebrated back home. This triumph will be remembered for generations.`;
+    } else {
+      categoryLabel = "💔 FINAL HEARTBREAK";
+      title = `💔 ${cupName} Final Heartbreak: ${teamName} Lose to ${opponentName}`;
+      summary = `${teamName} fell ${scoreStr} to ${opponentName}${venuePhrase} in the ${cupName} Final.`;
+      body = `Tears on the pitch${venuePhrase} as ${teamName} came agonizingly close to lifting ${cupName}, falling ${scoreStr} to ${opponentName} in the Final.\n\nDespite the heartbreak, Manager ${managerName} and the national squad received a standing ovation from travelling supporters for reaching the showpiece match.`;
+    }
+  } else if (isWinner) {
+    categoryLabel = "⚡ KNOCKOUT WIN";
+    title = `⚡ ${teamName} Beat ${opponentName} to Advance in ${cupName}!`;
+    summary = `${teamName} triumph ${scoreStr} in the ${stageName}${venuePhrase} to keep their tournament dream alive.`;
+    body = `${teamName} are marching on! A gritty ${scoreStr} victory over ${opponentName} in the ${stageName}${venuePhrase} sends Manager ${managerName}'s squad through to the next stage of ${cupName}.`;
+  } else {
+    categoryLabel = "❌ ELIMINATED";
+    title = `❌ ${teamName} Knocked Out of ${cupName} in ${stageName}`;
+    summary = `${teamName}'s tournament run ends after a ${scoreStr} defeat to ${opponentName}${venuePhrase}.`;
+    body = `It's over for ${teamName} at ${cupName}. A ${scoreStr} loss to ${opponentName} in the ${stageName}${venuePhrase} brings Manager ${managerName}'s campaign to a heartbreaking halt.`;
+  }
+
+  return {
+    id: `news_tournament_${isFinal ? "final" : "ko"}_${timestamp}`,
+    round,
+    dateStr: isFinal ? `${cupName} Final` : stageName,
+    category: "cup",
+    categoryLabel,
+    title,
+    summary,
+    body,
+    isRead: false,
+    timestamp,
+    actionTab: "home"
+  };
+};

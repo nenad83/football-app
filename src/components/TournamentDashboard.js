@@ -7,13 +7,14 @@ import { updatePlayerConditionsAndInjuries } from './Match';
 import { sortGroupTable, initializeKnockouts } from "../utils/tournamentRules";
 import NewsFeed from './NewsFeed';
 import Fixtures from './Fixtures';
-import { generateInitialNews } from '../utils/newsGenerator';
+import { generateInitialNews, generateTournamentOutcomeNews } from '../utils/newsGenerator';
 import { generateSeasonStartPressConference, generatePreMatchPressConference, generatePostMatchPressConference } from '../utils/pressConferenceEngine';
 import { simulateFixture as simulateFixtureEngine } from '../utils/matchEngine';
 import { scaleStatTo10, getTeamDetailsSync } from '../data/rosters/rosterRegistry';
 import NationFlag from './NationFlag';
 import { NATIONALITIES, resolveNationality } from '../utils/nationalities';
 import { formatManagerGenderLabel, getManagerDefaultAvatarEmoji } from '../utils/managerProgression';
+import { resolveMatchVenue, isHostNationMatch } from '../data/neutralVenues';
 
 // Reuse our TeamFlag component
 const TeamFlag = ({ primaryColor, secondaryColor, size = 32 }) => {
@@ -870,8 +871,8 @@ export default function TournamentDashboard() {
       if (!f.played) {
         const h = stateCopy.teams.find(t => t.idnum === f.homeId);
         const a = stateCopy.teams.find(t => t.idnum === f.awayId);
-        
-        const { homeGoals, awayGoals } = simulateFixture(h, a);
+        const hostInfo = isHostNationMatch(stateCopy.cupId, h?.name, a?.name);
+        const { homeGoals, awayGoals } = simulateFixture(h, a, { isNeutral: !hostInfo.anyHost });
         f.homeScore = homeGoals;
         f.awayScore = awayGoals;
         f.played = true;
@@ -941,7 +942,8 @@ export default function TournamentDashboard() {
       if (!f.played) {
         const h = stateCopy.teams.find(t => t.idnum === f.homeId);
         const a = stateCopy.teams.find(t => t.idnum === f.awayId);
-        const { homeGoals, awayGoals } = simulateFixture(h, a);
+        const hostInfo = isHostNationMatch(stateCopy.cupId, h?.name, a?.name);
+        const { homeGoals, awayGoals } = simulateFixture(h, a, { isNeutral: !hostInfo.anyHost });
 
         // Knockout draws resolve with penalties
         let penHome = 0, penAway = 0;
@@ -962,6 +964,58 @@ export default function TournamentDashboard() {
     });
 
     advanceKnockoutRound(stateCopy);
+
+    // Breaking News if the Final was just simulated (or player participated in this simulated knockout round)
+    const userKoMatch = roundMatches.find(m => m.homeId === stateCopy.playerTeamId || m.awayId === stateCopy.playerTeamId);
+    const targetMatch = userKoMatch || (stage === "final" ? roundMatches[0] : null);
+    if (targetMatch) {
+      const isUserIn = Boolean(userKoMatch);
+      const isUserH = isUserIn ? targetMatch.homeId === stateCopy.playerTeamId : true;
+      const hObj = stateCopy.teams.find(t => t.idnum === targetMatch.homeId);
+      const aObj = stateCopy.teams.find(t => t.idnum === targetMatch.awayId);
+      const pGoals = isUserH ? targetMatch.homeScore : targetMatch.awayScore;
+      const oGoals = isUserH ? targetMatch.awayScore : targetMatch.homeScore;
+      const pPens = isUserH ? targetMatch.penaltyHomeScore : targetMatch.penaltyAwayScore;
+      const oPens = isUserH ? targetMatch.penaltyAwayScore : targetMatch.penaltyHomeScore;
+      const hasPens = targetMatch.homeScore === targetMatch.awayScore && (pPens + oPens > 0);
+      const hWon = targetMatch.homeScore > targetMatch.awayScore || (targetMatch.homeScore === targetMatch.awayScore && targetMatch.penaltyHomeScore > targetMatch.penaltyAwayScore);
+      const tourVenue = resolveMatchVenue({
+        isTournament: true,
+        tournamentState: { ...stateCopy, stage },
+        homeTeamName: hObj?.name,
+        awayTeamName: aObj?.name
+      });
+      const venueStr = tourVenue?.name ? (tourVenue.city ? `${tourVenue.name}, ${tourVenue.city}` : tourVenue.name) : "";
+      const stagePretty = stage.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+
+      const newsStory = isUserIn
+        ? generateTournamentOutcomeNews({
+            cupName: stateCopy.cupName || "International Cup",
+            stageName: stagePretty,
+            isFinal: stage === "final",
+            teamName: (isUserH ? hObj?.name : aObj?.name) || "Your Nation",
+            opponentName: (isUserH ? aObj?.name : hObj?.name) || "Opponent",
+            managerName: stateCopy.managerName || "Sir Alex",
+            scoreStr: `${pGoals}-${oGoals}${hasPens ? ` (${pPens}-${oPens} pens)` : ''}`,
+            isWinner: isUserH ? hWon : !hWon,
+            venueName: venueStr,
+            round: stateCopy.currentRound || 1
+          })
+        : generateTournamentOutcomeNews({
+            cupName: stateCopy.cupName || "International Cup",
+            stageName: stagePretty,
+            isFinal: true,
+            teamName: (hWon ? hObj?.name : aObj?.name) || "Champion",
+            opponentName: (hWon ? aObj?.name : hObj?.name) || "Runner-Up",
+            managerName: "National Coach",
+            scoreStr: `${hWon ? targetMatch.homeScore : targetMatch.awayScore}-${hWon ? targetMatch.awayScore : targetMatch.homeScore}${hasPens ? ` (${hWon ? targetMatch.penaltyHomeScore : targetMatch.penaltyAwayScore}-${hWon ? targetMatch.penaltyAwayScore : targetMatch.penaltyHomeScore} pens)` : ''}`,
+            isWinner: true,
+            venueName: venueStr,
+            round: stateCopy.currentRound || 1
+          });
+      stateCopy.newsFeed = [newsStory, ...(Array.isArray(stateCopy.newsFeed) ? stateCopy.newsFeed : [])];
+      localStorage.setItem("retro_tournament_state", JSON.stringify(stateCopy));
+    }
 
     // Run player condition recovery (didPlay = false) since player is eliminated
     if (playerTeamObj && playerTeamObj.name) {
@@ -1917,6 +1971,40 @@ export default function TournamentDashboard() {
                                 </>
                               )}
                             </div>
+                          </div>
+                        );
+                      })()}
+
+                      {(() => {
+                        const tourVenue = resolveMatchVenue({
+                          isTournament: true,
+                          tournamentState,
+                          homeTeamName: isHome ? playerTeamObj?.name : opponentObj?.name,
+                          awayTeamName: isHome ? opponentObj?.name : playerTeamObj?.name
+                        });
+                        if (!tourVenue?.name) return null;
+                        return (
+                          <div style={{
+                            width: '95%',
+                            padding: '6px 10px',
+                            borderRadius: '8px',
+                            background: tourVenue.isNeutral ? 'rgba(255, 215, 0, 0.08)' : 'rgba(0, 229, 255, 0.08)',
+                            border: tourVenue.isNeutral ? '1px solid rgba(255, 215, 0, 0.35)' : '1px solid rgba(0, 229, 255, 0.35)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '6px',
+                            flexWrap: 'wrap',
+                            fontSize: '10px',
+                            fontFamily: 'Orbitron',
+                            color: tourVenue.isNeutral ? '#ffd700' : '#00e5ff'
+                          }}>
+                            <span>🏟️ {tourVenue.name}{tourVenue.city ? `, ${tourVenue.city}` : ''}</span>
+                            {tourVenue.badgeLabel && (
+                              <span style={{ fontSize: '9px', opacity: 0.85 }}>
+                                • {tourVenue.isNeutral ? '⚖️ NEUTRAL VENUE' : '🏟️ HOST NATION'}
+                              </span>
+                            )}
                           </div>
                         );
                       })()}

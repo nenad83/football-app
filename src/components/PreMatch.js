@@ -9,6 +9,7 @@ import { csudRules } from '../data/csud/csudRules';
 import { concacafRules } from '../data/concacaf/concacafRules';
 import { TacticsPanel } from './MatchTactics';
 import NationFlag from './NationFlag';
+import { resolveMatchVenue } from '../data/neutralVenues';
 import {
   getSavedFormation,
   FORMATIONS,
@@ -554,7 +555,19 @@ export default function PreMatch() {
     ? (customNationality || awayDetails?.manager?.nationality || "")
     : (awayDetails?.manager?.nationality || "");
 
-  const stadiumName = homeDetails?.stadium?.name || "";
+  const venueInfo = resolveMatchVenue({
+    isLeague,
+    isEurope,
+    isTournament,
+    leagueState,
+    tournamentState,
+    homeTeamName: homeTeam?.name,
+    awayTeamName: awayTeam?.name,
+    homeStadium: homeDetails?.stadium
+  });
+  const stadiumName = venueInfo.name
+    ? (venueInfo.city ? `${venueInfo.name}, ${venueInfo.city}` : venueInfo.name)
+    : "";
 
   useEffect(() => {
     let isMounted = true;
@@ -993,7 +1006,20 @@ export default function PreMatch() {
             letterSpacing: '0.8px'
           }}>
             <span>🏟️</span>
-            <span>VENUE: <strong style={{ color: '#00ff64' }}>{stadiumName}</strong></span>
+            <span>VENUE: <strong style={{ color: venueInfo.isNeutral ? '#ffd700' : '#00ff64' }}>{stadiumName}</strong></span>
+            {venueInfo.badgeLabel && (
+              <span style={{
+                padding: '2px 7px',
+                borderRadius: '10px',
+                fontSize: '9px',
+                fontWeight: 'bold',
+                background: venueInfo.isNeutral ? 'rgba(255, 215, 0, 0.16)' : 'rgba(0, 229, 255, 0.16)',
+                border: venueInfo.isNeutral ? '1px solid rgba(255, 215, 0, 0.55)' : '1px solid rgba(0, 229, 255, 0.55)',
+                color: venueInfo.isNeutral ? '#ffd700' : '#00e5ff'
+              }}>
+                {venueInfo.isNeutral ? '⚖️ NEUTRAL VENUE' : '🏟️ HOST NATION'}
+              </span>
+            )}
           </div>
         )}
       </div>

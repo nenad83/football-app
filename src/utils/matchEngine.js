@@ -179,11 +179,16 @@ export function rollPenalty(attackStat = 3, modeOverride = null) {
 /**
  * Unified Match Simulation Helper (for background AI vs AI matches and tournaments).
  * Auto-detects 1-10 vs 1-5 stats and produces balanced historical scorelines.
+ * Accepts either a string `modeOverride` or an options object `{ mode, isNeutral }`.
  */
-export function simulateFixture(h, a, modeOverride = null) {
+export function simulateFixture(h, a, modeOrOptions = null) {
   if (!h || !a) return { homeGoals: 0, awayGoals: 0 };
 
-  const mode = modeOverride || getEngineMode();
+  const opts = (modeOrOptions && typeof modeOrOptions === 'object')
+    ? modeOrOptions
+    : { mode: modeOrOptions, isNeutral: false };
+  const mode = opts.mode || getEngineMode();
+  const isNeutral = Boolean(opts.isNeutral);
   const is10 = mode === ENGINE_MODE_D10 || (
     (h.midfield && h.midfield > 5) ||
     (a.midfield && a.midfield > 5) ||
@@ -200,7 +205,9 @@ export function simulateFixture(h, a, modeOverride = null) {
 
   const midDiff = hMid - aMid;
   const midCoeff = is10 ? 0.2 : 0.4;
-  const homeChancesExp = Math.max(1, Math.min(6, 3.8 + midDiff * midCoeff));
+  // Home advantage = 3.8 vs 3.2 out of 7 chances; Neutral venue = fair 3.5 vs 3.5
+  const baseHomeChances = isNeutral ? 3.5 : 3.8;
+  const homeChancesExp = Math.max(1, Math.min(6, baseHomeChances + midDiff * midCoeff));
   const randomShift = (Math.random() - 0.5) * 2;
   const homeChances = Math.round(homeChancesExp + randomShift);
   const awayChances = 7 - homeChances;

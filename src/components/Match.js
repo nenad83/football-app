@@ -14,6 +14,7 @@ import TeamInstructionsModal from './TeamInstructionsModal';
 import { getSubstitutionLimit, getStoppageLimit } from '../utils/matchRules';
 import { recordLiveUserMatchToProfile } from '../utils/managerProgression';
 import { advanceLeaguePlayoffBracket, getPlayoffStageDisplayName } from '../utils/leaguePlayoffEngine';
+import { resolveMatchVenue } from '../data/neutralVenues';
 import NationFlag from './NationFlag';
 import { getSavedFormation, getCPUFormation, updateTeamStatsInStorage, getFormationSlots, getIdealSlotPosition, getPositionPenalty, generateDefaultLineup, getSavedCaptain, resolveValidCaptain } from './FormationTactics';
 import { getPrebuiltRoster, getTeamDetails, getTeamDetailsSync, calculateMatchAttendance } from '../data/rosters/rosterRegistry';
@@ -48,14 +49,21 @@ import {
   getDirectRedCardCommentary
 } from './MatchCommentary';
 import { initializeKnockouts } from "../utils/tournamentRules";
-import { advanceDomesticCup } from "../utils/domesticCupGenerator";
+import { advanceDomesticCup, CUP_STAGE_NAMES } from "../utils/domesticCupGenerator";
 import { recordMatchEventsInStats } from "../utils/awardsManager";
 import {
   buildEuropeanCupSetup,
   insertEuropeanEventsIntoCalendar,
   resolveTwoLegTie
 } from "../utils/europeanQualifierHelper";
-import { appendAndPruneNews } from "../utils/newsGenerator";
+import {
+  appendAndPruneNews,
+  generateDomesticCupMatchNews,
+  generateContinentalCupMatchNews,
+  generatePlayoffFinalNews,
+  generateTournamentOutcomeNews,
+  getContinentalCompetitionLabel
+} from "../utils/newsGenerator";
 import {
   setEngineMode,
   rollMidfield,
@@ -1886,15 +1894,38 @@ export default function Match() {
     ? (customNationality || awayDetails?.manager?.nationality || "")
     : (awayDetails?.manager?.nationality || "");
 
-  const stadium = homeDetails?.stadium;
-  const stadiumName = stadium?.name || "";
-  const stadiumCapacity = stadium?.capacity || stadium?.seating || 0;
+  const venueInfo = resolveMatchVenue({
+    isLeague,
+    isEurope,
+    isTournament,
+    leagueState,
+    tournamentState,
+    homeTeamName: teamid?.[teamonename]?.name,
+    awayTeamName: teamid?.[teamtwoname]?.name,
+    homeStadium: homeDetails?.stadium
+  });
+  const stadiumName = venueInfo.name
+    ? (venueInfo.city ? `${venueInfo.name}, ${venueInfo.city}` : venueInfo.name)
+    : "";
+  const stadiumCapacity = venueInfo.capacity || 0;
 
   const attendanceInfo = useMemo(() => {
     if (!stadiumCapacity || !teamid?.[teamonename] || !teamid?.[teamtwoname]) return null;
     const seed = `${teamid[teamonename].name}_${teamid[teamtwoname].name}_${year}`;
+    if (venueInfo.badgeLabel) {
+      // Iconic neutral finals & international tournament fixtures draw near-capacity crowds (93%-100%)
+      let hash = 0;
+      for (let i = 0; i < seed.length; i += 1) {
+        hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+      }
+      const pct = 93 + (Math.abs(hash) % 8); // 93..100%
+      return {
+        attendance: Math.round((stadiumCapacity * pct) / 100),
+        percent: pct
+      };
+    }
     return calculateMatchAttendance(teamid[teamonename], teamid[teamtwoname], stadiumCapacity, seed);
-  }, [stadiumCapacity, teamid, teamonename, teamtwoname, year]);
+  }, [stadiumCapacity, teamid, teamonename, teamtwoname, year, venueInfo.badgeLabel]);
 
   const getBaseStat = (teamKey, statType) => {
     const isHome = teamKey === teamonename;
@@ -4215,6 +4246,22 @@ export default function Match() {
             leagueState.managerName
           );
 
+          if (userMatch) {
+            const pTeamObjCup = leagueState.teams.find(t => t.idnum === pId);
+            const isCupWinner = userMatch.winnerId === pId;
+            const cupStory = generateDomesticCupMatchNews({
+              cupName: leagueState.domesticCupState.cupName,
+              stageName: userMatch.stageName || CUP_STAGE_NAMES[stage] || stage,
+              userFixture: userMatch,
+              teamName: pTeamObjCup ? pTeamObjCup.name : "Your Team",
+              managerName: leagueState.managerName || "Sir Alex",
+              isWinner: isCupWinner,
+              nextStageName: CUP_STAGE_NAMES[leagueState.domesticCupState.stage],
+              round: leagueState.currentRound || 1
+            });
+            leagueState.newsFeed = appendAndPruneNews(leagueState.newsFeed, cupStory, leagueState.currentRound || 1);
+          }
+
           leagueState.calendarIndex += 1;
           justPlayedFixtures = stageMatches.map(m => ({
             homeId: m.homeId,
@@ -4289,18 +4336,29 @@ export default function Match() {
                 ? `${capCountry} Clausura Champion`
                 : (leagueState.leaguePlayoffState.trophyLabel || `${capCountry} Playoff Champion`));
 
-            leagueState.newsFeed = appendAndPruneNews(leagueState.newsFeed, {
-              id: `news_playoff_champ_${poPhase}_${Date.now()}`,
-              round: leagueState.currentRound || 1,
-              dateStr: stageLabel,
-              category: "cup",
-              categoryLabel: `🏆 ${trophyTitle.toUpperCase()}`,
-              title: `🏆 ${updatedBracket.winnerName} Win the ${updatedBracket.title}!`,
-              summary: `${updatedBracket.winnerName} triumphed in the ${stageLabel} to lift the ${trophyTitle}!`,
-              body: `Glory on the biggest stage! ${updatedBracket.winnerName} conquered the ${updatedBracket.title} bracket to be crowned ${trophyTitle} for the ${leagueState.season} campaign!`,
-              isRead: false,
-              timestamp: Date.now()
-            }, leagueState.currentRound || 1);
+            const pTeamPo = leagueState.teams.find(t => t.idnum === pId);
+            const oppTeamPo = userMatch
+              ? leagueState.teams.find(t => t.idnum === (userMatch.homeId === pId ? userMatch.awayId : userMatch.homeId))
+              : null;
+            const isHomePo = Boolean(userMatch && userMatch.homeId === pId);
+            const poScoreStr = userMatch
+              ? `${isHomePo ? userMatch.homeScore : userMatch.awayScore}-${isHomePo ? userMatch.awayScore : userMatch.homeScore}${userMatch.penaltyHomeScore !== null && userMatch.penaltyHomeScore !== undefined ? ` (${isHomePo ? userMatch.penaltyHomeScore : userMatch.penaltyAwayScore}-${isHomePo ? userMatch.penaltyAwayScore : userMatch.penaltyHomeScore} pens)` : ''}`
+              : '';
+
+            leagueState.newsFeed = appendAndPruneNews(leagueState.newsFeed, generatePlayoffFinalNews({
+              playoffTitle: updatedBracket.title,
+              trophyTitle,
+              stageLabel,
+              teamName: pTeamPo?.name || "Your Club",
+              opponentName: oppTeamPo?.name || "Opponent",
+              managerName: leagueState.managerName || "Sir Alex",
+              scoreStr: poScoreStr,
+              userPlayed: Boolean(userMatch),
+              userWon: Boolean(userMatch && userMatch.winnerId === pId),
+              winnerName: updatedBracket.winnerName,
+              season: leagueState.season,
+              round: leagueState.currentRound || 1
+            }), leagueState.currentRound || 1);
           }
 
           leagueState.calendarIndex += 1;
@@ -5558,6 +5616,51 @@ export default function Match() {
 
       stateCopy.calendarIndex += 1;
 
+      // Breaking News for Continental Finals & Decisive Knockout Ties (CL / UEL / UECL / Libertadores / Sudamericana / CONCACAF)
+      {
+        const isEuroFinal = currentEvent.stage === "final";
+        const isEuroDecisiveKo = !isEuroFinal &&
+          currentEvent.stage !== "group_stage" &&
+          currentEvent.stage !== "league_stage" &&
+          currentEvent.matchday === 2;
+
+        if (isEuroFinal || isEuroDecisiveKo) {
+          const compLabel = getContinentalCompetitionLabel(stateCopy.europeanCup, stateCopy.region, stateCopy.season);
+          const stageLabel = isEuroFinal ? `${compLabel} Final` : currentEvent.stage.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+          const pName = playerTeam?.name || "Your Club";
+          const oName = opponentTeam?.name || "Opponent";
+          const hasPens = (scorehome === scoreaway) && (homepenalty + awaypenalty > 0);
+          const pPens = isPlayerHome ? homepenalty : awaypenalty;
+          const oPens = isPlayerHome ? awaypenalty : homepenalty;
+
+          let tieWon = false;
+          let scoreText = `${playerGoals}-${opponentGoals}`;
+          if (isEuroFinal) {
+            tieWon = playerGoals > opponentGoals || (playerGoals === opponentGoals && (penaltyWinner === pId || pPens > oPens));
+            if (hasPens) scoreText += ` (${pPens}-${oPens} pens)`;
+          } else {
+            const pAgg = isPlayerHome ? (scorehome + (leg1AwayScore || 0)) : (scoreaway + (leg1HomeScore || 0));
+            const oAgg = isPlayerHome ? (scoreaway + (leg1HomeScore || 0)) : (scorehome + (leg1AwayScore || 0));
+            tieWon = pAgg > oAgg || (pAgg === oAgg && (penaltyWinner === pId || pPens > oPens));
+            scoreText = `${pAgg}-${oAgg} agg${hasPens ? `, ${pPens}-${oPens} pens` : ''}`;
+          }
+
+          const euroNews = generateContinentalCupMatchNews({
+            competitionName: compLabel,
+            stageName: stageLabel,
+            isFinal: isEuroFinal,
+            teamName: pName,
+            opponentName: oName,
+            managerName: stateCopy.managerName || "Sir Alex",
+            scoreStr: scoreText,
+            isWinner: tieWon,
+            venueName: stadiumName,
+            round: stateCopy.currentRound || 1
+          });
+          stateCopy.newsFeed = appendAndPruneNews(stateCopy.newsFeed, euroNews, stateCopy.currentRound || 1);
+        }
+      }
+
       {
         const isEuroHome = teamonename === pId;
         const euroOppId = isEuroHome ? teamtwoname : teamonename;
@@ -5739,6 +5842,30 @@ export default function Match() {
       const playerGoals = isPlayerHome ? scorehome : scoreaway;
       const opponentGoals = isPlayerHome ? scoreaway : scorehome;
       stateCopy.fanConfidence = updateFanConfidence(stateCopy.fanConfidence, playerTeam, opponentTeam, playerGoals, opponentGoals);
+
+      // Breaking News for International Tournament Knockout / Final outcomes
+      if (currentStage !== "groups" && currentStage !== "finalGroup") {
+        const isTournFinal = currentStage === "final";
+        const pPens = isPlayerHome ? homepenalty : awaypenalty;
+        const oPens = isPlayerHome ? awaypenalty : homepenalty;
+        const hasPens = (scorehome === scoreaway) && (homepenalty + awaypenalty > 0);
+        const tournWon = playerGoals > opponentGoals || (playerGoals === opponentGoals && (penaltyWinner === pId || pPens > oPens));
+        const scoreText = `${playerGoals}-${opponentGoals}${hasPens ? ` (${pPens}-${oPens} pens)` : ''}`;
+        const stagePretty = currentStage.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+        const tournNews = generateTournamentOutcomeNews({
+          cupName: stateCopy.cupName || "International Cup",
+          stageName: stagePretty,
+          isFinal: isTournFinal,
+          teamName: playerTeam?.name || "Your Nation",
+          opponentName: opponentTeam?.name || "Opponent",
+          managerName: stateCopy.managerName || "Sir Alex",
+          scoreStr: scoreText,
+          isWinner: tournWon,
+          venueName: stadiumName,
+          round: stateCopy.currentRound || 1
+        });
+        stateCopy.newsFeed = [tournNews, ...(Array.isArray(stateCopy.newsFeed) ? stateCopy.newsFeed : [])];
+      }
 
       // Save the advanced tournament state to localStorage first so that updateTeamStatsInStorage works on the updated state
       localStorage.setItem("retro_tournament_state", JSON.stringify(stateCopy));
@@ -6272,7 +6399,20 @@ export default function Match() {
         {stadiumName && (
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <span>🏟️</span>
-            <strong style={{ color: '#fff' }}>{stadiumName}</strong>
+            <strong style={{ color: venueInfo.isNeutral ? '#ffd700' : '#fff' }}>{stadiumName}</strong>
+            {venueInfo.badgeLabel && (
+              <span style={{
+                padding: '1px 7px',
+                borderRadius: '10px',
+                fontSize: '9px',
+                fontWeight: 'bold',
+                background: venueInfo.isNeutral ? 'rgba(255, 215, 0, 0.16)' : 'rgba(0, 229, 255, 0.16)',
+                border: venueInfo.isNeutral ? '1px solid rgba(255, 215, 0, 0.55)' : '1px solid rgba(0, 229, 255, 0.55)',
+                color: venueInfo.isNeutral ? '#ffd700' : '#00e5ff'
+              }}>
+                {venueInfo.isNeutral ? '⚖️ NEUTRAL' : '🏟️ HOST'}
+              </span>
+            )}
           </span>
         )}
         {attendanceInfo && (
