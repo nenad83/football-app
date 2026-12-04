@@ -146,9 +146,17 @@ function buildD12Breakdown(duel, attName1, attName2, defName1, defName2) {
  * - 'blocked' (blocked by DC, isOnTarget: false; grantsCorner if tied 1-1) when DC hits & GK doesn't
  * - 'save' (GK save, isOnTarget: true; grantsCorner on tight tied parry) when GK stops it
  */
-function classifyNonGoalShot(finDuel, is1v1Gk = false) {
+function classifyNonGoalShot(finDuel, is1v1Gk = false, isLongShot = false) {
   if (finDuel.attSuccesses === 0) {
     return { outcome: 'wide', isOnTarget: false, grantsCorner: false };
+  }
+  if (isLongShot && finDuel.diff === 1) {
+    // 2 vs 1 or 1 vs 0 on a long shot: stinging strike on target, GK makes a diving save (often for a corner on 2-1!)
+    return {
+      outcome: 'save',
+      isOnTarget: true,
+      grantsCorner: finDuel.attSuccesses === 2 && Math.random() < 0.70
+    };
   }
   if (!is1v1Gk && finDuel.defHit1 && !finDuel.defHit2) {
     return {
@@ -1052,7 +1060,6 @@ export function runZone12PossessionCoreD12({
   const doublePivotBonus = initAttRoster.dmcCount >= 2 ? 1 : 0;
   const mentalityPassMod = initAttTactic === 'attack' ? 1 : (initAttTactic === 'defense' ? -2 : 0);
   const gkProtectionBonus = (midPasser?.effectivePos === 'GK' || midPasser?.name === initGk?.name) ? 3 : 0;
-  const tbDifficultyMod = isMidThroughBall ? -3 : 0;
 
   // Possession initiative modifiers for realistic football flow (~8-11 shots, ~2.4-2.8 goals/match):
   // Passing/progressing the ball has a slight natural edge over intercepting in open play,
@@ -1066,7 +1073,7 @@ export function runZone12PossessionCoreD12({
   const defWantsCounter = initDefTeamTactics?.counterAttack === true;
   const counterTrapBonus = defWantsCounter ? 2 : 0;
 
-  const attStep1Mod = step1Num.attBonus + doublePivotBonus + mentalityPassMod + ballPlayDcBonus + gkProtectionBonus + tbDifficultyMod + STEP1_ATT_INITIATIVE;
+  const attStep1Mod = step1Num.attBonus + doublePivotBonus + mentalityPassMod + ballPlayDcBonus + gkProtectionBonus + STEP1_ATT_INITIATIVE;
   const defStep1Mod = step1Num.defBonus + getTacklingMod(initDefTeamTactics) + (isPressingFwd ? 1 : 0) + counterTrapBonus + STEP1_DEF_INTERCEPT_MOD;
 
   const step1Duel = resolveOpposed2SkillD12({
@@ -1078,21 +1085,26 @@ export function runZone12PossessionCoreD12({
     defMod: defStep1Mod
   });
 
-  const isHoldTie = step1Duel.isTie && recycleCount < 2;
-  const isTurnover = step1Duel.defWon || (step1Duel.isTie && recycleCount >= 2);
+  // Through-Ball requires a clean 2 vs 0 win (no -3 penalty needed!).
+  // On 2-1 or 1-0, runner is tracked and ball recycles safely; on tie or def win, intercepted!
+  const step1Succeeded = isMidThroughBall ? step1Duel.isCleanAttWin : step1Duel.attWon;
+  const isHoldTie = isMidThroughBall
+    ? (step1Duel.diff === 1 && recycleCount < 2)
+    : (step1Duel.isTie && recycleCount < 2);
+  const isTurnover = !step1Succeeded && !isHoldTie;
   counterTriggered = !isKickoffRestart && (
     step1Duel.isCleanDefWin ||
     (step1Duel.defWon && defWantsCounter)
   );
 
-  if (step1Duel.attWon && isMidThroughBall) {
+  if (step1Succeeded && isMidThroughBall) {
     step2SkillBonus = 2;
   }
 
   const holdPick = isHoldTie ? pickHoldTargetHelper(initAttRoster, startZone, midPasser, initIsHome) : null;
   const areaLabel = formatPitchArea(startZone, initIsHome);
 
-  const step1Log = step1Duel.attWon
+  const step1Log = step1Succeeded
     ? {
       text: isMidThroughBall
         ? pickLine([
@@ -1162,8 +1174,8 @@ export function runZone12PossessionCoreD12({
     defenderDie: step1Duel.defDie,
     defenderTotal: step1Duel.defSuccesses,
     diff: step1Duel.diff,
-    requiredDiff: 1,
-    success: step1Duel.attWon,
+    requiredDiff: isMidThroughBall ? 2 : 1,
+    success: step1Succeeded,
     counterTriggered,
     holdPossession: isHoldTie,
     holdTargetZone: holdPick?.zone || null,
@@ -1309,7 +1321,7 @@ export function runZone12PossessionCoreD12({
     }
     const defDmcMod = oppCentralDef?.instruction === 'tight_mark' ? 1 : 0;
 
-    // A1. AMC LONG SHOT (Long Shots + Decisions vs DC Marking + GK Handling, -1 distance mod)
+    // A1. AMC LONG SHOT (Long Shots + Decisions vs DC Marking + GK Handling — requires clean 2 vs 0 to score!)
     if (amcInstr === 'long_shot') {
       const boxDef = resolveBoxDefenseHelper(defRoster, 'standard');
       const lsDuel = resolveOpposed2SkillD12({
@@ -1317,11 +1329,11 @@ export function runZone12PossessionCoreD12({
         attSkill2: amcPlayer.skills.decisions,
         defSkill1: oppCentralDef.skills.marking,
         defSkill2: boxDef.gkHand,
-        attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus - 2,
+        attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus,
         defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus
       });
-      const isGoal = lsDuel.attWon;
-      const shotClass = isGoal ? { outcome: 'goal', isOnTarget: true, grantsCorner: false } : classifyNonGoalShot(lsDuel, false);
+      const isGoal = lsDuel.isCleanAttWin;
+      const shotClass = isGoal ? { outcome: 'goal', isOnTarget: true, grantsCorner: false } : classifyNonGoalShot(lsDuel, false, true);
       const lsLog = isGoal
         ? {
           text: pickLine([
@@ -1344,7 +1356,7 @@ export function runZone12PossessionCoreD12({
         attackerPos: amcPlayer.effectivePos,
         attackerSkillName: 'LSh+Dec',
         attackerSkill: amcPlayer.skills.longShots,
-        attackerBonus: attMentalityMod + step2SkillBonus + amcNum.attBonus - 1,
+        attackerBonus: attMentalityMod + step2SkillBonus + amcNum.attBonus,
         attackerDie: lsDuel.attDie1,
         attackerTotal: lsDuel.attSuccesses,
         defender: `${oppCentralDef.name} + ${boxDef.gk?.name || 'GK'}`,
@@ -1357,7 +1369,7 @@ export function runZone12PossessionCoreD12({
         defenderDie: lsDuel.defDie,
         defenderTotal: lsDuel.defSuccesses,
         diff: lsDuel.diff,
-        requiredDiff: 1,
+        requiredDiff: 2,
         success: isGoal,
         stepLog: lsLog,
         summary: `${isGoal ? '🚀 GOAL!' : '🧤 SAVE!'} ${amcPlayer.name} (${fmt2SkillRoll('LSh', lsDuel.attTarget1, lsDuel.attDie1, lsDuel.attHit1, 'Dec', lsDuel.attTarget2, lsDuel.attDie2, lsDuel.attHit2, lsDuel.attSuccesses)}) vs ${oppCentralDef.name}+GK (${fmt2SkillRoll('Mark', lsDuel.defTarget1, lsDuel.defDie1, lsDuel.defHit1, 'Hand', lsDuel.defTarget2, lsDuel.defDie2, lsDuel.defHit2, lsDuel.defSuccesses)})`
@@ -1532,22 +1544,25 @@ export function runZone12PossessionCoreD12({
       });
     }
 
-    // A3. AMC PASS or THROUGH-BALL (Passing + Creativity vs Marking + Tackling -> Striker finishes!)
+    // A3. AMC PASS or THROUGH-BALL (Through-Ball requires clean 2 vs 0 to split defence for +2 bonus!)
     const isAmcThroughBall = amcInstr === 'through_ball';
     const passDuel = resolveOpposed2SkillD12({
       attSkill1: amcPlayer.skills.passing,
       attSkill2: amcPlayer.skills.creativity,
       defSkill1: oppCentralDef.skills.marking,
       defSkill2: oppCentralDef.skills.tackling,
-      attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus + STEP2_ATT_INITIATIVE + (isAmcThroughBall ? -3 : 0),
+      attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus + STEP2_ATT_INITIATIVE,
       defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus + STEP2_DEF_INTERCEPT_MOD
     });
 
     const area2 = formatPitchArea(secondZone, isHomeAtt);
-    const isTieRecycle = passDuel.isTie && recycleCount < 2;
+    const amcPassSucceeded = isAmcThroughBall ? passDuel.isCleanAttWin : passDuel.attWon;
+    const isTieRecycle = isAmcThroughBall
+      ? (passDuel.diff === 1 && recycleCount < 2)
+      : (passDuel.isTie && recycleCount < 2);
     const recyclePick = isTieRecycle ? pickHoldTargetHelper(attRoster, isHomeAtt ? 'b2' : 'c2', amcPlayer, isHomeAtt) : null;
 
-    const passLog = passDuel.attWon
+    const passLog = amcPassSucceeded
       ? {
         text: isAmcThroughBall
           ? pickLine([
@@ -1591,7 +1606,7 @@ export function runZone12PossessionCoreD12({
       attackerPos: amcPlayer.effectivePos,
       attackerSkillName: 'Pass+Cre',
       attackerSkill: amcPlayer.skills.passing,
-      attackerBonus: attMentalityMod + step2SkillBonus + amcNum.attBonus + (isAmcThroughBall ? -3 : 0),
+      attackerBonus: attMentalityMod + step2SkillBonus + amcNum.attBonus,
       attackerDie: passDuel.attDie1,
       attackerTotal: passDuel.attSuccesses,
       defender: oppCentralDef.name,
@@ -1604,8 +1619,9 @@ export function runZone12PossessionCoreD12({
       defenderDie: passDuel.defDie,
       defenderTotal: passDuel.defSuccesses,
       diff: passDuel.diff,
-      requiredDiff: 1,
-      success: passDuel.attWon,
+      requiredDiff: isAmcThroughBall ? 2 : 1,
+      success: amcPassSucceeded,
+      holdPossession: isTieRecycle,
       stepLog: passLog,
       summary: `${amcPlayer.name} (${fmt2SkillRoll('Pass', passDuel.attTarget1, passDuel.attDie1, passDuel.attHit1, 'Cre', passDuel.attTarget2, passDuel.attDie2, passDuel.attHit2, passDuel.attSuccesses)}) vs ${oppCentralDef.name} (${fmt2SkillRoll('Mark', passDuel.defTarget1, passDuel.defDie1, passDuel.defHit1, 'Tack', passDuel.defTarget2, passDuel.defDie2, passDuel.defHit2, passDuel.defSuccesses)})`
     });
@@ -1621,7 +1637,7 @@ export function runZone12PossessionCoreD12({
       });
     }
 
-    if (!passDuel.attWon) {
+    if (!amcPassSucceeded) {
       return baseReturn({ minutesElapsed: 2, nextAttacker: defendingSide });
     }
 
@@ -1741,7 +1757,7 @@ export function runZone12PossessionCoreD12({
   const oppFbTack = safeOppFb?.instruction === 'aggressive_press' ? 1 : (safeOppFb?.instruction === 'tight_mark_winger' ? -1 : 0);
   const flankArea = formatPitchArea(actionZone, isHomeAtt);
 
-  // B1. WINGER LONG SHOT
+  // B1. WINGER LONG SHOT (requires clean 2 vs 0 to score from distance!)
   if (wingAction === 'long_shot') {
     const boxDef = resolveBoxDefenseHelper(defRoster, 'standard');
     const lsDuel = resolveOpposed2SkillD12({
@@ -1749,11 +1765,11 @@ export function runZone12PossessionCoreD12({
       attSkill2: safeWinger.skills.decisions,
       defSkill1: safeOppFb.skills.marking,
       defSkill2: boxDef.gkHand,
-      attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus - 2,
+      attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus,
       defMod: flankNum.defBonus + defMentalityMod + oppFbTight + defTacklingMod
     });
-    const isGoal = lsDuel.attWon;
-    const shotClass = isGoal ? { outcome: 'goal', isOnTarget: true, grantsCorner: false } : classifyNonGoalShot(lsDuel, false);
+    const isGoal = lsDuel.isCleanAttWin;
+    const shotClass = isGoal ? { outcome: 'goal', isOnTarget: true, grantsCorner: false } : classifyNonGoalShot(lsDuel, false, true);
     const lsLog = isGoal
       ? {
         text: pickLine([
@@ -1776,7 +1792,7 @@ export function runZone12PossessionCoreD12({
       attackerPos: safeWinger.effectivePos,
       attackerSkillName: 'LSh+Dec',
       attackerSkill: safeWinger.skills.longShots,
-      attackerBonus: flankNum.attBonus + attMentalityMod + step2SkillBonus - 1,
+      attackerBonus: flankNum.attBonus + attMentalityMod + step2SkillBonus,
       attackerDie: lsDuel.attDie1,
       attackerTotal: lsDuel.attSuccesses,
       defender: `${safeOppFb.name} + ${boxDef.gk?.name || 'GK'}`,
@@ -1786,10 +1802,10 @@ export function runZone12PossessionCoreD12({
       defenderSkillName: 'Mark+Hand',
       defenderSkill: safeOppFb.skills.marking,
       defenderBonus: flankNum.defBonus + defMentalityMod + oppFbTight + defTacklingMod,
-      defenderDie: lsDuel.defDie1,
+      defenderDie: lsDuel.defDie,
       defenderTotal: lsDuel.defSuccesses,
       diff: lsDuel.diff,
-      requiredDiff: 1,
+      requiredDiff: 2,
       success: isGoal,
       stepLog: lsLog,
       summary: `${isGoal ? '🚀 GOAL!' : '🧤 SAVE!'} ${safeWinger.name} (${fmt2SkillRoll('LSh', lsDuel.attTarget1, lsDuel.attDie1, lsDuel.attHit1, 'Dec', lsDuel.attTarget2, lsDuel.attDie2, lsDuel.attHit2, lsDuel.attSuccesses)}) vs FB+GK (${fmt2SkillRoll('Mark', lsDuel.defTarget1, lsDuel.defDie1, lsDuel.defHit1, 'Hand', lsDuel.defTarget2, lsDuel.defDie2, lsDuel.defHit2, lsDuel.defSuccesses)})`
@@ -1971,7 +1987,7 @@ export function runZone12PossessionCoreD12({
     });
   }
 
-  // B3. WINGER THROUGH-BALL or CROSS (high_cross / low_cross)
+  // B3. WINGER THROUGH-BALL or CROSS (Through-Ball requires clean 2 vs 0 for +2 bonus!)
   const isWingThroughBall = wingAction === 'through_ball';
   const isLowCross = wingAction === 'low_cross';
   const deliveryDuel = resolveOpposed2SkillD12({
@@ -1979,14 +1995,17 @@ export function runZone12PossessionCoreD12({
     attSkill2: safeWinger.skills.creativity,
     defSkill1: safeOppFb.skills.marking,
     defSkill2: safeOppFb.skills.decisions,
-    attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus + STEP2_ATT_INITIATIVE + (isWingThroughBall ? -3 : 0),
+    attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus + STEP2_ATT_INITIATIVE,
     defMod: flankNum.defBonus + defMentalityMod + oppFbTight + defTacklingMod + STEP2_DEF_INTERCEPT_MOD
   });
 
-  const isTieRecycle = deliveryDuel.isTie && recycleCount < 2;
+  const deliverySucceeded = isWingThroughBall ? deliveryDuel.isCleanAttWin : deliveryDuel.attWon;
+  const isTieRecycle = isWingThroughBall
+    ? (deliveryDuel.diff === 1 && recycleCount < 2)
+    : (deliveryDuel.isTie && recycleCount < 2);
   const recyclePick = isTieRecycle ? pickHoldTargetHelper(attRoster, isHomeAtt ? 'b2' : 'c2', safeWinger, isHomeAtt) : null;
 
-  const delivLog = deliveryDuel.attWon
+  const delivLog = deliverySucceeded
     ? {
       text: isWingThroughBall
         ? pickLine([
@@ -2036,7 +2055,7 @@ export function runZone12PossessionCoreD12({
     attackerPos: safeWinger.effectivePos,
     attackerSkillName: isWingThroughBall ? 'Pass+Cre' : 'Cross+Cre',
     attackerSkill: isWingThroughBall ? safeWinger.skills.passing : safeWinger.skills.crossing,
-    attackerBonus: flankNum.attBonus + attMentalityMod + step2SkillBonus + (isWingThroughBall ? -3 : 0),
+    attackerBonus: flankNum.attBonus + attMentalityMod + step2SkillBonus,
     attackerDie: deliveryDuel.attDie1,
     attackerTotal: deliveryDuel.attSuccesses,
     defender: safeOppFb.name,
@@ -2049,8 +2068,9 @@ export function runZone12PossessionCoreD12({
     defenderDie: deliveryDuel.defDie,
     defenderTotal: deliveryDuel.defSuccesses,
     diff: deliveryDuel.diff,
-    requiredDiff: 1,
-    success: deliveryDuel.attWon,
+    requiredDiff: isWingThroughBall ? 2 : 1,
+    success: deliverySucceeded,
+    holdPossession: isTieRecycle,
     stepLog: delivLog,
     summary: `${safeWinger.name} (${fmt2SkillRoll(isWingThroughBall ? 'Pass' : 'Cross', deliveryDuel.attTarget1, deliveryDuel.attDie1, deliveryDuel.attHit1, 'Cre', deliveryDuel.attTarget2, deliveryDuel.attDie2, deliveryDuel.attHit2, deliveryDuel.attSuccesses)}) vs ${safeOppFb.name} (${fmt2SkillRoll('Mark', deliveryDuel.defTarget1, deliveryDuel.defDie1, deliveryDuel.defHit1, 'Dec', deliveryDuel.defTarget2, deliveryDuel.defDie2, deliveryDuel.defHit2, deliveryDuel.defSuccesses)})`
   });
@@ -2066,7 +2086,7 @@ export function runZone12PossessionCoreD12({
     });
   }
 
-  if (!deliveryDuel.attWon) {
+  if (!deliverySucceeded) {
     return baseReturn({ minutesElapsed: 2, nextAttacker: defendingSide });
   }
 

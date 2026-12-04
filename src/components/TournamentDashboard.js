@@ -13,6 +13,7 @@ import { simulateFixture as simulateFixtureEngine } from '../utils/matchEngine';
 import { scaleStatTo10, getTeamDetailsSync } from '../data/rosters/rosterRegistry';
 import NationFlag from './NationFlag';
 import { NATIONALITIES, resolveNationality } from '../utils/nationalities';
+import { formatManagerGenderLabel, getManagerDefaultAvatarEmoji } from '../utils/managerProgression';
 
 // Reuse our TeamFlag component
 const TeamFlag = ({ primaryColor, secondaryColor, size = 32 }) => {
@@ -204,9 +205,12 @@ export default function TournamentDashboard() {
       setEditNationality(parsedProfile.nationality || parsedState.managerNationality || "");
     } else {
       const initialProfile = {
+        firstName: parsedState.managerFirstName || "Sir",
+        lastName: parsedState.managerLastName || "Alex",
         name: parsedState.managerName || "Sir Alex",
         nationality: parsedState.managerNationality || (parsedState.managerName === "Sir Alex" ? "gb-sct" : ""),
-        photo: null,
+        gender: parsedState.managerGender || "male",
+        photo: parsedState.managerPhoto || null,
         seasons: 0,
         wins: 0,
         draws: 0,
@@ -221,7 +225,7 @@ export default function TournamentDashboard() {
       localStorage.setItem("retro_manager_profile", JSON.stringify(initialProfile));
       setManagerProfile(initialProfile);
       setEditName(initialProfile.name);
-      setEditPhoto(null);
+      setEditPhoto(initialProfile.photo);
       setEditNationality(initialProfile.nationality);
     }
   }, [navigate]);
@@ -1461,7 +1465,7 @@ export default function TournamentDashboard() {
               {(editPhoto || managerProfile?.photo) ? (
                 <img src={editPhoto || managerProfile?.photo} alt="Manager Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               ) : (
-                <span style={{ fontSize: '68px' }}>👔</span>
+                <span style={{ fontSize: '68px' }}>{getManagerDefaultAvatarEmoji(managerProfile?.gender)}</span>
               )}
             </div>
 
@@ -1481,9 +1485,14 @@ export default function TournamentDashboard() {
               <span style={{ fontSize: '15px', fontWeight: 'bold', color: '#fff', fontFamily: 'Orbitron' }}>
                 {managerProfile?.name || editName || 'Manager'}
               </span>
-              {resolveNationality(managerProfile?.nationality || editNationality) && (
+              {(resolveNationality(managerProfile?.nationality || editNationality) || managerProfile?.gender) && (
                 <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-                  ({resolveNationality(managerProfile?.nationality || editNationality).name})
+                  (
+                  {[
+                    resolveNationality(managerProfile?.nationality || editNationality)?.name,
+                    formatManagerGenderLabel(managerProfile?.gender)
+                  ].filter(Boolean).join(' • ')}
+                  )
                 </span>
               )}
             </div>
@@ -2049,7 +2058,7 @@ export default function TournamentDashboard() {
                 {(editPhoto || managerProfile?.photo) ? (
                   <img src={editPhoto || managerProfile?.photo} alt="Manager Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
-                  <span style={{ fontSize: '68px' }}>👔</span>
+                  <span style={{ fontSize: '68px' }}>{getManagerDefaultAvatarEmoji(managerProfile?.gender)}</span>
                 )}
               </div>
 

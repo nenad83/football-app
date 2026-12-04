@@ -216,6 +216,7 @@ export function assignDatesToSeasonCalendar({
     const seed = `${season}_${country}_${idx}_${ev.type}_${ev.index || ev.matchday || ev.stage || ''}`;
     const isEuro = ev.type === 'europe' || ev.type === 'europe_qualifier';
     const isDomCup = ev.type === 'domestic_cup' || ev.isDomesticCup;
+    const isPlayoff = ev.type === 'league_playoff' || ev.isLeaguePlayoff;
 
     let matchDate;
     const minAllowedIso = lastAssignedIso ? addDaysIso(lastAssignedIso, 3) : win.startIso;
@@ -246,8 +247,8 @@ export function assignDatesToSeasonCalendar({
       // and NOT right after a midweek European match!
       const daysSinceLastWeekend = lastWeekendIso ? diffDaysIso(lastWeekendIso, idealIso) : 7;
       let targetDow;
-      if (isDomCup) {
-        targetDow = hashString(seed) < 0.65 ? 6 : 0; // Sat or Sun cup tie
+      if (isDomCup || isPlayoff) {
+        targetDow = hashString(seed) < 0.65 ? 6 : 0; // Sat or Sun cup/playoff tie
       } else if (lastWasThursdayEuro) {
         // Real football rule: Thursday UEFA/Europa League teams play Sunday (or Monday in modern era)!
         targetDow = (win.isModernEra && hashString(seed) < 0.25) ? 1 : 0;

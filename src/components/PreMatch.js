@@ -133,7 +133,17 @@ export default function PreMatch() {
     playerTeamId = leagueState.playerTeamId;
 
     const currentEvent = leagueState.calendar ? leagueState.calendar[leagueState.calendarIndex] : null;
-    if (currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup) && leagueState.domesticCupState) {
+    if (currentEvent && (currentEvent.type === "league_playoff" || currentEvent.isLeaguePlayoff) && leagueState.leaguePlayoffState?.enabled) {
+      const poPhase = currentEvent.phase || "season";
+      const poBracket = leagueState.leaguePlayoffState.brackets?.[poPhase];
+      const stageMatches = poBracket?.knockoutState?.[currentEvent.stage] || [];
+      const userPoMatch = stageMatches.find(m => !m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId))
+        || stageMatches.find(m => m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId);
+      if (userPoMatch) {
+        teamonename = userPoMatch.homeId;
+        teamtwoname = userPoMatch.awayId;
+      }
+    } else if (currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup) && leagueState.domesticCupState) {
       const domCup = leagueState.domesticCupState;
       if (domCup.participatingTeams) {
         domCup.participatingTeams.forEach(t => { teamid[t.idnum] = t; });

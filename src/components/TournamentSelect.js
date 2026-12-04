@@ -4,7 +4,13 @@ import '../assets/styles/Match.css';
 import { applyTeamTheme } from '../utils/themeManager';
 import { scaleStatTo10 } from '../data/rosters/rosterRegistry';
 import NationFlag from './NationFlag';
-import { NATIONALITIES } from '../utils/nationalities';
+import ManagerSetup from './ManagerSetup';
+import {
+  createFreshManagerProfileFromSetup,
+  formatManagerGenderLabel,
+  getManagerDefaultAvatarEmoji,
+  loadManagerSetup
+} from '../utils/managerProgression';
 
 // Import Compile-time Databases
 import mex86Data from '../data/cups/wc/mex86.json';
@@ -917,10 +923,10 @@ const generateGroupFixtures = (roster, isWorldCup) => {
 export default function TournamentSelect() {
   const [selectedCup, setSelectedCup] = useState("qat22");
   const [activeTab, setActiveTab] = useState("wc"); // "wc", "ec", "cam"
-  const [step, setStep] = useState(1); // 1 = Cup Pick, 2 = Team Select
+  const [step, setStep] = useState(1); // 1 = Cup Pick, "manager" = Manager Setup, 2 = Team Select
+  const [managerReturnStep, setManagerReturnStep] = useState(2);
   const [selectedTeamId, setSelectedTeamId] = useState(null);
-  const [managerName, setManagerName] = useState("Sir Alex");
-  const [managerNationality, setManagerNationality] = useState("gb-sct");
+  const [managerSetup, setManagerSetup] = useState(() => loadManagerSetup());
   
   const navigate = useNavigate();
 
@@ -1164,8 +1170,12 @@ export default function TournamentSelect() {
       cupName: getCupTitle(selectedCup),
       isWorldCup,
       playerTeamId: selectedTeamId,
-      managerName: managerName || "Manager",
-      managerNationality: managerNationality || "",
+      managerFirstName: managerSetup.firstName || "Sir",
+      managerLastName: managerSetup.lastName || "Alex",
+      managerName: managerSetup.name || "Sir Alex",
+      managerNationality: managerSetup.nationality || "",
+      managerGender: managerSetup.gender || "male",
+      managerPhoto: managerSetup.photo || null,
       boardExpectation: expObj,
       stage: "groups",
       currentRound: 1, // Round 1, 2, or 3
@@ -1181,6 +1191,27 @@ export default function TournamentSelect() {
         final: null
       }
     };
+
+    const freshManagerProfile = createFreshManagerProfileFromSetup(managerSetup);
+    try {
+      const existingProfileRaw = localStorage.getItem("retro_manager_profile");
+      if (existingProfileRaw) {
+        const existingProfile = JSON.parse(existingProfileRaw);
+        localStorage.setItem("retro_manager_profile", JSON.stringify({
+          ...existingProfile,
+          firstName: freshManagerProfile.firstName,
+          lastName: freshManagerProfile.lastName,
+          name: freshManagerProfile.name,
+          nationality: freshManagerProfile.nationality,
+          gender: freshManagerProfile.gender,
+          photo: freshManagerProfile.photo
+        }));
+      } else {
+        localStorage.setItem("retro_manager_profile", JSON.stringify(freshManagerProfile));
+      }
+    } catch (e) {
+      localStorage.setItem("retro_manager_profile", JSON.stringify(freshManagerProfile));
+    }
 
     localStorage.setItem("retro_tournament_state", JSON.stringify(tournamentState));
     applyTeamTheme(tournamentState.teams?.find(t => t.idnum === tournamentState.playerTeamId));
@@ -1303,8 +1334,16 @@ export default function TournamentSelect() {
               </select>
             </div>
 
-            <button className="play-match-btn glowing-btn" style={{ marginTop: '20px', width: '90%' }} onClick={() => { setSelectedTeamId(null); setStep(2); }}>
-              NEXT: SELECT SQUAD ➔
+            <button
+              className="play-match-btn glowing-btn"
+              style={{ marginTop: '20px', width: '90%' }}
+              onClick={() => {
+                setSelectedTeamId(null);
+                setManagerReturnStep(2);
+                setStep("manager");
+              }}
+            >
+              NEXT: MANAGER SETUP ➔
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', width: '90%', margin: '20px 0 10px 0' }}>
@@ -1361,7 +1400,22 @@ export default function TournamentSelect() {
         </div>
       )}
 
-      {/* STEP 2: Team Selection Deck */}
+      {/* STEP 2: Manager Creation Screen */}
+      {step === "manager" && (
+        <ManagerSetup
+          embedded
+          subtitle={`${getCupTitle(selectedCup).toUpperCase()} — CREATE YOUR MANAGER PROFILE`}
+          submitLabel={selectedTeamId !== null ? "SAVE & RETURN TO SQUAD ➔" : "NEXT: SELECT SQUAD ➔"}
+          backLabel={selectedTeamId !== null ? "➔ BACK TO SQUAD" : "➔ BACK TO TOURNAMENTS"}
+          onBack={() => setStep(selectedTeamId !== null ? 2 : 1)}
+          onComplete={(saved) => {
+            setManagerSetup(saved);
+            setStep(managerReturnStep);
+          }}
+        />
+      )}
+
+      {/* STEP 3: Team Selection Deck */}
       {step === 2 && (
         <div className="animated-slide-in" style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
           <div className="matchheader selector-header">
@@ -1441,58 +1495,67 @@ export default function TournamentSelect() {
                     </div>
                   </div>
 
-                  {/* Manager Name Input */}
-                  <div style={{ width: '90%', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <label style={{ fontSize: '10px', color: '#00ff64', fontWeight: 'bold', textTransform: 'uppercase', textAlign: 'left' }}>Manager Name</label>
-                    <input 
-                      type="text" 
-                      value={managerName} 
-                      onChange={(e) => setManagerName(e.target.value)}
-                      style={{
-                        background: 'rgba(0,0,0,0.5)',
-                        border: '1px solid rgba(0,255,100,0.2)',
-                        borderRadius: '6px',
-                        padding: '6px 10px',
-                        color: '#fff',
-                        fontSize: '13px',
-                        width: '100%',
-                        outline: 'none',
-                        textAlign: 'center'
-                      }}
-                      maxLength={20}
-                    />
-                  </div>
-
-                  {/* Manager Nationality Selector */}
-                  <div style={{ width: '90%', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <label style={{ fontSize: '10px', color: '#00e5ff', fontWeight: 'bold', textTransform: 'uppercase', textAlign: 'left' }}>Manager Nationality</label>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ width: '26px', display: 'flex', justifyContent: 'center', flexShrink: 0 }}>
-                        {managerNationality ? <NationFlag nation={managerNationality} size={22} /> : <span style={{ fontSize: '14px' }}>🏳️</span>}
-                      </div>
-                      <select
-                        value={managerNationality}
-                        onChange={(e) => setManagerNationality(e.target.value)}
-                        style={{
-                          flex: 1,
-                          background: 'rgba(0,0,0,0.65)',
-                          border: '1px solid rgba(0,229,255,0.25)',
-                          borderRadius: '6px',
-                          padding: '6px 8px',
-                          color: '#fff',
-                          fontSize: '12px',
-                          outline: 'none',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        <option value="">-- Select Nationality --</option>
-                        {NATIONALITIES.map((nat) => (
-                          <option key={nat.code} value={nat.code}>
-                            {nat.name}
-                          </option>
-                        ))}
-                      </select>
+                  {/* Active Manager Summary (Configured on Manager Creation Screen) */}
+                  <div style={{
+                    width: '90%',
+                    padding: '8px 10px',
+                    background: 'rgba(0, 0, 0, 0.45)',
+                    border: '1px solid rgba(0, 229, 255, 0.22)',
+                    borderRadius: '8px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    boxSizing: 'border-box'
+                  }}>
+                    <div style={{
+                      width: '38px',
+                      height: '38px',
+                      border: '1.5px solid #00ff64',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: 'rgba(0,0,0,0.55)',
+                      flexShrink: 0
+                    }}>
+                      {managerSetup.photo ? (
+                        <img src={managerSetup.photo} alt="Manager" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (
+                        <span style={{ fontSize: '20px' }}>{getManagerDefaultAvatarEmoji(managerSetup.gender)}</span>
+                      )}
                     </div>
+                    <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+                      <div style={{ fontSize: '9px', color: '#00e5ff', fontWeight: 'bold', textTransform: 'uppercase' }}>Manager</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '1px' }}>
+                        {managerSetup.nationality && <NationFlag nation={managerSetup.nationality} size={16} />}
+                        <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {managerSetup.name}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '9.5px', color: '#94a3b8' }}>
+                        {formatManagerGenderLabel(managerSetup.gender)}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setManagerReturnStep(2);
+                        setStep("manager");
+                      }}
+                      style={{
+                        padding: '4px 8px',
+                        fontSize: '9.5px',
+                        fontWeight: 'bold',
+                        color: '#00e5ff',
+                        background: 'rgba(0, 229, 255, 0.08)',
+                        border: '1px solid rgba(0, 229, 255, 0.35)',
+                        borderRadius: '5px',
+                        cursor: 'pointer',
+                        flexShrink: 0
+                      }}
+                    >
+                      ✏️ Edit
+                    </button>
                   </div>
 
                   {/* Board Expectation */}
@@ -1526,7 +1589,7 @@ export default function TournamentSelect() {
           </div>
 
           <div style={{ marginTop: '10px' }}>
-            <button className="back-home-btn" onClick={() => setStep(1)}>➔ BACK TO SETUP</button>
+            <button className="back-home-btn" onClick={() => { setSelectedTeamId(null); setManagerReturnStep(2); setStep("manager"); }}>➔ BACK TO MANAGER SETUP</button>
           </div>
         </div>
       )}

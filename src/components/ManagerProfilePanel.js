@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import CountryFlag from './CountryFlag';
 import NationFlag from './NationFlag';
 import { NATIONALITIES, resolveNationality } from '../utils/nationalities';
-import { getManagerLevelProgress, MANAGER_LEVELS } from '../utils/managerProgression';
+import {
+  formatManagerGenderLabel,
+  getManagerDefaultAvatarEmoji,
+  getManagerLevelProgress,
+  MANAGER_LEVELS
+} from '../utils/managerProgression';
 
 const MiniFlag = ({ primaryColor = '#00ff64', secondaryColor = '#ffffff', size = 20 }) => {
   const isSolid = !secondaryColor || primaryColor === secondaryColor;
@@ -66,7 +71,7 @@ export default function ManagerProfilePanel({
             {(editPhoto || managerProfile?.photo) ? (
               <img src={editPhoto || managerProfile?.photo} alt="Manager Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
-              <span style={{ fontSize: '68px' }}>👔</span>
+              <span style={{ fontSize: '68px' }}>{getManagerDefaultAvatarEmoji(managerProfile?.gender)}</span>
             )}
           </div>
 
@@ -89,9 +94,17 @@ export default function ManagerProfilePanel({
                 {managerProfile?.name || editName || 'Manager'}
               </span>
             </div>
-            {resolvedNationality && (
+            {(resolvedNationality || managerProfile?.gender) && (
               <span style={{ fontSize: '10.5px', color: '#94a3b8', letterSpacing: '0.5px' }}>
-                Nationality: <strong style={{ color: '#e2e8f0' }}>{resolvedNationality.name}</strong>
+                {resolvedNationality && (
+                  <>
+                    Nationality: <strong style={{ color: '#e2e8f0' }}>{resolvedNationality.name}</strong>
+                  </>
+                )}
+                {resolvedNationality && formatManagerGenderLabel(managerProfile?.gender) ? ' • ' : ''}
+                {formatManagerGenderLabel(managerProfile?.gender) && (
+                  <strong style={{ color: '#cbd5e1' }}>{formatManagerGenderLabel(managerProfile?.gender)}</strong>
+                )}
               </span>
             )}
           </div>

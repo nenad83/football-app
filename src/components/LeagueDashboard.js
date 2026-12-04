@@ -22,6 +22,17 @@ import TransferModal from './TransferModal';
 import NewsFeed from './NewsFeed';
 import Fixtures from './Fixtures';
 import { createDomesticCup, advanceDomesticCup, getDomesticCupExpectation, CUP_STAGE_NAMES } from '../utils/domesticCupGenerator';
+import {
+  createLeaguePlayoffState,
+  insertLeaguePlayoffsIntoCalendar,
+  seedLeaguePlayoffBracket,
+  advanceLeaguePlayoffBracket,
+  getPlayoffStageDisplayName,
+  getPlayerPlayoffStatus,
+  getPlayoffMatchWinnerId,
+  isAperturaClausuraSeason,
+  PLAYOFF_STAGE_NAMES
+} from '../utils/leaguePlayoffEngine';
 import { generateInitialNews, generateMatchdayNews, generateDomesticCupDrawNews, generateDomesticCupMatchNews, generateMonthlyAwardsNews, generateYearlyAwardsNews, generateRetirementNews, getQualitativeRating, appendAndPruneNews, pruneNewsFeed } from '../utils/newsGenerator';
 import { generateSeasonStartPressConference, generatePreMatchPressConference, generatePostMatchPressConference } from '../utils/pressConferenceEngine';
 import { assignDatesToSeasonCalendar, resolveActiveCalendarView, formatCalendarDate, formatShortCalendarDate } from '../utils/seasonCalendarEngine';
@@ -35,8 +46,10 @@ import WorldJobsPanel from './WorldJobsPanel';
 import ManagerProfilePanel from './ManagerProfilePanel';
 import NationFlag from './NationFlag';
 import { NATIONALITIES } from '../utils/nationalities';
+import { getLeagueTitle } from '../utils/leagueNames';
 import {
   calculateManagerPrestige,
+  getManagerDefaultAvatarEmoji,
   getManagerLevelProgress,
   loadManagerProfileFromStorage,
   recordLiveUserMatchToProfile,
@@ -727,6 +740,8 @@ export default function LeagueDashboard() {
   const [subStandingsTab, setSubStandingsTab] = useState(null);
   const [leagueViewMode, setLeagueViewMode] = useState("standings"); // "standings" | "scorers" | "assists"
   const [selectedCupStage, setSelectedCupStage] = useState(null);
+  const [selectedPlayoffPhase, setSelectedPlayoffPhase] = useState(null);
+  const [selectedPlayoffStage, setSelectedPlayoffStage] = useState(null);
   const [selectedEuroKoStage, setSelectedEuroKoStage] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -883,8 +898,8 @@ export default function LeagueDashboard() {
   // Sort Standings Table (dynamic based on Apertura/Clausura tabs)
   const standings = useMemo(() => {
     if (!leagueState) return [];
-    const { country, teams, fixtures, currentRound } = leagueState;
-    const isAperturaClausuraLeague = country === "argentina" || country === "colombia" || country === "mexico";
+    const { country, teams, fixtures, currentRound, season: stSeason } = leagueState;
+    const isAperturaClausuraLeague = isAperturaClausuraSeason(country, stSeason);
     const halfRounds = fixtures ? Math.floor(fixtures.length / 2) : (teams ? (teams.length % 2 === 0 ? teams.length - 1 : teams.length) : 19);
     const totalRounds = getTotalLeagueRounds(teams, country, fixtures);
 
@@ -1261,12 +1276,43 @@ export default function LeagueDashboard() {
       localStorage.setItem("retro_league_career", JSON.stringify(parsedCareer));
     }
 
+    // Retroactively hydrate Era-Aware League Playoffs for eligible saves (USA, Mexico, Argentina 2025-26, Brazil 1988-2002)
+    if (
+      parsedCareer.leaguePlayoffState === undefined &&
+      (parsedCareer.division || 1) === 1 &&
+      Array.isArray(parsedCareer.teams) &&
+      parsedCareer.teams.length > 0
+    ) {
+      const hydratedPlayoffs = createLeaguePlayoffState(parsedCareer.country, parsedCareer.season, parsedCareer.teams.length);
+      if (hydratedPlayoffs) {
+        parsedCareer.leaguePlayoffState = hydratedPlayoffs;
+        parsedCareer.playoffChampion = parsedCareer.playoffChampion || null;
+        parsedCareer.supportersShieldWinner = parsedCareer.supportersShieldWinner || null;
+        const totalLeagueR = getTotalLeagueRounds(parsedCareer.teams, parsedCareer.country, parsedCareer.fixtures);
+        const halfR = parsedCareer.fixtures ? Math.floor(parsedCareer.fixtures.length / 2) : Math.floor(totalLeagueR / 2);
+        const baseCal = Array.isArray(parsedCareer.calendar) ? parsedCareer.calendar : [];
+        const isNotFinished = (parsedCareer.calendarIndex || 0) < baseCal.length;
+        if (isNotFinished && baseCal.length > 0) {
+          parsedCareer.calendar = insertLeaguePlayoffsIntoCalendar(baseCal, hydratedPlayoffs, halfR);
+        }
+        localStorage.setItem("retro_league_career", JSON.stringify(parsedCareer));
+      } else {
+        parsedCareer.leaguePlayoffState = null;
+      }
+    }
+
     setLeagueState(parsedCareer);
 
     // Sync or Seed Manager Profile (normalized with new fields & live matchXp)
     const normalizedProf = loadManagerProfileFromStorage(
       parsedCareer.managerName || "Sir Alex",
-      parsedCareer.managerNationality || ""
+      parsedCareer.managerNationality || "",
+      {
+        firstName: parsedCareer.managerFirstName,
+        lastName: parsedCareer.managerLastName,
+        gender: parsedCareer.managerGender,
+        photo: parsedCareer.managerPhoto
+      }
     );
     if (!localStorage.getItem("retro_manager_profile")) {
       localStorage.setItem("retro_manager_profile", JSON.stringify(normalizedProf));
@@ -1954,11 +2000,22 @@ export default function LeagueDashboard() {
 
     // 2. Aggregate stats to the lifetime Manager Profile (respecting partial mid-season stintBaseline)
     const isSA = region === "south_america" || country === "argentina" || country === "colombia";
-    const isAperturaClausura = country === "argentina" || country === "colombia" || country === "mexico";
+    const isAperturaClausura = isAperturaClausuraSeason(country, season);
+    const hasEndOfSeasonPlayoffs = Boolean(leagueState.leaguePlayoffState?.enabled && leagueState.leaguePlayoffState?.mode === "end_of_season");
     const wonApertura = Boolean(playerTeamStats) && isAperturaClausura && (leagueState.aperturaChampion === playerTeamStats.name);
     const wonClausura = Boolean(playerTeamStats) && isAperturaClausura && (leagueState.clausuraChampion === playerTeamStats.name);
+    const wonEndOfSeasonPlayoffs = Boolean(playerTeamStats) && hasEndOfSeasonPlayoffs && (
+      leagueState.playoffChampion === playerTeamStats.name ||
+      leagueState.leaguePlayoffState?.brackets?.season?.winnerId === playerTeamId
+    );
+    const wonSupportersShield = Boolean(playerTeamStats) && Boolean(leagueState.leaguePlayoffState?.regularSeasonAward) && (
+      leagueState.supportersShieldWinner === playerTeamStats.name ||
+      pPos === 1
+    );
     const titlesWonCount = playerTeamStats
-      ? (isAperturaClausura ? ((wonApertura ? 1 : 0) + (wonClausura ? 1 : 0)) : (pPos === 1 ? 1 : 0))
+      ? (isAperturaClausura
+        ? ((wonApertura ? 1 : 0) + (wonClausura ? 1 : 0))
+        : (hasEndOfSeasonPlayoffs ? (wonEndOfSeasonPlayoffs ? 1 : 0) : (pPos === 1 ? 1 : 0)))
       : 0;
 
     const trophyNames = [];
@@ -1966,9 +2023,14 @@ export default function LeagueDashboard() {
       if (isAperturaClausura) {
         if (wonApertura) trophyNames.push(`${cap(country)} Apertura Title`);
         if (wonClausura) trophyNames.push(`${cap(country)} Clausura Title`);
+      } else if (hasEndOfSeasonPlayoffs) {
+        trophyNames.push(leagueState.leaguePlayoffState?.trophyLabel || `${cap(country)} Playoff Champion`);
       } else {
         trophyNames.push(`${cap(country)} Division ${leagueState.division || 1} Champion`);
       }
+    }
+    if (wonSupportersShield && leagueState.leaguePlayoffState?.regularSeasonAward) {
+      trophyNames.push(leagueState.leaguePlayoffState.regularSeasonAward);
     }
     if (isDomesticCupWinner) {
       trophyNames.push(leagueState.domesticCupState?.cupName || "Domestic Cup");
@@ -2572,6 +2634,14 @@ export default function LeagueDashboard() {
       );
     }
 
+    const nextLeaguePlayoffState = nextDivision === 1
+      ? createLeaguePlayoffState(finalCountry, nextSeasonStr, finalNextSeasonTeams.length)
+      : null;
+    if (nextLeaguePlayoffState) {
+      const nextHalfRounds = Math.floor(nextFixtures.length / 2);
+      nextCalendar = insertLeaguePlayoffsIntoCalendar(nextCalendar, nextLeaguePlayoffState, nextHalfRounds);
+    }
+
     // 7. Preload next season rosters + market pool so squad continuity, skill progression,
     // ledger filtering (no duplicates), and 36-40+ retirements process cleanly
     await Promise.all([
@@ -2670,6 +2740,9 @@ export default function LeagueDashboard() {
       boardExpectation: newBoardExpectation || { text: "Avoid Relegation", rank: 17, desc: "Avoid Relegation" },
       domesticCupExpectation: nextDomesticCupExpectation,
       domesticCupState: nextDomesticCupState,
+      leaguePlayoffState: nextLeaguePlayoffState,
+      playoffChampion: null,
+      supportersShieldWinner: null,
       currentRound: 1,
       teams: teamsForNextState,
       fixtures: nextFixtures,
@@ -2736,13 +2809,97 @@ export default function LeagueDashboard() {
 
   useEffect(() => {
     if (!leagueState) return;
-    const { country, currentRound, teams, fixtures, aperturaChampion, clausuraChampion } = leagueState;
-    if (country === "argentina" || country === "colombia" || country === "mexico") {
-      const halfRounds = fixtures ? Math.floor(fixtures.length / 2) : (teams.length % 2 === 0 ? teams.length - 1 : teams.length);
-      const totalRounds = getTotalLeagueRounds(teams, country, fixtures);
+    const {
+      country,
+      season: stSeason,
+      currentRound,
+      teams,
+      fixtures,
+      aperturaChampion,
+      clausuraChampion,
+      calendar: stCalendar,
+      calendarIndex: stCalIdx,
+      leaguePlayoffState
+    } = leagueState;
 
-      // 1. Check if Apertura is complete and needs champion declaration
-      if (currentRound > halfRounds && !aperturaChampion) {
+    const halfRounds = fixtures ? Math.floor(fixtures.length / 2) : (teams.length % 2 === 0 ? teams.length - 1 : teams.length);
+    const totalRounds = getTotalLeagueRounds(teams, country, fixtures);
+
+    // 0. Auto-seed pending League Playoff bracket the moment the calendar arrives at a playoff round
+    const currCalEv = Array.isArray(stCalendar) ? stCalendar[stCalIdx] : null;
+    if (
+      currCalEv &&
+      (currCalEv.type === "league_playoff" || currCalEv.isLeaguePlayoff) &&
+      leaguePlayoffState?.enabled
+    ) {
+      const phase = currCalEv.phase || "season";
+      const bracket = leaguePlayoffState.brackets?.[phase];
+      if (bracket && bracket.status === "pending") {
+        let phaseStandings = [];
+        if (phase === "apertura") {
+          phaseStandings = calculateStandingsForRounds(teams, fixtures, 1, halfRounds);
+        } else if (phase === "clausura") {
+          phaseStandings = calculateStandingsForRounds(teams, fixtures, halfRounds + 1, totalRounds);
+        } else {
+          phaseStandings = [...teams].sort((a, b) => {
+            if (b.points !== a.points) return b.points - a.points;
+            const gdA = a.gf - a.ga;
+            const gdB = b.gf - b.ga;
+            if (gdB !== gdA) return gdB - gdA;
+            return b.gf - a.gf;
+          });
+        }
+
+        const seededBracket = seedLeaguePlayoffBracket(leaguePlayoffState, phase, phaseStandings);
+        if (seededBracket) {
+          const stateCopy = JSON.parse(JSON.stringify(leagueState));
+          stateCopy.leaguePlayoffState.brackets[phase] = seededBracket;
+
+          // Award regular-season trophy (e.g. MLS Supporters' Shield) to #1 seed
+          if (phase === "season" && leaguePlayoffState.regularSeasonAward && seededBracket.regularSeasonLeaderName) {
+            stateCopy.supportersShieldWinner = seededBracket.regularSeasonLeaderName;
+          }
+
+          const pQualified = seededBracket.seededTeams.some(t => t.idnum === stateCopy.playerTeamId);
+          const pSeedObj = seededBracket.seededTeams.find(t => t.idnum === stateCopy.playerTeamId);
+          const shieldNote = (phase === "season" && leaguePlayoffState.regularSeasonAward && seededBracket.regularSeasonLeaderName)
+            ? ` ${seededBracket.regularSeasonLeaderName} clinched the ${leaguePlayoffState.regularSeasonAward} as #1 seed!`
+            : "";
+
+          const playoffDrawNews = {
+            id: `news_playoff_draw_${phase}_${Date.now()}`,
+            round: stateCopy.currentRound || 1,
+            dateStr: "Playoff Draw",
+            category: "cup",
+            categoryLabel: `🏆 ${seededBracket.title.toUpperCase()}`,
+            title: `🏆 ${seededBracket.title} Bracket Set (${seededBracket.seededTeams.length} Clubs)!`,
+            summary: pQualified
+              ? `Your club qualified as the #${pSeedObj?.seed} seed for the ${seededBracket.title}.${shieldNote}`
+              : `The ${seededBracket.title} bracket has been drawn.${shieldNote}`,
+            body: `The regular stage is complete and the top ${seededBracket.seededTeams.length} teams have locked in their spots for the ${seededBracket.title}.${shieldNote}\n\n${
+              pQualified
+                ? `Your squad enters as the #${pSeedObj?.seed} seed${seededBracket.byeTeamIds.includes(stateCopy.playerTeamId) ? " with a First-Round Bye straight to the Quarter-Finals!" : " — prepare for sudden-death knockout football!"}`
+                : "Your club finished outside the playoff qualification line this time."
+            }`,
+            isRead: false,
+            timestamp: Date.now()
+          };
+          stateCopy.newsFeed = appendAndPruneNews(stateCopy.newsFeed, playoffDrawNews, stateCopy.currentRound || 1);
+
+          localStorage.setItem("retro_league_career", JSON.stringify(stateCopy));
+          setLeagueState(stateCopy);
+          return;
+        }
+      }
+    }
+
+    // Standard table-decided Apertura / Clausura champion declarations (ONLY when playoffs do NOT decide that phase)
+    if (isAperturaClausuraSeason(country, stSeason)) {
+      const hasAperturaPlayoffs = Boolean(leaguePlayoffState?.enabled && leaguePlayoffState?.brackets?.apertura);
+      const hasClausuraPlayoffs = Boolean(leaguePlayoffState?.enabled && leaguePlayoffState?.brackets?.clausura);
+
+      // 1. Check if Apertura is complete and needs table champion declaration
+      if (!hasAperturaPlayoffs && currentRound > halfRounds && !aperturaChampion) {
         const calculatedApertura = calculateStandingsForRounds(teams, fixtures, 1, halfRounds);
         const winner = calculatedApertura[0];
         if (winner) {
@@ -2756,12 +2913,12 @@ export default function LeagueDashboard() {
         }
       }
 
-      // 2. Check if Clausura is complete and needs champion declaration
-      const isSeasonOverCalculated = leagueState.calendar
-        ? leagueState.calendarIndex >= leagueState.calendar.length
+      // 2. Check if Clausura is complete and needs table champion declaration
+      const isSeasonOverCalculated = stCalendar
+        ? stCalIdx >= stCalendar.length
         : currentRound > totalRounds;
 
-      if (isSeasonOverCalculated && !clausuraChampion) {
+      if (!hasClausuraPlayoffs && isSeasonOverCalculated && !clausuraChampion) {
         const calculatedClausura = calculateStandingsForRounds(teams, fixtures, halfRounds + 1, totalRounds);
         const winner = calculatedClausura[0];
         if (winner) {
@@ -3074,6 +3231,21 @@ export default function LeagueDashboard() {
           postStage = CUP_STAGE_NAMES?.[prevEv.stage] || prevEv.stage;
           postKey = `press_post_${seasonStr}_domcup_${prevEv.stage}_${f.homeId}_${f.awayId}`;
         }
+      } else if ((prevEv.type === 'league_playoff' || prevEv.isLeaguePlayoff) && leagueState.leaguePlayoffState) {
+        const poState = leagueState.leaguePlayoffState;
+        const poPhase = prevEv.phase || 'season';
+        const poBracket = poState.brackets?.[poPhase];
+        const stArr = poBracket?.knockoutState?.[prevEv.stage] || [];
+        const f = stArr.find(m => m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          playedFixture = f;
+          postIsHome = f.homeId === leagueState.playerTeamId;
+          const oppId = postIsHome ? f.awayId : f.homeId;
+          postOpp = (leagueState.teams || []).find(t => t.idnum === oppId);
+          postComp = poBracket?.title || poState.name || 'Playoffs';
+          postStage = getPlayoffStageDisplayName(prevEv.stage, poPhase, poState);
+          postKey = `press_post_${seasonStr}_playoff_${poPhase}_${prevEv.stage}_${f.homeId}_${f.awayId}`;
+        }
       } else if (prevEv.type === 'europe' && leagueState.europeanCupState) {
         const ec = leagueState.europeanCupState;
         const epId = ec.europeanPlayerTeamId;
@@ -3152,6 +3324,20 @@ export default function LeagueDashboard() {
           nextStage = CUP_STAGE_NAMES?.[currEv.stage] || currEv.stage;
           nextIsKnockout = true;
           preKey = `press_pre_${seasonStr}_domcup_${currEv.stage}_${f.homeId}_${f.awayId}`;
+        }
+      } else if ((currEv.type === 'league_playoff' || currEv.isLeaguePlayoff) && leagueState.leaguePlayoffState) {
+        const poState = leagueState.leaguePlayoffState;
+        const poPhase = currEv.phase || 'season';
+        const poBracket = poState.brackets?.[poPhase];
+        const f = (poBracket?.knockoutState?.[currEv.stage] || []).find(m => !m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId));
+        if (f) {
+          nextIsHome = f.homeId === leagueState.playerTeamId;
+          const oppId = nextIsHome ? f.awayId : f.homeId;
+          nextOpp = (leagueState.teams || []).find(t => t.idnum === oppId);
+          nextComp = poBracket?.title || poState.name || 'Playoffs';
+          nextStage = getPlayoffStageDisplayName(currEv.stage, poPhase, poState);
+          nextIsKnockout = true;
+          preKey = `press_pre_${seasonStr}_playoff_${poPhase}_${currEv.stage}_${f.homeId}_${f.awayId}`;
         }
       } else if (currEv.type === 'europe' && leagueState.europeanCupState) {
         const ec = leagueState.europeanCupState;
@@ -3338,7 +3524,7 @@ export default function LeagueDashboard() {
     }
   }
 
-  const isAperturaClausuraLeague = country === "argentina" || country === "colombia" || country === "mexico";
+  const isAperturaClausuraLeague = isAperturaClausuraSeason(country, season);
   const halfRounds = leagueState.fixtures ? Math.floor(leagueState.fixtures.length / 2) : (teams ? (teams.length % 2 === 0 ? teams.length - 1 : teams.length) : 19);
   const activeSubStandings = subStandingsTab || (currentRound <= halfRounds ? "apertura" : "clausura");
 
@@ -3376,12 +3562,22 @@ export default function LeagueDashboard() {
     return getCupExpectation(cupTeam, europeanCup, rules, europeanCupState.teams);
   })();
 
-  // Get Player's Match for the round (Domestic / Domestic Cup)
+  // Get Player's Match for the round (Domestic / Domestic Cup / League Playoffs)
   let playerFixture = null;
   let opponentTeamObj = null;
   let isHome = true;
   const isDomesticCupNext = !isSeasonOver && currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup);
+  const isLeaguePlayoffNext = !isSeasonOver && currentEvent && (currentEvent.type === "league_playoff" || currentEvent.isLeaguePlayoff) && Boolean(leagueState?.leaguePlayoffState?.enabled);
   const isEuropeanQualifierNext = !isSeasonOver && currentEvent && currentEvent.type === "europe_qualifier" && Boolean(leagueState?.europeanQualifierState);
+
+  const activePlayoffPhase = isLeaguePlayoffNext ? (currentEvent.phase || "season") : null;
+  const activePlayoffBracket = isLeaguePlayoffNext ? (leagueState?.leaguePlayoffState?.brackets?.[activePlayoffPhase] || null) : null;
+  const activePlayoffStageLabel = isLeaguePlayoffNext
+    ? getPlayoffStageDisplayName(currentEvent.stage, activePlayoffPhase, leagueState?.leaguePlayoffState)
+    : "";
+  const playerPlayoffStatusInfo = isLeaguePlayoffNext
+    ? getPlayerPlayoffStatus(activePlayoffBracket, currentEvent.stage, playerTeamId)
+    : { status: "idle", match: null };
 
   if (!isSeasonOver) {
     if (isEuropeanQualifierNext) {
@@ -3392,6 +3588,13 @@ export default function LeagueDashboard() {
       playerFixture = isLeg1
         ? { homeId: qualState.leg1HomeId, awayId: qualState.leg1AwayId, played: false, homeScore: 0, awayScore: 0 }
         : { homeId: qualState.leg2HomeId, awayId: qualState.leg2AwayId, played: false, homeScore: 0, awayScore: 0 };
+    } else if (isLeaguePlayoffNext && activePlayoffBracket) {
+      playerFixture = playerPlayoffStatusInfo.match || null;
+      if (playerFixture) {
+        isHome = playerFixture.homeId === playerTeamId;
+        const opponentId = isHome ? playerFixture.awayId : playerFixture.homeId;
+        opponentTeamObj = teams.find(t => t.idnum === opponentId);
+      }
     } else if (currentEvent.type === "league") {
       const roundFixtures = fixtures[currentEvent.index - 1];
       if (roundFixtures) {
@@ -4951,6 +5154,149 @@ export default function LeagueDashboard() {
     setResultsModalOpen(true);
   };
 
+  const simulateLeaguePlayoffRound = () => {
+    const stateCopy = JSON.parse(JSON.stringify(leagueState));
+    const ev = stateCopy?.calendar?.[stateCopy.calendarIndex];
+    if (!stateCopy || !ev || !stateCopy.leaguePlayoffState?.enabled) return;
+
+    const poState = stateCopy.leaguePlayoffState;
+    const phase = ev.phase || "season";
+    let bracket = poState.brackets?.[phase];
+    if (!bracket) {
+      stateCopy.calendarIndex += 1;
+      localStorage.setItem("retro_league_career", JSON.stringify(stateCopy));
+      setLeagueState(stateCopy);
+      return;
+    }
+
+    // Safety net: seed bracket if somehow still pending
+    if (bracket.status === "pending") {
+      const halfR = stateCopy.fixtures ? Math.floor(stateCopy.fixtures.length / 2) : 19;
+      const totR = getTotalLeagueRounds(stateCopy.teams, stateCopy.country, stateCopy.fixtures);
+      const phaseStandings = phase === "apertura"
+        ? calculateStandingsForRounds(stateCopy.teams, stateCopy.fixtures, 1, halfR)
+        : (phase === "clausura"
+          ? calculateStandingsForRounds(stateCopy.teams, stateCopy.fixtures, halfR + 1, totR)
+          : [...stateCopy.teams].sort((a, b) => (b.points - a.points) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf)));
+      bracket = seedLeaguePlayoffBracket(poState, phase, phaseStandings);
+      if (bracket) {
+        poState.brackets[phase] = bracket;
+        if (phase === "season" && poState.regularSeasonAward && bracket.regularSeasonLeaderName) {
+          stateCopy.supportersShieldWinner = bracket.regularSeasonLeaderName;
+        }
+      }
+    }
+
+    if (!bracket || bracket.isCompleted) {
+      stateCopy.calendarIndex += 1;
+      localStorage.setItem("retro_league_career", JSON.stringify(stateCopy));
+      setLeagueState(stateCopy);
+      return;
+    }
+
+    const stage = ev.stage || bracket.stage;
+    const matches = bracket.knockoutState?.[stage] || [];
+
+    matches.forEach(m => {
+      if (!m.played) {
+        const h = stateCopy.teams.find(t => t.idnum === m.homeId) || { attack: 5, midfield: 5, defense: 5 };
+        const a = stateCopy.teams.find(t => t.idnum === m.awayId) || { attack: 5, midfield: 5, defense: 5 };
+        const { homeGoals, awayGoals } = simulateFixture(h, a);
+        m.homeScore = homeGoals;
+        m.awayScore = awayGoals;
+        m.played = true;
+
+        if (homeGoals === awayGoals) {
+          let pHome = 5, pAway = 4;
+          if (Math.random() < 0.5) {
+            pHome = 4;
+            pAway = 5;
+          }
+          m.penaltyHomeScore = pHome;
+          m.penaltyAwayScore = pAway;
+          m.winnerId = pHome > pAway ? m.homeId : m.awayId;
+        } else {
+          m.winnerId = homeGoals > awayGoals ? m.homeId : m.awayId;
+        }
+      }
+    });
+
+    const updatedPlayoffState = advanceLeaguePlayoffBracket(poState, phase);
+    stateCopy.leaguePlayoffState = updatedPlayoffState;
+    const updatedBracket = updatedPlayoffState.brackets[phase];
+    const stageLabel = getPlayoffStageDisplayName(stage, phase, updatedPlayoffState);
+
+    // Record player's playoff match to lifetime manager profile & news
+    const pId = stateCopy.playerTeamId;
+    const userMatch = matches.find(m => m.homeId === pId || m.awayId === pId);
+    if (userMatch && !stateCopy.isUnemployed) {
+      const isHomeMatch = userMatch.homeId === pId;
+      const pGoals90 = isHomeMatch ? userMatch.homeScore : userMatch.awayScore;
+      const oGoals90 = isHomeMatch ? userMatch.awayScore : userMatch.homeScore;
+      const oppId = isHomeMatch ? userMatch.awayId : userMatch.homeId;
+      const playerTeam = stateCopy.teams.find(t => t.idnum === pId);
+      const oppTeamPo = stateCopy.teams.find(t => t.idnum === oppId);
+      const winnerId = getPlayoffMatchWinnerId(userMatch);
+      const isWinner = winnerId === pId;
+      const wonPens = (userMatch.homeScore === userMatch.awayScore) && isWinner;
+
+      const profUpdated = recordLiveUserMatchToProfile({
+        matchKey: `${stateCopy.season}:playoff:${phase}:${stage}:${userMatch.homeId}-${userMatch.awayId}`,
+        playerGoals: pGoals90,
+        opponentGoals: oGoals90,
+        isHome: isHomeMatch,
+        playerTeam,
+        opponentTeam: oppTeamPo,
+        wonOnPenalties: wonPens,
+        season: stateCopy.season,
+        country: stateCopy.country,
+        division: stateCopy.division || 1,
+        competitionLabel: updatedBracket?.title || updatedPlayoffState.name || 'Playoffs',
+        fallbackManagerName: stateCopy.managerName
+      });
+      if (profUpdated) setManagerProfile(profUpdated);
+    }
+
+    // If Championship Final completed, declare the champion cleanly!
+    if (updatedBracket?.isCompleted && updatedBracket?.winnerName) {
+      if (phase === "apertura") {
+        stateCopy.aperturaChampion = updatedBracket.winnerName;
+      } else if (phase === "clausura") {
+        stateCopy.clausuraChampion = updatedBracket.winnerName;
+      } else {
+        stateCopy.playoffChampion = updatedBracket.winnerName;
+      }
+
+      const trophyTitle = phase === "apertura"
+        ? `${cap(stateCopy.country)} Apertura Champion`
+        : (phase === "clausura"
+          ? `${cap(stateCopy.country)} Clausura Champion`
+          : (updatedPlayoffState.trophyLabel || `${cap(stateCopy.country)} Playoff Champion`));
+
+      stateCopy.newsFeed = appendAndPruneNews(stateCopy.newsFeed, {
+        id: `news_playoff_champ_${phase}_${Date.now()}`,
+        round: stateCopy.currentRound || 1,
+        dateStr: stageLabel,
+        category: "cup",
+        categoryLabel: `🏆 ${trophyTitle.toUpperCase()}`,
+        title: `🏆 ${updatedBracket.winnerName} Win the ${updatedBracket.title}!`,
+        summary: `${updatedBracket.winnerName} triumphed in the ${stageLabel} to lift the ${trophyTitle}!`,
+        body: `Glory on the biggest stage! ${updatedBracket.winnerName} conquered the ${updatedBracket.title} bracket to be crowned ${trophyTitle} for the ${stateCopy.season} campaign!`,
+        isRead: false,
+        timestamp: Date.now()
+      }, stateCopy.currentRound || 1);
+    }
+
+    stateCopy.calendarIndex += 1;
+    localStorage.setItem("retro_league_career", JSON.stringify(stateCopy));
+    setLeagueState(stateCopy);
+
+    setResultsModalFixtures(matches);
+    setResultsModalTitle(`${(updatedBracket?.title || updatedPlayoffState.name).toUpperCase()} - ${stageLabel.toUpperCase()}`);
+    setResultsModalTheme("#ffd700");
+    setResultsModalOpen(true);
+  };
+
   const simulateEuropeanQualifierLeg = () => {
     const stateCopy = JSON.parse(JSON.stringify(leagueState));
     const qualState = stateCopy?.europeanQualifierState;
@@ -5139,6 +5485,8 @@ export default function LeagueDashboard() {
 
     if (isEuropeanQualifierNext) {
       simulateEuropeanQualifierLeg();
+    } else if (isLeaguePlayoffNext) {
+      simulateLeaguePlayoffRound();
     } else if (currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup)) {
       simulateDomesticCupRound();
     } else if (isEuropeanMatchNext) {
@@ -5395,18 +5743,19 @@ export default function LeagueDashboard() {
     <div className="Match team-select-container league-dashboard-arena">
       <div className="matchheader selector-header" style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1100px' }}>
         <div>
-          <h1 className="glowing-header-text" style={{ textAlign: 'left', fontSize: '32px' }}>LEAGUE & CUPS OFFICE</h1>
+          <h1 className="glowing-header-text" style={{ textAlign: 'left', fontSize: '32px' }}>
+            {getLeagueTitle(country, season, division).toUpperCase()}
+          </h1>
           <p className="lobby-subtitle" style={{ textAlign: 'left' }}>
-            Season {season}
+            {season}
             {isAperturaClausuraLeague && (
               isSeasonOver
                 ? " (Season Over)"
                 : (currentRound <= halfRounds ? " (Apertura)" : " (Clausura)")
             )}
-            {" "} - {cap(country)} {division === 2 ? "Division 2" : "Division 1"}
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginTop: '4px', fontSize: '11.5px', color: '#e2e8f0' }}>
-            <span style={{ color: '#94a3b8' }}>👔 Manager:</span>
+            <span style={{ color: '#94a3b8' }}>{getManagerDefaultAvatarEmoji(managerProfile?.gender)} Manager:</span>
             {(managerProfile?.nationality || leagueState?.managerNationality) && (
               <NationFlag nation={managerProfile?.nationality || leagueState?.managerNationality} size={16} />
             )}
@@ -5445,14 +5794,16 @@ export default function LeagueDashboard() {
 
           {!isSeasonOver ? (
             calendar ? (
-              <div className="round-badge animated-slide-in" style={{ borderColor: isEuropeanQualifierNext ? '#ffd700' : (isEuropeanMatchNext ? '#00e5ff' : (isDomesticCupNext ? '#ff0055' : '#00ff64')) }}>
-                <span className="round-badge-title" style={{ color: isEuropeanQualifierNext ? '#ffd700' : (isEuropeanMatchNext ? '#00e5ff' : (isDomesticCupNext ? '#ff0055' : '#00ff64')) }}>
-                  {isEuropeanQualifierNext ? "UEFA PLAY-OFF" : (isEuropeanMatchNext ? "MIDWEEK" : (isDomesticCupNext ? "DOMESTIC CUP" : "WEEKEND"))}
+              <div className="round-badge animated-slide-in" style={{ borderColor: (isEuropeanQualifierNext || isLeaguePlayoffNext) ? '#ffd700' : (isEuropeanMatchNext ? '#00e5ff' : (isDomesticCupNext ? '#ff0055' : '#00ff64')) }}>
+                <span className="round-badge-title" style={{ color: (isEuropeanQualifierNext || isLeaguePlayoffNext) ? '#ffd700' : (isEuropeanMatchNext ? '#00e5ff' : (isDomesticCupNext ? '#ff0055' : '#00ff64')) }}>
+                  {isEuropeanQualifierNext ? "UEFA PLAY-OFF" : (isLeaguePlayoffNext ? (leagueState?.leaguePlayoffState?.shortName || "PLAYOFFS") : (isEuropeanMatchNext ? "MIDWEEK" : (isDomesticCupNext ? "DOMESTIC CUP" : "WEEKEND")))}
                 </span>
-                <span className="round-badge-num" style={{ color: '#fff', fontSize: (isDomesticCupNext || isEuropeanQualifierNext) ? '11px' : '18px' }}>
+                <span className="round-badge-num" style={{ color: '#fff', fontSize: (isDomesticCupNext || isEuropeanQualifierNext || isLeaguePlayoffNext) ? '11px' : '18px' }}>
                   {isEuropeanQualifierNext
                     ? `3RD QUAL. LEG ${currentEvent.leg}`
-                    : (isEuropeanMatchNext ? `CUP MD ${currentEvent.matchday}` : (isDomesticCupNext ? (CUP_STAGE_NAMES[currentEvent?.stage] || currentEvent?.stage || "CUP ROUND") : `LEAGUE ${currentEvent?.index}`))}
+                    : (isLeaguePlayoffNext
+                      ? activePlayoffStageLabel.toUpperCase()
+                      : (isEuropeanMatchNext ? `CUP MD ${currentEvent.matchday}` : (isDomesticCupNext ? (CUP_STAGE_NAMES[currentEvent?.stage] || currentEvent?.stage || "CUP ROUND") : `LEAGUE ${currentEvent?.index}`)))}
                 </span>
               </div>
             ) : (
@@ -5649,7 +6000,9 @@ export default function LeagueDashboard() {
               {activeCalendarView.upcomingEvents.slice(0, 4).map((uEv, uIdx) => {
                 const tag = uEv.type === 'europe' || uEv.type === 'europe_qualifier'
                   ? (leagueState.europeanCup || 'EUR').toUpperCase()
-                  : ((uEv.type === 'domestic_cup' || uEv.isDomesticCup) ? 'CUP' : `R${uEv.index || ''}`);
+                  : ((uEv.type === 'league_playoff' || uEv.isLeaguePlayoff)
+                    ? 'PO'
+                    : ((uEv.type === 'domestic_cup' || uEv.isDomesticCup) ? 'CUP' : `R${uEv.index || ''}`));
                 const isNext = uIdx === 0;
                 return (
                   <span
@@ -5944,6 +6297,21 @@ export default function LeagueDashboard() {
               >
                 🏆 DOMESTIC LEAGUE
               </button>
+              {leagueState?.leaguePlayoffState?.enabled && (
+                <button
+                  onClick={() => setActiveTab("playoffs")}
+                  className="back-home-btn"
+                  style={{
+                    fontSize: '11px',
+                    padding: '6px 12px',
+                    borderColor: activeTab === "playoffs" ? '#ffd700' : 'rgba(255,255,255,0.1)',
+                    background: activeTab === "playoffs" ? 'rgba(255, 215, 0, 0.14)' : 'transparent',
+                    color: activeTab === "playoffs" ? '#ffd700' : '#888'
+                  }}
+                >
+                  🏅 {leagueState.leaguePlayoffState.shortName || "PLAYOFFS"}
+                </button>
+              )}
               {leagueState?.domesticCupState && (
                 <button
                   onClick={() => setActiveTab("cup")}
@@ -6135,9 +6503,16 @@ export default function LeagueDashboard() {
                                   <span style={{ minWidth: '24px', display: 'inline-block' }}>{index + 1}.</span>
                                   {(() => {
                                     const pos = index + 1;
+                                    const showPlayoffDots = Boolean(
+                                      leagueState?.leaguePlayoffState?.enabled &&
+                                      (!isAperturaClausuraLeague || activeSubStandings !== "aggregate")
+                                    );
                                     const showQualDots = !isAperturaClausuraLeague || activeSubStandings === "aggregate";
                                     let color = null;
-                                    if (showQualDots) {
+                                    if (showPlayoffDots && pos <= (leagueState.leaguePlayoffState.qualifiersCount || 8)) {
+                                      const poBye = leagueState.leaguePlayoffState.byeCount || 0;
+                                      color = (poBye > 0 && pos <= poBye) ? '#00ff64' : '#ffd700';
+                                    } else if (showQualDots) {
                                       if (division === 2) {
                                         if (pos <= 3) color = '#00ff64'; // Green for Promotion
                                       } else {
@@ -6351,6 +6726,255 @@ export default function LeagueDashboard() {
                   </div>
                 )}
               </>
+            ) : activeTab === "playoffs" && leagueState?.leaguePlayoffState?.enabled ? (
+              (() => {
+                const poState = leagueState.leaguePlayoffState;
+                const isSplitMode = poState.mode === "apertura_clausura";
+                const defaultPhase = isSplitMode
+                  ? (activePlayoffPhase || (currentRound <= halfRounds ? "apertura" : "clausura"))
+                  : "season";
+                const viewPhase = (selectedPlayoffPhase && poState.brackets?.[selectedPlayoffPhase])
+                  ? selectedPlayoffPhase
+                  : defaultPhase;
+                const bracket = poState.brackets?.[viewPhase];
+                const viewStage = (selectedPlayoffStage && bracket?.stages?.includes(selectedPlayoffStage))
+                  ? selectedPlayoffStage
+                  : (bracket?.stage || poState.stages?.[0]);
+
+                const projectedStandings = (() => {
+                  if (!bracket || bracket.status !== "pending") return [];
+                  if (viewPhase === "apertura") {
+                    return calculateStandingsForRounds(teams, fixtures, 1, halfRounds);
+                  }
+                  if (viewPhase === "clausura") {
+                    return calculateStandingsForRounds(teams, fixtures, halfRounds + 1, totalRounds);
+                  }
+                  return [...teams].sort((a, b) => (b.points - a.points) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf));
+                })();
+
+                return (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                      <div>
+                        <h3 className="team-card-title" style={{ textAlign: 'left', margin: 0, color: '#ffd700' }}>
+                          🏅 {(bracket?.title || poState.name).toUpperCase()}
+                        </h3>
+                        <span style={{ fontSize: '10px', color: '#94a3b8' }}>
+                          {poState.eraLabel}
+                          {poState.regularSeasonAward && (leagueState.supportersShieldWinner || bracket?.regularSeasonLeaderName)
+                            ? ` • ${poState.regularSeasonAward}: ${leagueState.supportersShieldWinner || bracket?.regularSeasonLeaderName}`
+                            : ''}
+                        </span>
+                      </div>
+                      <span style={{ fontSize: '10.5px', color: '#ffd700', fontWeight: 'bold', fontFamily: 'Orbitron' }}>
+                        {bracket?.isCompleted
+                          ? `🏆 CHAMPION: ${bracket.winnerName?.toUpperCase()}`
+                          : (bracket?.status === "pending"
+                            ? `TOP ${poState.qualifiersCount} QUALIFY`
+                            : `STAGE: ${getPlayoffStageDisplayName(bracket?.stage, viewPhase, poState).toUpperCase()}`)}
+                      </span>
+                    </div>
+
+                    {isSplitMode && (
+                      <div style={{ display: 'flex', gap: '8px' }}>
+                        {["apertura", "clausura"].map((ph) => {
+                          const phBracket = poState.brackets?.[ph];
+                          const active = viewPhase === ph;
+                          return (
+                            <button
+                              key={ph}
+                              onClick={() => { setSelectedPlayoffPhase(ph); setSelectedPlayoffStage(null); }}
+                              className="back-home-btn"
+                              style={{
+                                fontSize: '10.5px',
+                                padding: '5px 12px',
+                                borderColor: active ? '#ffd700' : 'rgba(255,255,255,0.12)',
+                                background: active ? 'rgba(255, 215, 0, 0.14)' : 'transparent',
+                                color: active ? '#ffd700' : '#888'
+                              }}
+                            >
+                              {ph.toUpperCase()} {phBracket?.isCompleted ? '✓' : (phBracket?.status === 'active' ? '⚡' : '')}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {bracket?.status === "pending" ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <div style={{
+                          padding: '10px 12px',
+                          borderRadius: '8px',
+                          background: 'rgba(255, 215, 0, 0.06)',
+                          border: '1px solid rgba(255, 215, 0, 0.25)',
+                          fontSize: '11px',
+                          color: '#e2e8f0'
+                        }}>
+                          <strong style={{ color: '#ffd700' }}>LIVE PLAYOFF PICTURE:</strong>{" "}
+                          The bracket will lock automatically once the {viewPhase === "apertura" ? "Apertura" : (viewPhase === "clausura" ? "Clausura" : "regular season")} rounds finish.
+                          {poState.byeCount > 0
+                            ? ` Top ${poState.byeCount} earn a First-Round Bye; seeds #${poState.byeCount + 1}–#${poState.qualifiersCount} enter the opening knockout round.`
+                            : ` Top ${poState.qualifiersCount} advance to sudden-death knockout rounds (higher seed hosts).`}
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '8px' }}>
+                          {projectedStandings.slice(0, poState.qualifiersCount).map((tm, idx) => {
+                            const seed = idx + 1;
+                            const isUser = tm.idnum === playerTeamId;
+                            const hasBye = (poState.byeCount || 0) > 0 && seed <= poState.byeCount;
+                            return (
+                              <div
+                                key={tm.idnum}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  gap: '8px',
+                                  padding: '7px 10px',
+                                  borderRadius: '7px',
+                                  background: isUser ? 'rgba(0, 255, 100, 0.1)' : 'rgba(0, 0, 0, 0.35)',
+                                  border: isUser ? '1px solid #00ff64' : '1px solid rgba(255,255,255,0.08)'
+                                }}
+                              >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
+                                  <span style={{ fontFamily: 'Orbitron', fontSize: '10.5px', fontWeight: 'bold', color: '#ffd700', minWidth: '24px' }}>
+                                    #{seed}
+                                  </span>
+                                  <TeamFlag primaryColor={tm.primaryColor} secondaryColor={tm.secondaryColor} size={18} />
+                                  <span style={{ fontSize: '11.5px', color: isUser ? '#00ff64' : '#fff', fontWeight: isUser ? 'bold' : 'normal', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                    {tm.name}
+                                  </span>
+                                </div>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0 }}>
+                                  {hasBye && (
+                                    <span style={{ fontSize: '8.5px', padding: '1px 5px', borderRadius: '4px', background: 'rgba(0,255,100,0.16)', color: '#00ff64', fontFamily: 'Orbitron', fontWeight: 'bold' }}>
+                                      BYE
+                                    </span>
+                                  )}
+                                  <span style={{ fontSize: '10.5px', color: '#94a3b8', fontFamily: 'Orbitron' }}>{tm.points}p</span>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <div style={{ display: 'flex', gap: '6px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                          {(bracket?.stages || []).map((stg) => {
+                            const isCurrent = !bracket.isCompleted && bracket.stage === stg;
+                            const matches = bracket.knockoutState?.[stg] || [];
+                            const isPlayed = matches.length > 0 && matches.every(m => m.played);
+                            const isSelected = viewStage === stg;
+                            return (
+                              <button
+                                key={stg}
+                                onClick={() => setSelectedPlayoffStage(stg)}
+                                style={{
+                                  padding: '5px 10px',
+                                  borderRadius: '6px',
+                                  fontSize: '10px',
+                                  fontWeight: 'bold',
+                                  fontFamily: 'Orbitron, sans-serif',
+                                  letterSpacing: '0.5px',
+                                  cursor: 'pointer',
+                                  border: isSelected ? '1px solid #ffd700' : '1px solid rgba(255,255,255,0.08)',
+                                  background: isSelected ? 'rgba(255, 215, 0, 0.18)' : 'rgba(0,0,0,0.3)',
+                                  color: isSelected ? '#ffd700' : (isPlayed ? '#00ff64' : '#888')
+                                }}
+                              >
+                                {(PLAYOFF_STAGE_NAMES[stg] || stg).toUpperCase()} {isCurrent ? '⚡' : (isPlayed ? '✓' : '')}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {(() => {
+                          const stageMatches = bracket?.knockoutState?.[viewStage] || [];
+                          if (stageMatches.length === 0) {
+                            return (
+                              <div style={{ textAlign: 'center', padding: '20px', color: '#888', fontFamily: 'Orbitron', fontSize: '12px' }}>
+                                Matchups for this stage will be seeded once the previous round concludes.
+                              </div>
+                            );
+                          }
+                          return (
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(245px, 1fr))', gap: '10px' }}>
+                              {stageMatches.map((m) => {
+                                const isUserMatch = m.homeId === playerTeamId || m.awayId === playerTeamId;
+                                const homeTeamObj = teams.find(t => t.idnum === m.homeId) || bracket.seededTeams?.find(t => t.idnum === m.homeId);
+                                const awayTeamObj = teams.find(t => t.idnum === m.awayId) || bracket.seededTeams?.find(t => t.idnum === m.awayId);
+                                const winnerId = m.played ? getPlayoffMatchWinnerId(m) : null;
+                                return (
+                                  <div
+                                    key={m.id}
+                                    style={{
+                                      background: isUserMatch ? 'rgba(255, 215, 0, 0.12)' : 'rgba(0, 0, 0, 0.35)',
+                                      border: isUserMatch ? '1.5px solid #ffd700' : '1px solid rgba(255, 255, 255, 0.08)',
+                                      borderRadius: '8px',
+                                      padding: '8px 12px',
+                                      display: 'flex',
+                                      flexDirection: 'column',
+                                      gap: '5px'
+                                    }}
+                                  >
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: isUserMatch ? '#ffd700' : '#888', fontWeight: 'bold', fontFamily: 'Orbitron' }}>
+                                      <span>{m.stageName || getPlayoffStageDisplayName(viewStage, viewPhase, poState)}</span>
+                                      <span>{m.played ? (m.penaltyHomeScore !== null ? 'PENALTIES' : 'FULL TIME') : 'UPCOMING'}</span>
+                                    </div>
+
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flex: 1, minWidth: 0 }}>
+                                        {m.homeSeed && <span style={{ fontSize: '9px', color: '#ffd700', fontFamily: 'Orbitron' }}>#{m.homeSeed}</span>}
+                                        {homeTeamObj && <TeamFlag primaryColor={homeTeamObj.primaryColor} secondaryColor={homeTeamObj.secondaryColor} size={17} />}
+                                        <span style={{
+                                          fontSize: '11.5px',
+                                          fontWeight: (m.homeId === playerTeamId || winnerId === m.homeId) ? 'bold' : 'normal',
+                                          color: m.homeId === playerTeamId ? '#00ff64' : (winnerId === m.homeId ? '#ffd700' : '#fff'),
+                                          whiteSpace: 'nowrap',
+                                          overflow: 'hidden',
+                                          textOverflow: 'ellipsis'
+                                        }}>
+                                          {m.homeName}
+                                        </span>
+                                      </div>
+
+                                      <div style={{ padding: '2px 6px', background: 'rgba(0,0,0,0.6)', borderRadius: '4px', fontSize: '11.5px', fontWeight: 'bold', fontFamily: 'Orbitron', color: m.played ? '#ffd700' : '#666', flexShrink: 0 }}>
+                                        {m.played ? `${m.homeScore} - ${m.awayScore}` : 'VS'}
+                                      </div>
+
+                                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flex: 1, justifyContent: 'flex-end', minWidth: 0 }}>
+                                        <span style={{
+                                          fontSize: '11.5px',
+                                          fontWeight: (m.awayId === playerTeamId || winnerId === m.awayId) ? 'bold' : 'normal',
+                                          color: m.awayId === playerTeamId ? '#00ff64' : (winnerId === m.awayId ? '#ffd700' : '#fff'),
+                                          whiteSpace: 'nowrap',
+                                          overflow: 'hidden',
+                                          textOverflow: 'ellipsis'
+                                        }}>
+                                          {m.awayName}
+                                        </span>
+                                        {awayTeamObj && <TeamFlag primaryColor={awayTeamObj.primaryColor} secondaryColor={awayTeamObj.secondaryColor} size={17} />}
+                                        {m.awaySeed && <span style={{ fontSize: '9px', color: '#ffd700', fontFamily: 'Orbitron' }}>#{m.awaySeed}</span>}
+                                      </div>
+                                    </div>
+
+                                    {m.played && m.penaltyHomeScore !== null && (
+                                      <div style={{ textAlign: 'center', fontSize: '9.5px', color: '#00e5ff', fontFamily: 'Orbitron', marginTop: '1px' }}>
+                                        Pens: {m.penaltyHomeScore} - {m.penaltyAwayScore}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()
             ) : activeTab === "cup" ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -6794,26 +7418,46 @@ export default function LeagueDashboard() {
                     </>
                   ) : (
                     <>
-                      <h3 className="team-card-title" style={{ color: isEuropeanQualifierNext ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : '#00ff64') }}>
+                      <h3 className="team-card-title" style={{ color: (isEuropeanQualifierNext || isLeaguePlayoffNext) ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : '#00ff64') }}>
                         {isEuropeanQualifierNext
                           ? `🏆 ${leagueState?.europeanQualifierState?.competitionLabel || 'UEFA'} 3RD QUALIFYING ROUND (LEG ${currentEvent.leg}/2)`
-                          : (isDomesticCupNext ? `🥊 ${leagueState?.domesticCupState?.cupName?.toUpperCase() || 'DOMESTIC CUP'} MATCH` : "NEXT MATCH FIXTURE")}
+                          : (isLeaguePlayoffNext
+                            ? `🏅 ${(activePlayoffBracket?.title || leagueState?.leaguePlayoffState?.name || 'PLAYOFFS').toUpperCase()} — ${activePlayoffStageLabel.toUpperCase()}`
+                            : (isDomesticCupNext ? `🥊 ${leagueState?.domesticCupState?.cupName?.toUpperCase() || 'DOMESTIC CUP'} MATCH` : "NEXT MATCH FIXTURE"))}
                       </h3>
 
                       {(!playerFixture || !opponentTeamObj) ? (
                         <div style={{ margin: '15px 0', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                          <span style={{ fontSize: '32px' }}>{isDomesticCupEliminated ? '❌' : '🥊'}</span>
+                          <span style={{ fontSize: '32px' }}>
+                            {isLeaguePlayoffNext
+                              ? (playerPlayoffStatusInfo.status === 'bye' ? '🛡️' : '🏅')
+                              : (isDomesticCupEliminated ? '❌' : '🥊')}
+                          </span>
                           <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#fff' }}>
-                            {isDomesticCupNext
-                              ? (isDomesticCupEliminated ? "ELIMINATED FROM CUP" : "REST / NEUTRAL CUP ROUND")
-                              : "NO UPCOMING FIXTURE"}
+                            {isLeaguePlayoffNext
+                              ? (playerPlayoffStatusInfo.status === 'bye'
+                                ? "FIRST-ROUND BYE"
+                                : (playerPlayoffStatusInfo.status === 'not_qualified'
+                                  ? "DID NOT QUALIFY FOR PLAYOFFS"
+                                  : (playerPlayoffStatusInfo.status === 'eliminated'
+                                    ? "ELIMINATED FROM PLAYOFFS"
+                                    : "PLAYOFF ROUND IN PROGRESS")))
+                              : (isDomesticCupNext
+                                ? (isDomesticCupEliminated ? "ELIMINATED FROM CUP" : "REST / NEUTRAL CUP ROUND")
+                                : "NO UPCOMING FIXTURE")}
                           </span>
                           <span style={{ fontSize: '11px', color: '#aaa', padding: '0 15px', lineHeight: '1.4' }}>
-                            {isDomesticCupNext
-                              ? (isDomesticCupEliminated
-                                ? "You were eliminated in an earlier round. Click below to simulate this cup round and view the results."
-                                : "Your team has no match in this stage. Click below to simulate the round.")
-                              : "No upcoming match scheduled."}
+                            {isLeaguePlayoffNext
+                              ? (playerPlayoffStatusInfo.status === 'bye'
+                                ? "Your high regular-season seed earned a First-Round Bye! Simulate this round to find out who you face next."
+                                : (playerPlayoffStatusInfo.status === 'not_qualified'
+                                  ? "Your club finished outside the playoff spots. Simulate this playoff round to view the bracket results."
+                                  : "Simulate this knockout round to advance the playoff bracket."))
+                              : (isDomesticCupNext
+                                ? (isDomesticCupEliminated
+                                  ? "You were eliminated in an earlier round. Click below to simulate this cup round and view the results."
+                                  : "Your team has no match in this stage. Click below to simulate the round.")
+                                : "No upcoming match scheduled.")}
                           </span>
                         </div>
                       ) : (
@@ -6874,10 +7518,19 @@ export default function LeagueDashboard() {
                       {(!playerFixture || !opponentTeamObj) ? (
                         <button
                           className="match-control-btn kickoff-theme-btn glowing-btn pulse"
-                          style={{ width: '95%', background: isDomesticCupNext ? 'linear-gradient(135deg, #ff0055, #ff4081)' : undefined, borderColor: isDomesticCupNext ? '#ff0055' : undefined }}
+                          style={{
+                            width: '95%',
+                            background: isLeaguePlayoffNext
+                              ? 'linear-gradient(135deg, #ffb300, #ffd700)'
+                              : (isDomesticCupNext ? 'linear-gradient(135deg, #ff0055, #ff4081)' : undefined),
+                            borderColor: isLeaguePlayoffNext ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : undefined),
+                            color: isLeaguePlayoffNext ? '#121217' : undefined
+                          }}
                           onClick={handleSimulateRound}
                         >
-                          {isDomesticCupNext ? "SIMULATE CUP ROUND ➔" : "SIMULATE ROUND ➔"}
+                          {isLeaguePlayoffNext
+                            ? "SIMULATE PLAYOFF ROUND ➔"
+                            : (isDomesticCupNext ? "SIMULATE CUP ROUND ➔" : "SIMULATE ROUND ➔")}
                         </button>
                       ) : (
                         <div style={{ display: 'flex', flexDirection: 'column', width: '95%', gap: '6px', alignItems: 'center' }}>
@@ -6889,15 +7542,15 @@ export default function LeagueDashboard() {
                               style={{
                                 flex: 1,
                                 background: isMatchdayReady
-                                  ? (isEuropeanQualifierNext
+                                  ? ((isEuropeanQualifierNext || isLeaguePlayoffNext)
                                     ? 'linear-gradient(135deg, #ffb300, #ffd700)'
                                     : (isDomesticCupNext ? 'linear-gradient(135deg, #ff0055, #ff4081)' : undefined))
                                   : 'rgba(255,255,255,0.04)',
                                 borderColor: isMatchdayReady
-                                  ? (isEuropeanQualifierNext ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : undefined))
+                                  ? ((isEuropeanQualifierNext || isLeaguePlayoffNext) ? '#ffd700' : (isDomesticCupNext ? '#ff0055' : undefined))
                                   : 'rgba(255,255,255,0.12)',
                                 color: isMatchdayReady
-                                  ? (isEuropeanQualifierNext ? '#121217' : undefined)
+                                  ? ((isEuropeanQualifierNext || isLeaguePlayoffNext) ? '#121217' : undefined)
                                   : '#64748b',
                                 opacity: isMatchdayReady ? 1 : 0.45,
                                 cursor: isMatchdayReady ? 'pointer' : 'not-allowed'
@@ -6907,7 +7560,9 @@ export default function LeagueDashboard() {
                               {isMatchdayReady
                                 ? (isEuropeanQualifierNext
                                   ? `PLAY QUALIFIER LEG ${currentEvent.leg} ➔`
-                                  : (isDomesticCupNext ? `PLAY CUP MATCH ➔` : `PLAY ROUND ${currentEvent.index}`))
+                                  : (isLeaguePlayoffNext
+                                    ? `PLAY PLAYOFF MATCH ➔`
+                                    : (isDomesticCupNext ? `PLAY CUP MATCH ➔` : `PLAY ROUND ${currentEvent.index}`)))
                                 : `🔒 MATCHDAY: ${activeCalendarView?.nextMatchFormatted?.toUpperCase()}`}
                             </button>
                             <button
@@ -7200,7 +7855,7 @@ export default function LeagueDashboard() {
                 {(editPhoto || managerProfile?.photo) ? (
                   <img src={editPhoto || managerProfile?.photo} alt="Manager Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
-                  <span style={{ fontSize: '68px' }}>👔</span>
+                  <span style={{ fontSize: '68px' }}>{getManagerDefaultAvatarEmoji(managerProfile?.gender)}</span>
                 )}
               </div>
 

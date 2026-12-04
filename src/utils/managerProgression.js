@@ -16,9 +16,94 @@ export const PRESTIGE_WEIGHTS = {
   CUP_TITLE: 500
 };
 
+export const MANAGER_SETUP_STORAGE_KEY = 'retro_manager_setup';
+
+export const DEFAULT_MANAGER_SETUP = {
+  firstName: 'Sir',
+  lastName: 'Alex',
+  nationality: 'gb-sct',
+  gender: 'male',
+  photo: null
+};
+
+export function formatManagerFullName(firstName, lastName) {
+  const full = [String(firstName || '').trim(), String(lastName || '').trim()]
+    .filter(Boolean)
+    .join(' ');
+  return full || 'Sir Alex';
+}
+
+export function getManagerDefaultAvatarEmoji(gender = 'male') {
+  if (gender === 'female') return '👩‍💼';
+  if (gender === 'other') return '🧑‍💼';
+  return '👔';
+}
+
+export function formatManagerGenderLabel(gender) {
+  if (gender === 'female') return 'Female';
+  if (gender === 'other') return 'Other';
+  if (gender === 'male') return 'Male';
+  return '';
+}
+
+export function hasSavedManagerSetup() {
+  try {
+    return Boolean(localStorage.getItem(MANAGER_SETUP_STORAGE_KEY));
+  } catch (e) {
+    return false;
+  }
+}
+
+export function loadManagerSetup() {
+  try {
+    const raw = localStorage.getItem(MANAGER_SETUP_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const firstName = typeof parsed.firstName === 'string' ? parsed.firstName : DEFAULT_MANAGER_SETUP.firstName;
+      const lastName = typeof parsed.lastName === 'string' ? parsed.lastName : DEFAULT_MANAGER_SETUP.lastName;
+      return {
+        firstName,
+        lastName,
+        name: formatManagerFullName(firstName, lastName),
+        nationality: typeof parsed.nationality === 'string' ? parsed.nationality : DEFAULT_MANAGER_SETUP.nationality,
+        gender: parsed.gender || DEFAULT_MANAGER_SETUP.gender,
+        photo: parsed.photo || null
+      };
+    }
+  } catch (e) {
+    // Fallback to default setup
+  }
+  return {
+    ...DEFAULT_MANAGER_SETUP,
+    name: formatManagerFullName(DEFAULT_MANAGER_SETUP.firstName, DEFAULT_MANAGER_SETUP.lastName)
+  };
+}
+
+export function saveManagerSetup(setup = {}) {
+  const firstName = String(setup.firstName ?? '').trim() || DEFAULT_MANAGER_SETUP.firstName;
+  const lastName = String(setup.lastName ?? '').trim() || DEFAULT_MANAGER_SETUP.lastName;
+  const normalized = {
+    firstName,
+    lastName,
+    name: formatManagerFullName(firstName, lastName),
+    nationality: typeof setup.nationality === 'string' ? setup.nationality : DEFAULT_MANAGER_SETUP.nationality,
+    gender: setup.gender || DEFAULT_MANAGER_SETUP.gender,
+    photo: setup.photo || null
+  };
+  try {
+    localStorage.setItem(MANAGER_SETUP_STORAGE_KEY, JSON.stringify(normalized));
+  } catch (e) {
+    console.warn('Failed to save manager setup to localStorage', e);
+  }
+  return normalized;
+}
+
 export const DEFAULT_MANAGER_PROFILE = {
+  firstName: 'Sir',
+  lastName: 'Alex',
   name: 'Sir Alex',
-  nationality: '',
+  nationality: 'gb-sct',
+  gender: 'male',
   photo: null,
   seasons: 0,
   wins: 0,
@@ -106,7 +191,21 @@ export function deduplicateManagerAwards(profile) {
   };
 }
 
-export function loadManagerProfileFromStorage(fallbackName = 'Sir Alex', fallbackNationality = '') {
+export function createFreshManagerProfileFromSetup(setup = null) {
+  const active = setup || loadManagerSetup();
+  const fullName = active.name || formatManagerFullName(active.firstName, active.lastName);
+  return {
+    ...DEFAULT_MANAGER_PROFILE,
+    firstName: active.firstName || DEFAULT_MANAGER_SETUP.firstName,
+    lastName: active.lastName || DEFAULT_MANAGER_SETUP.lastName,
+    name: fullName,
+    nationality: typeof active.nationality === 'string' ? active.nationality : DEFAULT_MANAGER_SETUP.nationality,
+    gender: active.gender || DEFAULT_MANAGER_SETUP.gender,
+    photo: active.photo || null
+  };
+}
+
+export function loadManagerProfileFromStorage(fallbackName = 'Sir Alex', fallbackNationality = '', fallbackExtras = {}) {
   try {
     const raw = localStorage.getItem('retro_manager_profile');
     if (raw) {
@@ -114,7 +213,11 @@ export function loadManagerProfileFromStorage(fallbackName = 'Sir Alex', fallbac
       const base = {
         ...DEFAULT_MANAGER_PROFILE,
         ...parsed,
+        firstName: parsed.firstName || fallbackExtras.firstName || DEFAULT_MANAGER_PROFILE.firstName,
+        lastName: parsed.lastName || fallbackExtras.lastName || DEFAULT_MANAGER_PROFILE.lastName,
         nationality: parsed.nationality || fallbackNationality || '',
+        gender: parsed.gender || fallbackExtras.gender || DEFAULT_MANAGER_PROFILE.gender,
+        photo: parsed.photo !== undefined ? parsed.photo : (fallbackExtras.photo || null),
         monthlyAwardsList: Array.isArray(parsed.monthlyAwardsList) ? parsed.monthlyAwardsList : [],
         motyList: Array.isArray(parsed.motyList) ? parsed.motyList : [],
         trophiesList: Array.isArray(parsed.trophiesList) ? parsed.trophiesList : [],
@@ -134,8 +237,18 @@ export function loadManagerProfileFromStorage(fallbackName = 'Sir Alex', fallbac
   } catch (e) {
     // Fallback to default
   }
-  const defaultNat = fallbackNationality || (fallbackName === 'Sir Alex' ? 'gb-sct' : '');
-  return { ...DEFAULT_MANAGER_PROFILE, name: fallbackName || 'Sir Alex', nationality: defaultNat };
+  const setup = loadManagerSetup();
+  const resolvedName = fallbackName || setup.name || 'Sir Alex';
+  const defaultNat = fallbackNationality || setup.nationality || (resolvedName === 'Sir Alex' ? 'gb-sct' : '');
+  return {
+    ...DEFAULT_MANAGER_PROFILE,
+    firstName: fallbackExtras.firstName || setup.firstName || DEFAULT_MANAGER_SETUP.firstName,
+    lastName: fallbackExtras.lastName || setup.lastName || DEFAULT_MANAGER_SETUP.lastName,
+    name: resolvedName,
+    nationality: defaultNat,
+    gender: fallbackExtras.gender || setup.gender || DEFAULT_MANAGER_SETUP.gender,
+    photo: fallbackExtras.photo !== undefined ? fallbackExtras.photo : (setup.photo || null)
+  };
 }
 
 function getTeamAvg10(team) {

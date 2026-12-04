@@ -12,6 +12,7 @@ import TournamentDashboard from './components/TournamentDashboard';
 import PreMatch from './components/PreMatch';
 import Fixtures from './components/Fixtures';
 import Zone12EngineTestDemo from './components/Zone12EngineTestDemo';
+import ManagerSetup from './components/ManagerSetup';
 import { applyTeamTheme, resetToDefaultTheme } from './utils/themeManager';
 import { cleanStale1To5Rosters } from './data/rosters/rosterRegistry';
 
@@ -25,7 +26,7 @@ function App() {
 
   useEffect(() => {
     // When on home page or initial game mode select, use default retro green
-    if (location.pathname === '/' || location.pathname === '/friendly' || location.pathname === '/league' || location.pathname === '/tournament') {
+    if (location.pathname === '/' || location.pathname === '/manager-setup' || location.pathname === '/friendly' || location.pathname === '/league' || location.pathname === '/tournament') {
       resetToDefaultTheme();
     } else {
       // In league dashboard, tournament, pre-match, match, etc., apply the player team's theme
@@ -38,6 +39,7 @@ function App() {
 
     <Routes>
       <Route exact path="/" element={<Home />} />
+      <Route exact path="/manager-setup" element={<ManagerSetup />} />
       <Route path="/zone12-demo" element={<Zone12EngineTestDemo />} />
       <Route exact path="/friendly" element={<Friendly />} />
       <Route exact path="/pre-match" element={<PreMatch />} />

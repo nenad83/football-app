@@ -15,8 +15,15 @@ import { csudRules } from '../data/csud/csudRules';
 import { concacafRules } from '../data/concacaf/concacafRules';
 import CountryFlag from './CountryFlag';
 import NationFlag from './NationFlag';
-import { NATIONALITIES } from '../utils/nationalities';
+import ManagerSetup from './ManagerSetup';
+import {
+  createFreshManagerProfileFromSetup,
+  formatManagerGenderLabel,
+  getManagerDefaultAvatarEmoji,
+  loadManagerSetup
+} from '../utils/managerProgression';
 import { createDomesticCup, getDomesticCupExpectation } from '../utils/domesticCupGenerator';
+import { createLeaguePlayoffState, insertLeaguePlayoffsIntoCalendar } from '../utils/leaguePlayoffEngine';
 import {
   loadSeasonRosters,
   getTeamDetails,
@@ -249,10 +256,10 @@ export default function LeagueSelect() {
   const [season, setSeason] = useState("1993");
   const [country, setCountry] = useState("england");
   const [regionTab, setRegionTab] = useState("europe"); // "europe" | "south_america" | "north_america"
-  const [step, setStep] = useState("season"); // "season" | "league" | "teams"
+  const [step, setStep] = useState("season"); // "season" | "manager" | "league" | "teams"
+  const [managerReturnStep, setManagerReturnStep] = useState("league");
   const [selectedTeamId, setSelectedTeamId] = useState(null);
-  const [managerName, setManagerName] = useState("Sir Alex");
-  const [managerNationality, setManagerNationality] = useState("gb-sct");
+  const [managerSetup, setManagerSetup] = useState(() => loadManagerSetup());
   const [division, setDivision] = useState(1); // 1 = D1, 2 = D2
   const [isStarting, setIsStarting] = useState(false);
   const [seasonRosters, setSeasonRosters] = useState(null);
@@ -332,7 +339,8 @@ export default function LeagueSelect() {
     setSeason(yr);
     setSelectedTeamId(null);
     setDivision(1);
-    setStep("league");
+    setManagerReturnStep("league");
+    setStep("manager");
   };
 
   const handleSelectLeague = (leagueId) => {
@@ -1016,22 +1024,35 @@ Be highly realistic: Alemannia Aachen in 1999/2000 has a small budget ($1.0M - $
       });
     }
 
+    const leaguePlayoffState = division === 1 ? createLeaguePlayoffState(country, season, roster.length) : null;
+    const halfRounds = Math.floor(fixtures.length / 2);
+    const finalCalendar = leaguePlayoffState
+      ? insertLeaguePlayoffsIntoCalendar(calendar, leaguePlayoffState, halfRounds)
+      : calendar;
+
     const leagueState = {
       season: `${season}/${String((parseInt(season) + 1) % 100).padStart(2, '0')}`,
       country: country,
       region: isSA ? "south_america" : (isNA ? "north_america" : "europe"),
       playerTeamId: selectedTeamId,
-      managerName: managerName || "Manager",
-      managerNationality: managerNationality || "",
+      managerFirstName: managerSetup.firstName || "Sir",
+      managerLastName: managerSetup.lastName || "Alex",
+      managerName: managerSetup.name || "Sir Alex",
+      managerNationality: managerSetup.nationality || "",
+      managerGender: managerSetup.gender || "male",
+      managerPhoto: managerSetup.photo || null,
       boardExpectation: expObj,
       domesticCupExpectation,
       domesticCupState,
+      leaguePlayoffState,
+      playoffChampion: null,
+      supportersShieldWinner: null,
       currentRound: 1, // Start at round 1
       teams: roster,
       fixtures,
       europeanCup,
       europeanCupState,
-      calendar,
+      calendar: finalCalendar,
       calendarIndex,
       fanConfidence: 50,
       aperturaChampion: null,
@@ -1046,7 +1067,8 @@ Be highly realistic: Alemannia Aachen in 1999/2000 has a small budget ($1.0M - $
 
     localStorage.setItem("retro_player_formation", startingFormation);
     localStorage.setItem(`retro_formation_${activeTeamObj.name}_${leagueState.season}`, startingFormation);
-    localStorage.removeItem("retro_manager_profile");
+    const freshManagerProfile = createFreshManagerProfileFromSetup(managerSetup);
+    localStorage.setItem("retro_manager_profile", JSON.stringify(freshManagerProfile));
     localStorage.setItem("retro_league_career", JSON.stringify(leagueState));
     applyTeamTheme(leagueState.teams?.find(t => t.idnum === leagueState.playerTeamId));
     setIsStarting(false);
@@ -1179,7 +1201,22 @@ Be highly realistic: Alemannia Aachen in 1999/2000 has a small budget ($1.0M - $
         </div>
       )}
 
-      {/* STEP 2: League / Region Selector (Europe & South America Tabs) */}
+      {/* STEP 2: Manager Creation Screen */}
+      {step === "manager" && (
+        <ManagerSetup
+          embedded
+          subtitle={`SEASON ${formatSeasonLabel(season)} — CREATE YOUR MANAGER PROFILE`}
+          submitLabel={managerReturnStep === "teams" ? "SAVE & RETURN TO SQUAD ➔" : "NEXT: CHOOSE LEAGUE ➔"}
+          backLabel={managerReturnStep === "teams" ? "➔ BACK TO SQUAD" : "➔ BACK TO SEASONS"}
+          onBack={() => setStep(managerReturnStep === "teams" ? "teams" : "season")}
+          onComplete={(saved) => {
+            setManagerSetup(saved);
+            setStep(managerReturnStep);
+          }}
+        />
+      )}
+
+      {/* STEP 3: League / Region Selector (Europe & South America Tabs) */}
       {step === "league" && (
         <div className="animated-slide-in" style={{ width: '100%', maxWidth: '880px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
           <div className="matchheader selector-header">
@@ -1310,12 +1347,12 @@ Be highly realistic: Alemannia Aachen in 1999/2000 has a small budget ($1.0M - $
           </div>
 
           <div style={{ marginTop: '6px' }}>
-            <button className="back-home-btn" onClick={() => setStep("season")}>➔ BACK TO SEASONS</button>
+            <button className="back-home-btn" onClick={() => { setManagerReturnStep("league"); setStep("manager"); }}>➔ BACK TO MANAGER SETUP</button>
           </div>
         </div>
       )}
 
-      {/* STEP 3: Team Selection Screen */}
+      {/* STEP 4: Team Selection Screen */}
       {step === "teams" && (
         <div className="animated-slide-in" style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
           <div className="matchheader selector-header">
@@ -1455,58 +1492,67 @@ Be highly realistic: Alemannia Aachen in 1999/2000 has a small budget ($1.0M - $
                     </div>
                   )}
 
-                  {/* Manager Name Input */}
-                  <div style={{ width: '90%', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <label style={{ fontSize: '10px', color: '#00ff64', fontWeight: 'bold', textTransform: 'uppercase', textAlign: 'left' }}>Manager Name</label>
-                    <input
-                      type="text"
-                      value={managerName}
-                      onChange={(e) => setManagerName(e.target.value)}
-                      style={{
-                        background: 'rgba(0,0,0,0.5)',
-                        border: '1px solid rgba(0,255,100,0.2)',
-                        borderRadius: '6px',
-                        padding: '6px 10px',
-                        color: '#fff',
-                        fontSize: '13px',
-                        width: '100%',
-                        outline: 'none',
-                        textAlign: 'center'
-                      }}
-                      maxLength={20}
-                    />
-                  </div>
-
-                  {/* Manager Nationality Selector */}
-                  <div style={{ width: '90%', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <label style={{ fontSize: '10px', color: '#00e5ff', fontWeight: 'bold', textTransform: 'uppercase', textAlign: 'left' }}>Manager Nationality</label>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ width: '26px', display: 'flex', justifyContent: 'center', flexShrink: 0 }}>
-                        {managerNationality ? <NationFlag nation={managerNationality} size={22} /> : <span style={{ fontSize: '14px' }}>🏳️</span>}
-                      </div>
-                      <select
-                        value={managerNationality}
-                        onChange={(e) => setManagerNationality(e.target.value)}
-                        style={{
-                          flex: 1,
-                          background: 'rgba(0,0,0,0.65)',
-                          border: '1px solid rgba(0,229,255,0.25)',
-                          borderRadius: '6px',
-                          padding: '6px 8px',
-                          color: '#fff',
-                          fontSize: '12px',
-                          outline: 'none',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        <option value="">-- Select Nationality --</option>
-                        {NATIONALITIES.map((nat) => (
-                          <option key={nat.code} value={nat.code}>
-                            {nat.name}
-                          </option>
-                        ))}
-                      </select>
+                  {/* Active Manager Summary (Configured on Manager Creation Screen) */}
+                  <div style={{
+                    width: '90%',
+                    padding: '8px 10px',
+                    background: 'rgba(0, 0, 0, 0.45)',
+                    border: '1px solid rgba(0, 229, 255, 0.22)',
+                    borderRadius: '8px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    boxSizing: 'border-box'
+                  }}>
+                    <div style={{
+                      width: '38px',
+                      height: '38px',
+                      border: '1.5px solid #00ff64',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: 'rgba(0,0,0,0.55)',
+                      flexShrink: 0
+                    }}>
+                      {managerSetup.photo ? (
+                        <img src={managerSetup.photo} alt="Manager" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (
+                        <span style={{ fontSize: '20px' }}>{getManagerDefaultAvatarEmoji(managerSetup.gender)}</span>
+                      )}
                     </div>
+                    <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+                      <div style={{ fontSize: '9px', color: '#00e5ff', fontWeight: 'bold', textTransform: 'uppercase' }}>Manager</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '1px' }}>
+                        {managerSetup.nationality && <NationFlag nation={managerSetup.nationality} size={16} />}
+                        <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {managerSetup.name}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '9.5px', color: '#94a3b8' }}>
+                        {formatManagerGenderLabel(managerSetup.gender)}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setManagerReturnStep("teams");
+                        setStep("manager");
+                      }}
+                      style={{
+                        padding: '4px 8px',
+                        fontSize: '9.5px',
+                        fontWeight: 'bold',
+                        color: '#00e5ff',
+                        background: 'rgba(0, 229, 255, 0.08)',
+                        border: '1px solid rgba(0, 229, 255, 0.35)',
+                        borderRadius: '5px',
+                        cursor: 'pointer',
+                        flexShrink: 0
+                      }}
+                    >
+                      ✏️ Edit
+                    </button>
                   </div>
 
                   {/* Board Expectation */}

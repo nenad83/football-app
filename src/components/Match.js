@@ -13,6 +13,7 @@ import PlayerRoleInstructionsModal from './PlayerRoleInstructionsModal';
 import TeamInstructionsModal from './TeamInstructionsModal';
 import { getSubstitutionLimit, getStoppageLimit } from '../utils/matchRules';
 import { recordLiveUserMatchToProfile } from '../utils/managerProgression';
+import { advanceLeaguePlayoffBracket, getPlayoffStageDisplayName } from '../utils/leaguePlayoffEngine';
 import NationFlag from './NationFlag';
 import { getSavedFormation, getCPUFormation, updateTeamStatsInStorage, getFormationSlots, getIdealSlotPosition, getPositionPenalty, generateDefaultLineup, getSavedCaptain, resolveValidCaptain } from './FormationTactics';
 import { getPrebuiltRoster, getTeamDetails, getTeamDetailsSync, calculateMatchAttendance } from '../data/rosters/rosterRegistry';
@@ -474,7 +475,17 @@ export default function Match() {
     playerTeamId = leagueState.playerTeamId;
 
     const currentEvent = leagueState.calendar ? leagueState.calendar[leagueState.calendarIndex] : null;
-    if (currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup) && leagueState.domesticCupState) {
+    if (currentEvent && (currentEvent.type === "league_playoff" || currentEvent.isLeaguePlayoff) && leagueState.leaguePlayoffState?.enabled) {
+      const poPhase = currentEvent.phase || "season";
+      const poBracket = leagueState.leaguePlayoffState.brackets?.[poPhase];
+      const stageMatches = poBracket?.knockoutState?.[currentEvent.stage] || [];
+      const userPoMatch = stageMatches.find(m => !m.played && (m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId))
+        || stageMatches.find(m => m.homeId === leagueState.playerTeamId || m.awayId === leagueState.playerTeamId);
+      if (userPoMatch) {
+        teamonename = userPoMatch.homeId;
+        teamtwoname = userPoMatch.awayId;
+      }
+    } else if (currentEvent && (currentEvent.type === "domestic_cup" || currentEvent.isDomesticCup) && leagueState.domesticCupState) {
       const domCup = leagueState.domesticCupState;
       if (domCup.participatingTeams) {
         domCup.participatingTeams.forEach(t => { teamid[t.idnum] = t; });
@@ -1980,7 +1991,8 @@ export default function Match() {
       const newRoles = {};
       const currentCalEvent = leagueState?.calendar ? leagueState.calendar[leagueState.calendarIndex] : null;
       const isDomCup = isLeague && currentCalEvent && (currentCalEvent.type === "domestic_cup" || currentCalEvent.isDomesticCup);
-      const isCupMatch = Boolean(cup || isEurope || isDomCup || isTournament || (!isLeague && !isEurope));
+      const isLeaguePlayoff = isLeague && currentCalEvent && (currentCalEvent.type === "league_playoff" || currentCalEvent.isLeaguePlayoff);
+      const isCupMatch = Boolean(cup || isEurope || isDomCup || isLeaguePlayoff || isTournament || (!isLeague && !isEurope));
 
       // Home team if CPU
       if (teamonename !== null && teamonename !== playerTeamId && teamid[teamonename]) {
@@ -3069,9 +3081,10 @@ export default function Match() {
 
       const currentCalEvent = leagueState?.calendar ? leagueState.calendar[leagueState.calendarIndex] : null;
       const isDomesticCupMatch = isLeague && currentCalEvent && (currentCalEvent.type === "domestic_cup" || currentCalEvent.isDomesticCup);
+      const isLeaguePlayoffMatch = isLeague && currentCalEvent && (currentCalEvent.type === "league_playoff" || currentCalEvent.isLeaguePlayoff);
       const isEuropeanQualifierMatch = isLeague && currentCalEvent && currentCalEvent.type === "europe_qualifier" && Boolean(leagueState?.europeanQualifierState);
 
-      if (isDomesticCupMatch) {
+      if (isDomesticCupMatch || isLeaguePlayoffMatch) {
         needsExtraTime = (scorehome === scoreaway);
       } else if (isEuropeanQualifierMatch) {
         if (currentCalEvent.leg === 1) {
@@ -4211,6 +4224,96 @@ export default function Match() {
             played: true
           }));
           roundTitle = `${domCup.cupName.toUpperCase()} - ${(stage || "").replace(/_/g, ' ').toUpperCase()}`;
+        } else if (currentEvent && (currentEvent.type === "league_playoff" || currentEvent.isLeaguePlayoff) && leagueState.leaguePlayoffState?.enabled) {
+          const poState = leagueState.leaguePlayoffState;
+          const poPhase = currentEvent.phase || "season";
+          const poBracket = poState.brackets?.[poPhase];
+          const stage = currentEvent.stage || poBracket?.stage;
+          const pId = leagueState.playerTeamId;
+          const stageMatches = poBracket?.knockoutState?.[stage] || [];
+
+          const userMatch = stageMatches.find(m => m.homeId === pId || m.awayId === pId);
+          if (userMatch) {
+            userMatch.played = true;
+            userMatch.homeScore = scorehome;
+            userMatch.awayScore = scoreaway;
+            if (scorehome === scoreaway) {
+              userMatch.penaltyHomeScore = homepenalty;
+              userMatch.penaltyAwayScore = awaypenalty;
+              userMatch.winnerId = homepenalty > awaypenalty ? userMatch.homeId : userMatch.awayId;
+            } else {
+              userMatch.winnerId = scorehome > scoreaway ? userMatch.homeId : userMatch.awayId;
+            }
+          }
+
+          stageMatches.forEach(m => {
+            if (!m.played && m.homeId !== pId && m.awayId !== pId) {
+              const h = leagueState.teams.find(t => t.idnum === m.homeId) || { attack: 5, midfield: 5, defense: 5 };
+              const a = leagueState.teams.find(t => t.idnum === m.awayId) || { attack: 5, midfield: 5, defense: 5 };
+              const { homeGoals, awayGoals } = simulateFixture(h, a);
+              m.homeScore = homeGoals;
+              m.awayScore = awayGoals;
+              m.played = true;
+              if (homeGoals === awayGoals) {
+                const penH = Math.floor(Math.random() * 3) + 3;
+                let penA = Math.floor(Math.random() * 3) + 3;
+                if (penA === penH) penA += 1;
+                m.penaltyHomeScore = penH;
+                m.penaltyAwayScore = penA;
+                m.winnerId = penH > penA ? m.homeId : m.awayId;
+              } else {
+                m.winnerId = homeGoals > awayGoals ? m.homeId : m.awayId;
+              }
+            }
+          });
+
+          leagueState.leaguePlayoffState = advanceLeaguePlayoffBracket(poState, poPhase);
+          const updatedBracket = leagueState.leaguePlayoffState.brackets?.[poPhase];
+          const stageLabel = getPlayoffStageDisplayName(stage, poPhase, leagueState.leaguePlayoffState);
+
+          if (updatedBracket?.isCompleted && updatedBracket?.winnerName) {
+            if (poPhase === "apertura") {
+              leagueState.aperturaChampion = updatedBracket.winnerName;
+            } else if (poPhase === "clausura") {
+              leagueState.clausuraChampion = updatedBracket.winnerName;
+            } else {
+              leagueState.playoffChampion = updatedBracket.winnerName;
+            }
+
+            const capCountry = leagueState.country
+              ? leagueState.country.charAt(0).toUpperCase() + leagueState.country.slice(1)
+              : "League";
+            const trophyTitle = poPhase === "apertura"
+              ? `${capCountry} Apertura Champion`
+              : (poPhase === "clausura"
+                ? `${capCountry} Clausura Champion`
+                : (leagueState.leaguePlayoffState.trophyLabel || `${capCountry} Playoff Champion`));
+
+            leagueState.newsFeed = appendAndPruneNews(leagueState.newsFeed, {
+              id: `news_playoff_champ_${poPhase}_${Date.now()}`,
+              round: leagueState.currentRound || 1,
+              dateStr: stageLabel,
+              category: "cup",
+              categoryLabel: `🏆 ${trophyTitle.toUpperCase()}`,
+              title: `🏆 ${updatedBracket.winnerName} Win the ${updatedBracket.title}!`,
+              summary: `${updatedBracket.winnerName} triumphed in the ${stageLabel} to lift the ${trophyTitle}!`,
+              body: `Glory on the biggest stage! ${updatedBracket.winnerName} conquered the ${updatedBracket.title} bracket to be crowned ${trophyTitle} for the ${leagueState.season} campaign!`,
+              isRead: false,
+              timestamp: Date.now()
+            }, leagueState.currentRound || 1);
+          }
+
+          leagueState.calendarIndex += 1;
+          justPlayedFixtures = stageMatches.map(m => ({
+            homeId: m.homeId,
+            awayId: m.awayId,
+            homeScore: m.homeScore,
+            awayScore: m.awayScore,
+            penaltyHomeScore: m.penaltyHomeScore,
+            penaltyAwayScore: m.penaltyAwayScore,
+            played: true
+          }));
+          roundTitle = `${(updatedBracket?.title || poState.name || 'PLAYOFFS').toUpperCase()} - ${stageLabel.toUpperCase()}`;
         } else if (currentEvent && currentEvent.type === "europe_qualifier" && leagueState.europeanQualifierState) {
           const qualState = leagueState.europeanQualifierState;
           const pId = leagueState.playerTeamId;
@@ -5707,8 +5810,24 @@ export default function Match() {
 
   const currentCalendarEvent = leagueState?.calendar ? leagueState.calendar[leagueState.calendarIndex] : null;
   const isDomesticCupMatch = isLeague && currentCalendarEvent && (currentCalendarEvent.type === "domestic_cup" || currentCalendarEvent.isDomesticCup);
+  const isLeaguePlayoffMatch = isLeague && currentCalendarEvent && (currentCalendarEvent.type === "league_playoff" || currentCalendarEvent.isLeaguePlayoff);
 
-  if (isDomesticCupMatch) {
+  if (isLeaguePlayoffMatch) {
+    const primary = "#ffd700";
+    theme.border = "2.5px solid #ffd700";
+    theme.boxShadow = "0 0 35px rgba(255, 215, 0, 0.25)";
+    theme.scoreboardStyle = {
+      borderColor: primary,
+      boxShadow: `0 10px 40px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255, 215, 0, 0.06)`
+    };
+    theme.buttonStyle = {
+      borderColor: primary,
+      color: primary,
+      background: "rgba(255, 215, 0, 0.05)",
+      textShadow: `0 0 5px ${primary}`,
+      boxShadow: `0 0 15px rgba(255, 215, 0, 0.25)`
+    };
+  } else if (isDomesticCupMatch) {
     const primary = "#ff0055";
     theme.border = "2.5px solid #ff0055";
     theme.boxShadow = "0 0 35px rgba(255, 0, 85, 0.25)";
