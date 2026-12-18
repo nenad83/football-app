@@ -463,10 +463,13 @@ export default function TournamentDashboard() {
 
     const getOppMgr = (oppObj) => {
       if (!oppObj) return null;
-      if (oppObj.manager) return oppObj.manager;
+      if (oppObj.manager) {
+        return typeof oppObj.manager === 'string' ? oppObj.manager : (oppObj.manager?.name || null);
+      }
       try {
         const det = getTeamDetailsSync(oppObj.name, cupIdStr);
-        return det?.manager || null;
+        const rawMgr = det?.manager;
+        return typeof rawMgr === 'string' ? rawMgr : (rawMgr?.name || null);
       } catch (e) {
         return null;
       }

@@ -61,6 +61,13 @@ function findRivalryName(teamA = '', teamB = '') {
   return hit ? hit.name : null;
 }
 
+function normalizeManagerName(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'string') return raw.trim() || null;
+  if (typeof raw === 'object' && typeof raw.name === 'string') return raw.name.trim() || null;
+  return null;
+}
+
 /**
  * Generates an animated opponent manager quote so rival managers feel alive.
  */
@@ -75,7 +82,7 @@ function buildOpponentManagerComment({
   oppIsStronger,
   competitionName
 }) {
-  const mgr = oppManager || `${oppTeam} boss`;
+  const mgr = normalizeManagerName(oppManager) || `${oppTeam} boss`;
 
   const mindGameQuotes = [
     {
@@ -815,7 +822,7 @@ export function generatePostMatchPressConference({
   const diff = playerGoals - opponentGoals;
   const result = diff > 0 ? 'win' : (diff < 0 ? 'loss' : 'draw');
   const scoreStr = `${playerGoals}-${opponentGoals}`;
-  const oppMgr = opponentManager || `${opponentName} manager`;
+  const oppMgr = normalizeManagerName(opponentManager) || `${opponentName} manager`;
   const stageCtx = stageName ? `${stageName} (${competitionName})` : competitionName;
   const isUpsetWin = result === 'win' && (oppRating - playerRating) >= 1;
   const isShockLoss = result === 'loss' && (playerRating - oppRating) >= 1;

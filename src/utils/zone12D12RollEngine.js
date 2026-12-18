@@ -1061,13 +1061,13 @@ export function runZone12PossessionCoreD12({
   const mentalityPassMod = initAttTactic === 'attack' ? 1 : (initAttTactic === 'defense' ? -2 : 0);
   const gkProtectionBonus = (midPasser?.effectivePos === 'GK' || midPasser?.name === initGk?.name) ? 3 : 0;
 
-  // Possession initiative modifiers for realistic football flow (~8-11 shots, ~2.4-2.8 goals/match):
-  // Passing/progressing the ball has a slight natural edge over intercepting in open play,
-  // while Step 3 box finishing remains a tough, balanced Striker vs DC+GK duel.
-  const STEP1_ATT_INITIATIVE = 2;
-  const STEP1_DEF_INTERCEPT_MOD = -3;
-  const STEP2_ATT_INITIATIVE = 2;
-  const STEP2_DEF_INTERCEPT_MOD = -2;
+  // Possession initiative modifiers:
+  // - Standard passes & crosses get a gentle +1 / -1 edge for ball-carrier initiative.
+  // - Dribbles and Through-Balls are pure 0 / 0 skill-vs-skill contests!
+  const STEP1_ATT_INITIATIVE = isMidThroughBall ? 0 : 1;
+  const STEP1_DEF_INTERCEPT_MOD = isMidThroughBall ? 0 : -1;
+  const STEP2_PASS_CROSS_ATT_INITIATIVE = 1;
+  const STEP2_PASS_CROSS_DEF_INTERCEPT_MOD = -1;
 
   // Counter-attacking teams sit compact to spring interception traps in midfield (+2 def trap bonus)
   const defWantsCounter = initDefTeamTactics?.counterAttack === true;
@@ -1396,8 +1396,8 @@ export function runZone12PossessionCoreD12({
         attSkill2: amcPlayer.skills.acceleration,
         defSkill1: oppCentralDef.skills.tackling,
         defSkill2: oppCentralDef.skills.decisions,
-        attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus + STEP2_ATT_INITIATIVE,
-        defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus + STEP2_DEF_INTERCEPT_MOD
+        attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus,
+        defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus
       });
 
       const area2 = formatPitchArea(secondZone, isHomeAtt);
@@ -1544,15 +1544,15 @@ export function runZone12PossessionCoreD12({
       });
     }
 
-    // A3. AMC PASS or THROUGH-BALL (Through-Ball requires clean 2 vs 0 to split defence for +2 bonus!)
+    // A3. AMC PASS or THROUGH-BALL (Through-Ball is pure 0/0 and requires clean 2 vs 0 to split defence for +2 bonus!)
     const isAmcThroughBall = amcInstr === 'through_ball';
     const passDuel = resolveOpposed2SkillD12({
       attSkill1: amcPlayer.skills.passing,
       attSkill2: amcPlayer.skills.creativity,
       defSkill1: oppCentralDef.skills.marking,
       defSkill2: oppCentralDef.skills.tackling,
-      attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus + STEP2_ATT_INITIATIVE,
-      defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus + STEP2_DEF_INTERCEPT_MOD
+      attMod: attMentalityMod + step2SkillBonus + amcNum.attBonus + (isAmcThroughBall ? 0 : STEP2_PASS_CROSS_ATT_INITIATIVE),
+      defMod: defMentalityMod + defDmcMod + defTacklingMod + amcNum.defBonus + (isAmcThroughBall ? 0 : STEP2_PASS_CROSS_DEF_INTERCEPT_MOD)
     });
 
     const area2 = formatPitchArea(secondZone, isHomeAtt);
@@ -1833,8 +1833,8 @@ export function runZone12PossessionCoreD12({
       attSkill2: safeWinger.skills.acceleration,
       defSkill1: safeOppFb.skills.tackling,
       defSkill2: safeOppFb.skills.acceleration,
-      attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus + STEP2_ATT_INITIATIVE,
-      defMod: flankNum.defBonus + defMentalityMod + oppFbTack + defTacklingMod + STEP2_DEF_INTERCEPT_MOD
+      attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus,
+      defMod: flankNum.defBonus + defMentalityMod + oppFbTack + defTacklingMod
     });
 
     const isTieRecycle = wingDuel.isTie && recycleCount < 2;
@@ -1987,7 +1987,7 @@ export function runZone12PossessionCoreD12({
     });
   }
 
-  // B3. WINGER THROUGH-BALL or CROSS (Through-Ball requires clean 2 vs 0 for +2 bonus!)
+  // B3. WINGER THROUGH-BALL or CROSS (Through-Ball is pure 0/0 and requires clean 2 vs 0 for +2 bonus!)
   const isWingThroughBall = wingAction === 'through_ball';
   const isLowCross = wingAction === 'low_cross';
   const deliveryDuel = resolveOpposed2SkillD12({
@@ -1995,8 +1995,8 @@ export function runZone12PossessionCoreD12({
     attSkill2: safeWinger.skills.creativity,
     defSkill1: safeOppFb.skills.marking,
     defSkill2: safeOppFb.skills.decisions,
-    attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus + STEP2_ATT_INITIATIVE,
-    defMod: flankNum.defBonus + defMentalityMod + oppFbTight + defTacklingMod + STEP2_DEF_INTERCEPT_MOD
+    attMod: flankNum.attBonus + attMentalityMod + step2SkillBonus + (isWingThroughBall ? 0 : STEP2_PASS_CROSS_ATT_INITIATIVE),
+    defMod: flankNum.defBonus + defMentalityMod + oppFbTight + defTacklingMod + (isWingThroughBall ? 0 : STEP2_PASS_CROSS_DEF_INTERCEPT_MOD)
   });
 
   const deliverySucceeded = isWingThroughBall ? deliveryDuel.isCleanAttWin : deliveryDuel.attWon;

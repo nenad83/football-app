@@ -13,6 +13,10 @@ export default function PressConferenceModal({
 
   if (!newsItem || !pc || questions.length === 0) return null;
 
+  const rawSpeaker = pc?.opponentComment?.speaker;
+  const safeSpeaker = typeof rawSpeaker === 'string' ? rawSpeaker : (rawSpeaker?.name || 'Rival Manager');
+  const healText = (txt) => String(txt || '').replace(/\[object Object\]/g, safeSpeaker);
+
   const isFinished = stepIdx >= questions.length;
   const currentQ = !isFinished ? questions[stepIdx] : null;
 
@@ -26,11 +30,11 @@ export default function PressConferenceModal({
     const entry = {
       subject: currentQ.subject,
       journalist: `${currentQ.journalist?.name || 'Reporter'} (${currentQ.journalist?.outlet || 'Press'})`,
-      prompt: currentQ.prompt,
+      prompt: healText(currentQ.prompt),
       tone: ans.tone,
       icon: ans.icon,
-      quote: ans.text,
-      reaction: ans.reaction,
+      quote: healText(ans.text),
+      reaction: healText(ans.reaction),
       fanDelta: ans.fanDelta || 0,
       boardDelta: ans.boardDelta || 0
     };
@@ -125,10 +129,10 @@ export default function PressConferenceModal({
               )}
             </div>
             <h2 style={{ margin: 0, fontSize: '18px', fontFamily: 'Orbitron', color: '#fff', letterSpacing: '0.5px' }}>
-              {pc.title}
+              {healText(pc.title)}
             </h2>
             <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>
-              {pc.subtitle}
+              {healText(pc.subtitle)}
             </div>
           </div>
 
@@ -172,7 +176,7 @@ export default function PressConferenceModal({
                 {pc.opponentComment.moodLabel || '🎙️ OPPONENT MANAGER'}
               </span>
               <span style={{ color: '#94a3b8' }}>
-                {pc.opponentComment.speaker} ({pc.opponentComment.team})
+                {safeSpeaker} ({pc.opponentComment.team})
               </span>
             </div>
             <div style={{ fontSize: '12.5px', color: '#f8fafc', fontStyle: 'italic', lineHeight: 1.45 }}>
@@ -233,7 +237,7 @@ export default function PressConferenceModal({
                 </span>
               </div>
               <div style={{ fontSize: '14px', color: '#fff', lineHeight: 1.55, fontWeight: '500' }}>
-                “{currentQ.prompt}”
+                “{healText(currentQ.prompt)}”
               </div>
             </div>
 

@@ -214,7 +214,11 @@ export default function NewsFeed({
                     fontWeight: item.isRead ? 'normal' : 'bold',
                     lineHeight: '1.3'
                   }}>
-                    {item.title}
+                    {(() => {
+                      const rawSpk = item.pressConference?.opponentComment?.speaker;
+                      const spkName = typeof rawSpk === 'string' ? rawSpk : (rawSpk?.name || 'Rival Manager');
+                      return String(item.title || '').replace(/\[object Object\]/g, spkName);
+                    })()}
                   </h4>
 
                   <p style={{
@@ -226,7 +230,11 @@ export default function NewsFeed({
                     overflow: 'hidden',
                     whiteSpace: 'nowrap'
                   }}>
-                    {item.summary}
+                    {(() => {
+                      const rawSpk = item.pressConference?.opponentComment?.speaker;
+                      const spkName = typeof rawSpk === 'string' ? rawSpk : (rawSpk?.name || 'Rival Manager');
+                      return String(item.summary || '').replace(/\[object Object\]/g, spkName);
+                    })()}
                   </p>
                 </div>
               );
@@ -267,7 +275,11 @@ export default function NewsFeed({
 
               {/* Title */}
               <h3 style={{ fontSize: '18px', color: '#fff', margin: 0, fontWeight: 'bold', lineHeight: '1.4' }}>
-                {activeNews.title}
+                {(() => {
+                  const rawSpk = activeNews.pressConference?.opponentComment?.speaker;
+                  const spkName = typeof rawSpk === 'string' ? rawSpk : (rawSpk?.name || 'Rival Manager');
+                  return String(activeNews.title || '').replace(/\[object Object\]/g, spkName);
+                })()}
               </h3>
 
               {/* Match Scoreline Widget if available */}
@@ -756,7 +768,11 @@ export default function NewsFeed({
                     );
                   }
                   return activeNews.body;
-                })() : activeNews.body}
+                })() : (() => {
+                  const rawSpk = activeNews.pressConference?.opponentComment?.speaker;
+                  const spkName = typeof rawSpk === 'string' ? rawSpk : (rawSpk?.name || 'Rival Manager');
+                  return String(activeNews.body || '').replace(/\[object Object\]/g, spkName);
+                })()}
               </div>
 
               {/* Press Conference Interactive Panel */}
@@ -791,7 +807,7 @@ export default function NewsFeed({
                         borderLeft: '3px solid #ff7043'
                       }}>
                         <div style={{ fontSize: '9.5px', fontFamily: 'Orbitron', color: '#ffab91', fontWeight: 'bold', marginBottom: '4px' }}>
-                          {pc.opponentComment.moodLabel || '🎙️ OPPONENT MANAGER'} • {pc.opponentComment.speaker} ({pc.opponentComment.team})
+                          {pc.opponentComment.moodLabel || '🎙️ OPPONENT MANAGER'} • {typeof pc.opponentComment.speaker === 'string' ? pc.opponentComment.speaker : (pc.opponentComment.speaker?.name || 'Rival Manager')} ({pc.opponentComment.team})
                         </div>
                         <div style={{ fontSize: '12.5px', color: '#f8fafc', fontStyle: 'italic', lineHeight: 1.45 }}>
                           {pc.opponentComment.quote}
